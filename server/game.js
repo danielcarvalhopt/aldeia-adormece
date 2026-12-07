@@ -1,3 +1,12 @@
+import { recordDecision } from "./decisions.js";
+import {
+  openBadgeElection,
+  closeBadgeElection,
+  badgeVote,
+  electionView,
+  electionOpen,
+} from "./badge-election.js";
+export { badgeVote } from "./badge-election.js";
 import { randomInt, randomUUID } from "node:crypto";
 import {
   ROLES,
@@ -32,7 +41,7 @@ const wolf = (p) => p?.team === "lobos";
 const log = (g, text) =>
   g.log.unshift({ text, round: g.round, phase: g.phase });
 export function createGame(code, name) {
-  return {
+  const game = {
     code,
     host: randomUUID(),
     interactionId: randomUUID(),
@@ -48,10 +57,17 @@ export function createGame(code, name) {
     pending: [],
     pendingCauses: {},
     events: [],
+    decisions: [],
+    historyComplete: true,
+    historyStartedAt: new Date().toISOString(),
+    badgeElection: null,
+    tieBreak: null,
     used: {},
     wolfDied: false,
     revision: 0,
   };
+  recordDecision(game, "create");
+  return game;
 }
 export function addPlayer(g, name) {
   assert(g.phase === "lobby", "A partida já começou.");
@@ -72,6 +88,7 @@ export function addPlayer(g, name) {
     notes: [],
   };
   g.players.push(p);
+  recordDecision(g, "join", { actor: p.id });
   return p;
 }
 export function configure(g, mode, specials) {
@@ -182,6 +199,27 @@ function available(g, s) {
 export function stepDetails(g) {
   const s = g.queue[0];
   if (!s) return null;
+  if (s === "desempate")
+    return {
+      id: s,
+      title: "A Insígnia desempata.",
+      description: "Só o portador escolhe entre os empatados no seu telemóvel.",
+      script: {
+        say: [
+          "A votação terminou empatada. O portador da Insígnia escolhe no seu telemóvel quem é eliminado.",
+        ],
+        close: "A escolha de desempate ficou confirmada.",
+      },
+      number: 0,
+      total: 0,
+      nextTitle: "Resolver o resultado da votação.",
+      count: 1,
+      mandatory: true,
+      enabled: true,
+      targets: g.tieBreak.candidates,
+      actor: find(g, g.tieBreak.actor)?.name,
+      canAdvance: false,
+    };
   let count = ["cupido", "careto"].includes(s)
     ? 2
     : s === "inquisidor"
@@ -235,7 +273,8 @@ export function stepDetails(g) {
       targets.length === 0 && ["cacador", "sucessor"].includes(s) ? 0 : count,
     enabled,
     targets: enabled ? targets.map((p) => p.id) : [],
-    actor: holder(g, actorRole(s))?.name,
+    actor:
+      s === "sucessor" ? find(g, g.badge)?.name : holder(g, actorRole(s))?.name,
     reserve: s === "ladrao" ? g.reserve : undefined,
     mandatory:
       ["cupido", "menino-selvagem", "cacador", "sucessor"].includes(s) &&
@@ -390,7 +429,7 @@ function dawn(g) {
 }
 export function advance(g, data = {}) {
   assert(
-    ["night", "day", "verdict"].includes(g.phase),
+    ["night", "day", "verdict", "vote"].includes(g.phase),
     "Não há nenhuma ação disponível.",
   );
   const d = stepDetails(g);
@@ -416,9 +455,24 @@ export function advance(g, data = {}) {
     "Escolhe o número indicado de jogadores.",
   );
   assert(!d.mandatory || ids.length === d.count, "Esta escolha é obrigatória.");
+  if (s === "desempate") {
+    record(g, s, { actors: [g.tieBreak.actor], targets: ids });
+    g.tieBreak = null;
+    g.queue.shift();
+    g.choices = null;
+    g.interactionId = randomUUID();
+    resolveVoteTarget(g, ids[0]);
+    return;
+  }
   const p = holder(g, actorRole(s));
   const actorIds =
-    s === "alcateia" ? packVoters(g).map((q) => q.id) : p ? [p.id] : [];
+    s === "alcateia"
+      ? packVoters(g).map((q) => q.id)
+      : s === "sucessor"
+        ? [g.badge]
+        : p
+          ? [p.id]
+          : [];
   if (s === "alcateia" && packState(g).target !== "none")
     ids.push(packState(g).target);
   g.feedback = null;
@@ -613,6 +667,10 @@ export function advance(g, data = {}) {
 }
 export function vote(g, playerId, target) {
   assert(g.phase === "vote", "A votação ainda não está aberta.");
+  assert(
+    !g.tieBreak,
+    "Os votos estão fechados. Aguarda o desempate da Insígnia.",
+  );
   const p = find(g, playerId),
     t = find(g, target);
   assert(p?.alive && !p.jailed, "Não podes votar.");
@@ -625,7 +683,17 @@ export function vote(g, playerId, target) {
     !(p.role === "menino-selvagem" && !wolf(p) && p.model === target),
     "Não podes votar no teu Modelo.",
   );
+  const previous = g.votes[playerId];
   g.votes[playerId] = target;
+  recordDecision(g, "vote", {
+    actor: playerId,
+    targets: [target],
+    data: {
+      previous: previous || null,
+      weight: g.badge === playerId ? 2 : 1,
+      runoff: !!g.runoff,
+    },
+  });
 }
 export function tally(g) {
   const c = {};
@@ -662,9 +730,21 @@ function finishVerdict(g) {
 }
 export function closeVote(g, target) {
   assert(g.phase === "vote", "Não há votação em curso.");
+  assert(
+    !g.tieBreak,
+    "Aguarda a escolha de desempate do portador da Insígnia.",
+  );
+  assert(
+    !target,
+    "A escolha de desempate pertence ao jogador, não ao narrador.",
+  );
   const counts = tally(g),
     max = Math.max(0, ...Object.values(counts));
   let tied = Object.keys(counts).filter((id) => counts[id] === max);
+  recordDecision(g, "voteResult", {
+    targets: tied,
+    data: { tally: counts, votes: { ...g.votes }, runoff: !!g.runoff },
+  });
   if (!max) {
     g.phase = "day";
     g.voted = true;
@@ -673,11 +753,12 @@ export function closeVote(g, target) {
   }
   if (tied.length > 1) {
     if (g.badge && find(g, g.badge)?.alive) {
-      assert(
-        target && tied.includes(target),
-        "O portador da Insígnia deve escolher um dos empatados.",
-      );
-      tied = [target];
+      g.tie = tied;
+      g.tieBreak = { actor: g.badge, candidates: tied };
+      g.queue = ["desempate"];
+      g.interactionId = randomUUID();
+      g.choices = null;
+      return;
     } else if (!g.runoff) {
       g.tie = tied;
       g.runoff = true;
@@ -691,7 +772,10 @@ export function closeVote(g, target) {
       return;
     }
   }
-  g.verdict = tied[0];
+  resolveVoteTarget(g, tied[0]);
+}
+function resolveVoteTarget(g, target) {
+  g.verdict = target;
   const h = holder(g, "herdeira");
   if (h && !wolf(h) && !h.lover && h.id !== g.verdict) {
     g.phase = "verdict";
@@ -702,6 +786,12 @@ export function closeVote(g, target) {
   }
 }
 export function action(g, type, data = {}) {
+  const before = { phase: g.phase, round: g.round, step: g.queue[0] || null };
+  if (electionOpen(g))
+    assert(
+      !["openVote", "nextNight", "technicalWin", "advance"].includes(type),
+      "Conclui ou cancela a eleição da Insígnia primeiro.",
+    );
   switch (type) {
     case "note":
       g.hostNote = String(data.text || "").slice(0, 10000);
@@ -838,19 +928,25 @@ export function action(g, type, data = {}) {
       g.nightPlan = [...g.queue];
       log(g, "A aldeia adormeceu.");
       break;
-    case "badge":
-      assert(
-        g.phase === "day" && !g.queue.length,
-        "A Insígnia é atribuída durante o dia.",
-      );
-      assert(find(g, data.id)?.alive, "Escolhe um jogador vivo.");
-      g.badge = data.id;
-      record(g, "badge", { targets: [data.id], type: "state" });
-      log(
-        g,
-        `${find(g, data.id).name} recebeu a Insígnia por eleição da aldeia.`,
-      );
+    case "openBadgeElection":
+      openBadgeElection(g);
       break;
+    case "closeBadgeElection":
+      closeBadgeElection(g);
+      break;
+    case "cancelBadgeElection":
+      assert(electionOpen(g), "Não há eleição aberta.");
+      g.badgeElection = null;
+      break;
+    case "manualBadgeVote":
+      assert(
+        find(g, data.id)?.offline,
+        "Este jogador vota no próprio dispositivo.",
+      );
+      badgeVote(g, data.id, data.key, data.target);
+      break;
+    case "badge":
+      throw Error("A Insígnia é eleita pelos jogadores. Abre a eleição.");
     case "seen":
       assert(
         g.phase === "night" &&
@@ -874,12 +970,28 @@ export function action(g, type, data = {}) {
         alive: true,
         notes: [],
       }));
+      for (const key of Object.keys(g)) delete g[key];
       Object.assign(g, fresh);
       break;
     }
     default:
       throw new Error("Ação desconhecida.");
   }
+  recordDecision(g, `host:${type}`, {
+    targets:
+      type === "start" ? g.players.map((p) => p.id) : data.id ? [data.id] : [],
+    detail: type === "note" ? "Notas privadas atualizadas." : "",
+    data: {
+      before,
+      ...(type === "configure"
+        ? { mode: g.mode, specials: g.specials }
+        : type === "powerScore"
+          ? { points: data.points }
+          : type === "timer"
+            ? { minutes: data.minutes || null }
+            : {}),
+    },
+  });
   g.revision++;
 }
 export function view(g, token) {
@@ -924,6 +1036,8 @@ export function view(g, token) {
         : {}),
     })),
     badge: g.badge,
+    badgeElection: electionView(g, p?.id, host),
+    pendingTieBreak: g.tieBreak || null,
     log: g.log,
     winner: g.phase === "ended" ? g.winner : null,
     voted: g.voted,
@@ -937,6 +1051,9 @@ export function view(g, token) {
     Object.assign(result, {
       step: stepDetails(g),
       events: g.events || [],
+      decisionHistory: g.decisions || [],
+      historyComplete: g.historyComplete === true,
+      historyStartedAt: g.historyStartedAt || null,
       nightPlan: (g.nightPlan || g.queue).map((id) => ({
         id,
         title: STEP_INFO[id]?.[0],
@@ -1037,6 +1154,8 @@ export function powerTurn(g) {
     actors = g.players.filter(
       (p) => p.role === "cacador" && !p.alive && !p.shot,
     );
+  else if (s === "desempate")
+    actors = g.players.filter((p) => p.id === g.tieBreak.actor);
   else if (s === "sucessor") actors = g.players.filter((p) => p.id === g.badge);
   else if (s === "apaixonados") actors = alive(g).filter((p) => p.lover);
   else if (s === "medium")
@@ -1116,5 +1235,22 @@ export function submitPower(g, playerId, data = {}) {
   if (!g.choices || g.choices.key !== turn.key)
     g.choices = { key: turn.key, submissions: {} };
   g.choices.submissions[playerId] = choice;
+  recordDecision(g, "powerChoice", {
+    actor: playerId,
+    targets: choice.targets,
+    detail: turn.step.id,
+    data: {
+      ...choice,
+      key: turn.key,
+      skipped:
+        !turn.step.mandatory &&
+        !choice.targets.length &&
+        !choice.use &&
+        !Number.isInteger(choice.reserve) &&
+        !choice.letter &&
+        (turn.step.count > 0 ||
+          ["alfa", "herdeira", "ladrao"].includes(turn.step.id)),
+    },
+  });
   g.revision++;
 }

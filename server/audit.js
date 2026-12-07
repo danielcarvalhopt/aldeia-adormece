@@ -27,6 +27,7 @@ export function record(
     });
   g.events.unshift({
     id: randomUUID(),
+    at: new Date().toISOString(),
     round: g.round,
     phase: g.phase,
     kind,

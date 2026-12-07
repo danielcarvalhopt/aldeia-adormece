@@ -38,7 +38,7 @@ npm --ignore-scripts=false run package:azure
 bash scripts/test-azure-package.sh
 ```
 
-A última validação teve **78 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. A integração requer o build, usa a porta 3097 e dados temporários. O último comando repete a integração contra o ZIP autónomo destinado ao Azure.
+A última validação teve **87 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
 
 O [CI](.github/workflows/ci.yml) corre em Linux nos pushes para `master` e nas pull requests. Compila, testa e produz o artefacto `azure-app` (`aldeia.zip`), retido durante 7 dias; **não publica automaticamente**.
 
@@ -56,7 +56,8 @@ A revisão mobile cobriu narrador e jogadores em Chromium e, separadamente, Safa
 - Mesa privada permanente do narrador: personagens, vivos/eliminados, causas e responsáveis pelas mortes, poderes disponíveis/usados e histórico por noite.
 - Poderes privados com seleção, revisão e confirmação no dispositivo do jogador. Inclui os dois apaixonados do Cupido, disparo do Caçador mesmo depois de eliminado, sucessão da Insígnia, reservas do Ladrão, poções, investigação, conversões e herança. O narrador aguarda as respostas e conclui a etapa; não pode substituir escolhas de jogadores online.
 - Resultados da Vidente/Raposa e letra do Médium entregues em informações secretas. A pessoa eliminada pela aldeia no dia anterior envia a letra pela app.
-- Debate, temporizador, votação, Insígnia, segunda votação em caso de empate, imunidade e prisão.
+- Debate, temporizador, votação, eleição digital da Insígnia, desempate pelo portador, segunda votação quando não há Insígnia, imunidade e prisão.
+- Histórico privado de decisões aceites, incluindo mudanças de voto, confirmações da alcateia e poderes guardados. O narrador pode descarregar o JSON completo no fim, antes de começar outra partida. Salas anteriores à atualização são identificadas como histórico parcial; a conversa presencial não faz parte deste registo.
 - Bloco privado do narrador, com rascunho preservado no dispositivo e gravação explícita na sala; histórico, observações da Vidente/Raposa, relações e poderes utilizados.
 - Banda sonora original, ativada por gesto, com volume. Áudio comprimido para cerca de 28 MB e servido com HTTP Range em produção. Não é descarregado antes de o utilizador o pedir.
 - Pontuação opcional por partida, incluindo revisão dos pontos de poder pelo narrador.
@@ -67,7 +68,7 @@ A revisão mobile cobriu narrador e jogadores em Chromium e, separadamente, Safa
 O narrador continua a ser o juiz do jogo, como no livro. A app não substitui a conversa nem observa gestos:
 
 - A escolha dos Lobos é recebida dos dispositivos e exige consenso confirmado; o narrador não pode substituí-la. Regista apenas a observação presencial da Menina apanhada; os outros alvos e poderes são escolhidos pelos jogadores na app. A opção «Não atacar» também exige consenso.
-- A eleição da Insígnia é feita à mesa e registada no separador «A aldeia». As sucessões são guiadas pela app.
+- O narrador abre a eleição da Insígnia; cada jogador vivo vota no seu telemóvel. Só se pode concluir depois de todos votarem. Um empate abre novo escrutínio entre os candidatos empatados. Nas eliminações diurnas empatadas, os votos ficam fechados e o portador decide na app; o narrador aguarda a confirmação e aplica o resultado. As sucessões também são escolhidas pelo portador, mesmo depois de eliminado.
 - O Médium recebe uma letra privada na app. Não pode ser enviada uma mensagem livre.
 - A vitória por empate técnico é confirmada pelo narrador quando a alcateia tem pelo menos tantos jogadores como a aldeia, depois de verificar os poderes e a Insígnia. Não é aplicada automaticamente por simples paridade.
 - A pontuação da denúncia da Menina (+3) depende do que aconteceu na conversa, pelo que é revista manualmente no final. A app não mantém um campeonato acumulado entre várias partidas.

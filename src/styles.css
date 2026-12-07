@@ -4262,3 +4262,32 @@ summary:focus-visible {
     max-height: max(100px, calc(var(--keyboard-height) - 160px));
   }
 }
+
+.badge-election > .full {
+  margin-top: 12px;
+}
+.election-result {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid #ffffff20;
+}
+.badge-election .vote-options button > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.decision-history {
+  margin-top: 20px;
+}
+.decision-history article {
+  padding: 14px 0;
+  border-top: 1px solid #ffffff20;
+  overflow-wrap: anywhere;
+}
+.decision-history article p {
+  margin: 6px 0;
+}
+.history-export {
+  margin: 24px 0;
+}

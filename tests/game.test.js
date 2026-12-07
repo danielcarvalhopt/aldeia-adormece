@@ -12,6 +12,7 @@ import {
   view,
   vote,
   closeVote,
+  submitPower,
   stepDetails,
   winner,
   score,
@@ -310,8 +311,13 @@ test("empate com Insígnia exige decisão entre os empatados", () => {
   g.badge = id(g, 7);
   vote(g, id(g, 3), id(g, 0));
   vote(g, id(g, 4), id(g, 1));
-  assert.throws(() => closeVote(g), /Insígnia/);
-  closeVote(g, id(g, 0));
+  assert.throws(() => closeVote(g, id(g, 0)), /jogador/);
+  closeVote(g);
+  assert.equal(g.players[0].alive, true);
+  const turn = view(g, g.players[7].token).myAction;
+  assert.equal(turn.id, "desempate");
+  submitPower(g, id(g, 7), { key: turn.key, targets: [id(g, 0)] });
+  action(g, "advance");
   assert.equal(g.players[0].alive, false);
 });
 test("Bêbado vence sozinho na primeira votação", () => {

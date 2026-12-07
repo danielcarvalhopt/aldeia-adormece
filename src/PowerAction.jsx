@@ -6,6 +6,8 @@ const help = {
   cacador:
     "O teu último disparo. Escolhe quem levas contigo. A escolha é definitiva depois de confirmares.",
   sucessor: "Entrega a Insígnia a um dos sobreviventes.",
+  desempate:
+    "Escolhe quem é eliminado entre os empatados. Os votos estão fechados; a escolha só é aplicada depois de confirmares e o narrador concluir.",
   "menino-selvagem":
     "Escolhe o teu Modelo. Se morrer, passas a jogar pela alcateia.",
   vidente:

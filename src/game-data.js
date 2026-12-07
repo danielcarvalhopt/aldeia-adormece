@@ -280,6 +280,7 @@ export const POWER_LABELS = {
   desgosto: "Morte de desgosto",
   aldeia: "Votação da aldeia",
   sucessor: "Sucessão da Insígnia",
+  desempate: "Desempate pela Insígnia",
   badge: "Eleição da Insígnia",
   conversao: "Conversão em Lobo",
 };

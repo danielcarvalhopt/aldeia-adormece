@@ -1,3 +1,4 @@
+import { recordDecision } from "./decisions.js";
 const require = (ok, message) => {
   if (!ok) throw new Error(message);
 };
@@ -80,5 +81,15 @@ export function packAction(g, playerId, kind, data = {}) {
       g.pack.target = state.consensusTarget;
     }
   } else throw new Error("Ação da alcateia desconhecida.");
+  recordDecision(g, kind === "vote" ? "packVote" : "packConfirm", {
+    actor: playerId,
+    targets: g.pack.votes[playerId] === "none" ? [] : [g.pack.votes[playerId]],
+    data: {
+      target: g.pack.votes[playerId],
+      version: g.pack.version,
+      locked: g.pack.locked,
+      confirmations: [...g.pack.confirmations],
+    },
+  });
   g.revision++;
 }

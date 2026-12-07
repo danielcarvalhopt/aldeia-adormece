@@ -11,6 +11,7 @@ import {
   addPlayer,
   action,
   vote,
+  badgeVote,
   view,
   packAction,
   submitPower,
@@ -275,6 +276,10 @@ wss.on("connection", (ws, req) => {
               m.type === "packVote" ? "vote" : "confirm",
               m,
             );
+          } else if (m.type === "badgeVote") {
+            const p = g.players.find((p) => p.token === ws.token);
+            if (!p) throw Error("Só os jogadores podem votar.");
+            badgeVote(draft, p.id, m.key, m.target);
           } else if (m.type === "vote") {
             const p = g.players.find((p) => p.token === ws.token);
             if (!p) throw Error("Só os jogadores podem votar.");

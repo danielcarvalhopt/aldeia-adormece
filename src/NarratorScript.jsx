@@ -5,7 +5,12 @@ export default function NarratorScript({ state }) {
   let say = step?.script?.say || [],
     close = step?.script?.close;
   if (!step) {
-    if (state.phase === "vote")
+    if (state.badgeElection)
+      say = [
+        "A aldeia elege o portador da Insígnia. Cada pessoa viva escolhe no seu telemóvel.",
+        "Todos têm um voto nesta eleição. Em caso de empate, voltamos a votar entre os candidatos empatados.",
+      ];
+    else if (state.phase === "vote")
       say = state.runoff
         ? [
             "A votação terminou empatada. Vamos votar novamente entre os suspeitos.",

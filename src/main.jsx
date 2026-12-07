@@ -1,3 +1,5 @@
+import BadgeElection from "./BadgeElection.jsx";
+import { DecisionHistory, ExportHistory } from "./DecisionHistory.jsx";
 import { observeKeyboardViewport } from "./keyboard-viewport.js";
 import { readNoteDraft, writeNoteDraft } from "./note-draft.js";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -80,7 +82,11 @@ function App() {
     !state?.isHost &&
     ((state?.myAction && !state.myAction.submitted) ||
       (state?.pack && !state.pack.locked) ||
-      (state?.phase === "vote" && state.me?.alive && !state.me?.jailed));
+      (state?.badgeElection && state.me?.alive) ||
+      (state?.phase === "vote" &&
+        !state.pendingTieBreak &&
+        state.me?.alive &&
+        !state.me?.jailed));
   // New screens and new calls start at their heading, never at the previous
   // screen's scroll offset. Live votes/submissions must not move the reader.
   const visibleTurn =
@@ -88,6 +94,7 @@ function App() {
       ? state?.isHost
         ? state?.step?.id
         : state?.myAction?.key ||
+          state?.badgeElection?.key ||
           (state?.pack ? `pack:${state.pack.round}` : "")
       : null;
   const lastScreen = useRef(null);
@@ -1137,8 +1144,7 @@ function Catalogue({ state, onCard }) {
 function Narrator({ state, act, busy, onCard }) {
   const [targets, setTargets] = useState([]),
     [reserve, setReserve] = useState(null),
-    [use, setUse] = useState(false),
-    [breakTie, setBreakTie] = useState("");
+    [use, setUse] = useState(false);
   const step = state.step;
   useEffect(() => {
     setTargets([]);
@@ -1186,7 +1192,9 @@ function Narrator({ state, act, busy, onCard }) {
           </div>
         )}
         <NarratorScript state={state} />
-        {step ? (
+        {state.badgeElection ? (
+          <BadgeElection state={state} act={act} busy={busy} />
+        ) : step ? (
           <>
             <div className="narration-heading narrator-action-heading">
               <span className="narration-icon">
@@ -1381,24 +1389,6 @@ function Narrator({ state, act, busy, onCard }) {
                   ))}
               </details>
             )}
-            {state.badge && (
-              <label>
-                Em caso de empate, escolha do portador da Insígnia
-                <select
-                  value={breakTie}
-                  onChange={(e) => setBreakTie(e.target.value)}
-                >
-                  <option value="">Escolher após contar os votos</option>
-                  {state.players
-                    .filter((p) => p.alive)
-                    .map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name}
-                      </option>
-                    ))}
-                </select>
-              </label>
-            )}
             <p className="muted small">
               {state.voteCount} de{" "}
               {state.players.filter((p) => p.alive && !p.jailed).length}{" "}
@@ -1407,9 +1397,7 @@ function Narrator({ state, act, busy, onCard }) {
             <button
               className="primary full"
               disabled={busy}
-              onClick={() =>
-                act("closeVote", { target: breakTie || undefined })
-              }
+              onClick={() => act("closeVote")}
             >
               Encerrar votação <ArrowRight size={18} />
             </button>
@@ -1451,6 +1439,15 @@ function Narrator({ state, act, busy, onCard }) {
                 </button>
               </div>
             )}
+            {!state.badge && (
+              <button
+                className="secondary full"
+                disabled={busy}
+                onClick={() => act("openBadgeElection")}
+              >
+                <Shield size={18} /> Eleger a Insígnia
+              </button>
+            )}
             <button
               className="primary full"
               disabled={busy}
@@ -1467,6 +1464,7 @@ function Narrator({ state, act, busy, onCard }) {
         <HostTable state={state} onCard={onCard} compact />
         {state.phase === "day" &&
           !state.step &&
+          !state.badgeElection &&
           state.players.filter((p) => p.alive && p.team === "lobos").length >=
             state.players.filter((p) => p.alive && p.team !== "lobos").length &&
           !state.players.some(
@@ -1522,7 +1520,11 @@ function Player({ state, send, onCard, busy }) {
   const me = state.me,
     r = role(me.role);
   const activeAction =
-    !!state.myAction || (me.alive && (state.phase === "vote" || !!state.pack));
+    !!state.myAction ||
+    (me.alive &&
+      (!!state.badgeElection ||
+        (state.phase === "vote" && !state.pendingTieBreak) ||
+        !!state.pack));
   const personalCard = (
     <section className="player-card-area">
       <div className="phase-label">
@@ -1624,7 +1626,9 @@ function Player({ state, send, onCard, busy }) {
     <div className={`player-layout ${activeAction ? "has-action" : ""}`}>
       {!activeAction && personalCard}
       <section className="player-events panel">
-        {state.myAction ? (
+        {state.badgeElection && me.alive ? (
+          <BadgeElection state={state} send={send} busy={busy} />
+        ) : state.myAction ? (
           <PowerAction
             key={state.myAction.key}
             action={state.myAction}
@@ -1662,6 +1666,19 @@ function Player({ state, send, onCard, busy }) {
               Quando chegar a tua vez, escolhe e confirma no teu telemóvel. Só
               tu e o narrador veem a tua ação.
             </div>
+          </>
+        ) : state.pendingTieBreak ? (
+          <>
+            <Shield size={32} />
+            <h2>A Insígnia está a desempatar.</h2>
+            <p>
+              Os votos estão fechados. Aguarda a escolha de{" "}
+              {
+                state.players.find((p) => p.id === state.pendingTieBreak.actor)
+                  ?.name
+              }{" "}
+              e a conclusão pelo narrador.
+            </p>
           </>
         ) : state.phase === "vote" ? (
           <>
@@ -1850,32 +1867,19 @@ function Village({ state, act }) {
           </div>
         ))}
       </div>
-      {state.isHost && state.phase === "day" && !state.step && (
-        <div className="badge-setting">
-          <Shield size={20} />
-          <label>
-            Registar a eleição da Insígnia
-            <select
-              value={state.badge || ""}
-              onChange={(e) => {
-                if (e.target.value) act("badge", { id: e.target.value });
-              }}
-            >
-              <option value="">Escolhe quem a aldeia elegeu</option>
-              {state.players
-                .filter((p) => p.alive)
-                .map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-            </select>
-          </label>
-          <p className="small muted">
-            O voto vale por dois. Em caso de empate, este jogador decide.
-          </p>
-        </div>
-      )}
+      {state.isHost &&
+        state.phase === "day" &&
+        !state.step &&
+        (state.badgeElection ? (
+          <BadgeElection state={state} act={act} />
+        ) : !state.badge ? (
+          <button
+            className="secondary"
+            onClick={() => act("openBadgeElection")}
+          >
+            <Shield size={18} /> Eleger a Insígnia nos telemóveis
+          </button>
+        ) : null)}
     </section>
   );
 }
@@ -1908,6 +1912,7 @@ function Notes({ state, act }) {
         </a>
       </div>
       <AuditHistory events={state.events} />
+      <DecisionHistory state={state} />
       <div className="notes-grid">
         <div className="panel">
           <h3>Os fios da história</h3>
@@ -2045,6 +2050,7 @@ function End({ state, act, onCard }) {
           </button>
         ))}
       </div>
+      <ExportHistory state={state} />
       <Scores state={state} act={act} />
       {state.isHost && (
         <button
@@ -2137,7 +2143,7 @@ function Rules() {
         ],
         [
           "A aldeia decide.",
-          "Cada jogador vota no seu telemóvel. O mais votado é eliminado. Sem Insígnia, repete-se a votação em caso de empate; um segundo empate não elimina ninguém.",
+          "Cada jogador vota no seu telemóvel. O mais votado é eliminado. Com Insígnia, o portador desempata no seu telemóvel. Sem Insígnia, repete-se a votação em caso de empate; um segundo empate não elimina ninguém.",
         ],
       ].map(([title, text], i) => (
         <div className="rule-step" key={title}>
