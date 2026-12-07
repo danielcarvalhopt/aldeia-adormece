@@ -75,3 +75,7 @@ A autorização usa tokens aleatórios distintos para o narrador e cada jogador.
 As cartas foram recortadas do cartaz fornecido (`AAA_cartaz_90x70.pdf`). As regras seguem `AAA_livro_regras.pdf`; o bloco e a música foram integrados a partir de `AAA_bloco_notas.pdf` e `AAA_banda_sonora.mp3`. Os originais do livro e do bloco estão disponíveis dentro da app.
 
 Coordenação e grafismo: André do Estaminé. Banda sonora: João Neves. Os 23 ilustradores e os autores dos jogos de origem estão identificados em [CREDITOS.md](CREDITOS.md), na app e no fecho da apresentação. Esta implementação não altera a autoria dos materiais nem constitui uma edição oficial.
+
+## Azure
+
+Preparação para Azure App Service no plano Linux existente: [plano, diagrama e procedimento de publicação](docs/DEPLOYMENT.md). Usar Node 24 (`.node-version`). O pipeline valida build e testes; a publicação é manual. Para gerar o ZIP após o build: `npm --ignore-scripts=false run package:azure`.

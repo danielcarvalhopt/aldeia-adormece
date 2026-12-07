@@ -11,3 +11,6 @@ test-results/
 *.log
 # Cópia local do vídeo; a versão publicada fica em output/video/.
 /A-Aldeia-Adormece-Apresentacao.mp4
+
+/output/deploy/
+/infra/*.json

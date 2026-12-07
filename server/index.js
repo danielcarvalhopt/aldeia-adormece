@@ -1,8 +1,9 @@
 import http from "node:http";
+import { openStore } from "./storage.js";
 import os from "node:os";
 import { WebSocketServer } from "ws";
 import { randomInt } from "node:crypto";
-import { readFile, mkdir, writeFile, rename, stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { createReadStream } from "node:fs";
 import {
@@ -17,27 +18,32 @@ import {
 const port = Number(process.env.PORT || 3017),
   production = process.env.NODE_ENV === "production";
 const dataDir = path.resolve(process.env.DATA_DIR || ".data");
-let saved = {};
-try {
-  saved = JSON.parse(await readFile(path.join(dataDir, "rooms.json"), "utf8"));
-} catch {}
-const rooms = new Map(Object.entries(saved)),
+const store = await openStore(dataDir);
+const rooms = store.rooms,
   clients = new Set();
-let persistence = Promise.resolve();
-function persist() {
-  const json = JSON.stringify(Object.fromEntries(rooms));
-  persistence = persistence
-    .then(async () => {
-      await mkdir(dataDir, { recursive: true });
-      await writeFile(path.join(dataDir, "rooms.tmp"), json, { mode: 0o600 });
-      await rename(
-        path.join(dataDir, "rooms.tmp"),
-        path.join(dataDir, "rooms.json"),
-      );
-    })
-    .catch((e) =>
-      console.error("Não foi possível guardar as salas:", e.message),
-    );
+let operations = Promise.resolve();
+let draining = false,
+  storageHealthy = true;
+const configuredUrl =
+  process.env.PUBLIC_URL ||
+  (process.env.WEBSITE_HOSTNAME
+    ? `https://${process.env.WEBSITE_HOSTNAME}`
+    : null);
+const publicUrl = configuredUrl ? new URL(configuredUrl).origin : null;
+if (publicUrl && !/^https?:/.test(publicUrl))
+  throw Error("PUBLIC_URL tem de usar HTTP ou HTTPS.");
+async function commit(g) {
+  const snapshot = new Map(rooms);
+  snapshot.set(g.code, g);
+  try {
+    await store.save(snapshot);
+    storageHealthy = true;
+  } catch {
+    storageHealthy = false;
+    console.error("Falha na persistência das salas.");
+    throw Error("Não foi possível guardar a jogada. Tenta novamente.");
+  }
+  rooms.set(g.code, g);
 }
 const vite = production
   ? null
@@ -71,8 +77,12 @@ const mime = {
 };
 const server = http.createServer(async (req, res) => {
   if (req.url === "/health") {
-    res.writeHead(200, { "Content-Type": "application/json" });
-    res.end('{"ok":true}');
+    const ok = !draining && storageHealthy;
+    res.writeHead(ok ? 200 : 503, {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    });
+    res.end(JSON.stringify({ ok }));
     return;
   }
   if (vite) {
@@ -138,10 +148,14 @@ const server = http.createServer(async (req, res) => {
 });
 const wss = new WebSocketServer({ noServer: true, maxPayload: 16384 });
 server.on("upgrade", (req, socket, head) => {
-  if (req.url !== "/ws") return;
+  if (draining || req.url !== "/ws") return socket.destroy();
   const origin = req.headers.origin;
   try {
-    if (origin && new URL(origin).host !== req.headers.host) {
+    if (
+      origin &&
+      new URL(origin).origin !==
+        (publicUrl || new URL(origin).protocol + "//" + req.headers.host)
+    ) {
       socket.destroy();
       return;
     }
@@ -178,89 +192,132 @@ wss.on("connection", (ws, req) => {
     addresses.find((a) => a.startsWith("10.")) ||
     addresses.find((a) => /^172\.(1[6-9]|2[0-9]|3[01])\./.test(a));
   ws.inviteBase =
-    process.env.PUBLIC_URL ||
+    publicUrl ||
     (/^(localhost|127\.0\.0\.1)(:|$)/.test(req.headers.host) && lan
       ? `http://${lan}:${port}`
       : req.headers.origin || `http://${req.headers.host}`);
   clients.add(ws);
   ws.count = 0;
   ws.window = Date.now();
+  ws.alive = true;
+  ws.on("pong", () => {
+    ws.alive = true;
+  });
   ws.on("message", (raw) => {
-    try {
-      if (Date.now() - ws.window > 10000) {
-        ws.count = 0;
-        ws.window = Date.now();
-      }
-      if (++ws.count > 100)
-        throw Error("Demasiados pedidos. Aguarda alguns segundos.");
-      const m = JSON.parse(raw);
-      let g;
-      if (m.type === "create") {
-        if (rooms.size >= 2000) throw Error("O servidor está cheio.");
-        let code;
-        do {
-          code = String(randomInt(100000, 1000000));
-        } while (rooms.has(code));
-        g = createGame(
-          code,
-          String(m.name || "")
-            .trim()
-            .slice(0, 40),
-        );
-        rooms.set(code, g);
-        ws.code = code;
-        ws.token = g.host;
-        send(ws, { type: "session", code, token: g.host });
-      } else if (m.type === "join") {
-        g = rooms.get(String(m.code));
-        if (!g) throw Error("Não encontrámos essa aldeia. Confirma o código.");
-        const p = addPlayer(g, m.name);
-        ws.code = g.code;
-        ws.token = p.token;
-        send(ws, { type: "session", code: g.code, token: p.token });
-      } else if (m.type === "resume") {
-        g = rooms.get(String(m.code));
-        if (!g) throw Error("Esta aldeia já não está disponível.");
-        view(g, m.token);
-        ws.code = g.code;
-        ws.token = m.token;
-      } else {
-        g = rooms.get(ws.code);
-        if (!g) throw Error("Entra numa aldeia primeiro.");
-        const draft = structuredClone(g);
-        if (m.type === "action") {
-          if (ws.token !== g.host)
-            throw Error("Só o narrador pode fazer isso.");
-          action(draft, m.action, m.data);
-        } else if (m.type === "powerChoice") {
-          const p = g.players.find((p) => p.token === ws.token);
-          if (!p) throw Error("Só os jogadores podem escolher.");
-          submitPower(draft, p.id, m);
-        } else if (m.type === "packVote" || m.type === "packConfirm") {
-          const p = g.players.find((p) => p.token === ws.token);
-          if (!p) throw Error("Só os jogadores podem votar.");
-          packAction(
-            draft,
-            p.id,
-            m.type === "packVote" ? "vote" : "confirm",
-            m,
-          );
-        } else if (m.type === "vote") {
-          const p = g.players.find((p) => p.token === ws.token);
-          if (!p) throw Error("Só os jogadores podem votar.");
-          vote(draft, p.id, m.target);
-        } else throw Error("Pedido desconhecido.");
-        g = draft;
-        rooms.set(g.code, g);
-      }
-      persist();
-      broadcast(g);
-    } catch (e) {
-      send(ws, { type: "error", message: e.message });
+    if (draining)
+      return send(ws, {
+        type: "error",
+        message: "Servidor a reiniciar. Aguarda a reconexão.",
+      });
+    // Bound accepted work before enqueuing, including while storage is slow.
+    if (Date.now() - ws.window > 10000) {
+      ws.count = 0;
+      ws.window = Date.now();
     }
+    if (++ws.count > 100)
+      return send(ws, {
+        type: "error",
+        message: "Demasiados pedidos. Aguarda alguns segundos.",
+      });
+    operations = operations.then(async () => {
+      try {
+        const m = JSON.parse(raw);
+        let g;
+        if (m.type === "create") {
+          if (rooms.size >= 2000) throw Error("O servidor está cheio.");
+          let code;
+          do {
+            code = String(randomInt(100000, 1000000));
+          } while (rooms.has(code));
+          g = createGame(
+            code,
+            String(m.name || "")
+              .trim()
+              .slice(0, 40),
+          );
+          await commit(g);
+          ws.code = code;
+          ws.token = g.host;
+          send(ws, { type: "session", code, token: g.host });
+        } else if (m.type === "join") {
+          g = structuredClone(rooms.get(String(m.code)));
+          if (!g)
+            throw Error("Não encontrámos essa aldeia. Confirma o código.");
+          const p = addPlayer(g, m.name);
+          await commit(g);
+          ws.code = g.code;
+          ws.token = p.token;
+          send(ws, { type: "session", code: g.code, token: p.token });
+        } else if (m.type === "resume") {
+          g = rooms.get(String(m.code));
+          if (!g) throw Error("Esta aldeia já não está disponível.");
+          view(g, m.token);
+          ws.code = g.code;
+          ws.token = m.token;
+        } else {
+          g = rooms.get(ws.code);
+          if (!g) throw Error("Entra numa aldeia primeiro.");
+          const draft = structuredClone(g);
+          if (m.type === "action") {
+            if (ws.token !== g.host)
+              throw Error("Só o narrador pode fazer isso.");
+            action(draft, m.action, m.data);
+          } else if (m.type === "powerChoice") {
+            const p = g.players.find((p) => p.token === ws.token);
+            if (!p) throw Error("Só os jogadores podem escolher.");
+            submitPower(draft, p.id, m);
+          } else if (m.type === "packVote" || m.type === "packConfirm") {
+            const p = g.players.find((p) => p.token === ws.token);
+            if (!p) throw Error("Só os jogadores podem votar.");
+            packAction(
+              draft,
+              p.id,
+              m.type === "packVote" ? "vote" : "confirm",
+              m,
+            );
+          } else if (m.type === "vote") {
+            const p = g.players.find((p) => p.token === ws.token);
+            if (!p) throw Error("Só os jogadores podem votar.");
+            vote(draft, p.id, m.target);
+          } else throw Error("Pedido desconhecido.");
+          g = draft;
+          await commit(g);
+        }
+        broadcast(g);
+      } catch (e) {
+        send(ws, { type: "error", message: e.message });
+      }
+    });
   });
   ws.on("close", () => clients.delete(ws));
 });
 server.listen(port, "0.0.0.0", () =>
   console.log(`A Aldeia Adormece — http://localhost:${port}`),
 );
+
+const heartbeat = setInterval(() => {
+  for (const ws of clients) {
+    if (!ws.alive) {
+      ws.terminate();
+      continue;
+    }
+    ws.alive = false;
+    ws.ping();
+  }
+}, 30000);
+heartbeat.unref();
+async function shutdown() {
+  if (draining) return;
+  draining = true;
+  clearInterval(heartbeat);
+  const deadline = setTimeout(() => process.exit(1), 20000);
+  deadline.unref();
+  server.close();
+  await operations;
+  for (const ws of clients) ws.close(1001, "Servidor a reiniciar");
+  await new Promise((resolve) => wss.close(resolve));
+  await vite?.close();
+  clearTimeout(deadline);
+}
+process.on("SIGTERM", shutdown);
+process.on("SIGINT", shutdown);
