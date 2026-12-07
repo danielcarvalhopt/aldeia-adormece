@@ -17,6 +17,13 @@ Versão publicada: `a185ce4517c4100a9fc5f08012f651b86926e740`. [CI validado e pa
 
 Em 7 de dezembro foi publicada a interface `6286c60`, validada pelo CI, através de três deployments estáticos (JavaScript, CSS e por último `dist/index.html`), todos com `--restart false`. O servidor e as ligações existentes não foram reiniciados. [Relatório da revisão mobile](MOBILE-QA.md). O pacote completo desse commit continua disponível no CI para futuras publicações integrais.
 
+Em 7 de dezembro foi publicada também a correção Safari iOS `547e9e2`, pelo
+mesmo processo estático, sem reiniciar o servidor. [CI com 78 testes e validação
+do pacote](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47815373632).
+Os SHA-256 de HTML, JavaScript e CSS públicos coincidem com o artefacto do CI;
+`/health` respondeu 200. A revisão de teclado usa XCTest no Safari iOS, conforme
+as instruções e limites no relatório mobile.
+
 ## Arquitetura
 
 ```mermaid

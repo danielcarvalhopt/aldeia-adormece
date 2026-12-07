@@ -65,3 +65,12 @@ bash tests/ios/run.sh UUID_DO_SIMULADOR http://127.0.0.1:3017
 O script guarda `.xcresult` e capturas em `tmp/safari-xctest-*/`. O Safari do
 simulador deve estar em inglês (os botões nativos, como Done, são localizados).
 São necessários teclado de software ativo e acesso à app no endereço escolhido.
+
+Resultado: os 78 testes Node passaram no CI `47815373632`; o cenário XCTest
+completo passou localmente e novamente contra a app Azure com a interface
+`547e9e2` (12 capturas, criação/entrada/edição/pesquisa/detalhe/navegação).
+Na verificação pública, os campos de criação e nome do jogador foram também
+validados acima da barra de acessórios do teclado. Evidência local desta sessão:
+`tmp/safari-xctest-20261207-120145/results.xcresult` e capturas exportadas em
+`output/safari-qa/public-*.png`. Não foi testado um iPhone físico nem orientação
+horizontal nesta revisão.
