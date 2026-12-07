@@ -44,7 +44,7 @@ npm --ignore-scripts=false run package:azure
 bash scripts/test-azure-package.sh
 ```
 
-O ZIP `output/deploy/aldeia.zip` inclui `dist`, servidor, dados das cartas usados pelo servidor, manifests de dependências e créditos. O manifest do pacote conserva apenas o script de arranque, para o Oryx não tentar recompilar um build já concluído. Exclui sessões locais, `.env`, vídeos de apresentação e `node_modules` do macOS. O Azure instala as dependências em Linux através de Oryx (`SCM_DO_BUILD_DURING_DEPLOYMENT=true`).
+O ZIP `output/deploy/aldeia.zip` inclui `dist`, servidor, dados das cartas usados pelo servidor, manifests de dependências e créditos. O manifest do pacote conserva apenas o script de arranque e a dependência de runtime `ws`, cujo JavaScript portátil vai incluído no ZIP. Exclui sessões locais, `.env`, vídeos de apresentação e dependências de compilação. O Azure recebe um pacote pronto (`SCM_DO_BUILD_DURING_DEPLOYMENT=false`), sem instalação npm no servidor. O teste do ZIP arranca exclusivamente com estes ficheiros e dependências.
 
 Os testes abrangem o jogo completo, privacidade, poderes, consenso, reconexão, reinício, gravação confirmada em disco, 25 entradas concorrentes, erro de escrita e recuperação, dados corrompidos, origem pública e encerramento. O CI também tem de passar em Linux antes da publicação.
 
