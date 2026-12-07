@@ -8,6 +8,7 @@ Webapp em português, pensada para jogar presencialmente com um narrador e 8–2
 
 - [Deployment Azure: estado atual, arquitetura, publicação e recuperação](docs/DEPLOYMENT.md)
 - [Revisão mobile e testes Safari iOS com teclado](docs/MOBILE-QA.md)
+- [Insígnia, histórico e validação com agentes](docs/BADGE-HISTORY-QA.md)
 
 ## Executar localmente
 
@@ -104,10 +105,11 @@ Estado verificado em **7 de dezembro de 2026**:
 
 | Componente | Versão publicada |
 | --- | --- |
-| Servidor | `a185ce4517c4100a9fc5f08012f651b86926e740` |
-| Interface, incluindo correções Safari/teclado | `547e9e2be5a5fc3b5ecf299464928138b8651fe6` |
+| Servidor e interface | `f3f95c16340ccf4924d52f595f5b20cde965e1f5` |
 
-A interface foi atualizada sem reiniciar o servidor. O [CI da interface publicada](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47815373632) passou; HTML/JS/CSS públicos foram comparados com o artefacto e o teste XCTest foi repetido contra a app Azure.
+Publicação integral validada pelo [CI: 88 testes e duas integrações sobre o ZIP](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47834725208). Depois do arranque, `/health` respondeu 200, HTML/JS/CSS coincidiram por SHA-256 com o artefacto e uma partida pública de oito jogadores concluiu eleição, desempate e exportação. Antes de publicar, dez agentes autónomos terminaram uma partida de quatro noites. [Resultados e limites da validação](docs/BADGE-HISTORY-QA.md).
+
+Esta atualização inclui alterações no servidor e no protocolo: quem já tinha a app aberta deve recarregar a página. O teste Safari/XCTest com teclado pertence à revisão anterior; não foi repetido nesta publicação.
 
 O [guia de deployment](docs/DEPLOYMENT.md) inclui o diagrama, configuração, preparação do pacote, comandos de publicação e recuperação:
 

@@ -6,29 +6,25 @@ Decisão: usar a subscrição Azure existente e partilhar o plano Linux B1 `asp-
 
 | Componente | Versão | Validação |
 | --- | --- | --- |
-| Servidor (deployment integral inicial) | `a185ce4517c4100a9fc5f08012f651b86926e740` | [CI e pacote inicial](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47733502962) |
-| Interface atual (inclui mobile e Safari/teclado) | `547e9e2be5a5fc3b5ecf299464928138b8651fe6` | [CI: 78 testes e integração sobre o ZIP](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47815373632) |
+| Servidor e interface | `f3f95c16340ccf4924d52f595f5b20cde965e1f5` | [CI: 88 testes e duas integrações contra o ZIP](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47834725208) |
 
-A interface foi publicada por atualizações estáticas: JavaScript, CSS e, no fim,
-`dist/index.html`, com `--restart false`. O servidor manteve a versão inicial e
-as ligações existentes. HTML/JS/CSS públicos coincidiram por SHA-256 com o
-artefacto do CI e `/health` respondeu 200. Commits posteriores apenas de
-documentação não alteram a versão em execução.
+Deployment integral Azure `ab4cab44-c884-49df-ad3e-0e2809a98daa`, concluído com `status: 4` e `complete: true`. SHA-256 do ZIP:
+`b0b006c4756623aa2401fc2b838039e8f7aed138b6f6b91cb1e55a7ab8e1792f`.
 
-A revisão publicada percorreu narrador e oito jogadores, poderes do Cupido e
-Caçador, consenso da alcateia, votação e vitória. Depois das correções Safari,
-o cenário XCTest de formulários e teclado passou localmente e contra o Azure,
-no simulador iPhone 17e. [Percursos, resultados e limites da revisão mobile](MOBILE-QA.md).
+Foi parada apenas esta app, instalado o ZIP validado e retomado o serviço. A sondagem de aquecimento do contentor demorou cerca de 44 segundos; o Azure confirmou o arranque às 14:03:24 UTC. As três outras apps do grupo mantiveram o estado `Running` nas verificações antes e depois. O runtime Azure reportou Node 24.22.3; o CI usa 24.21.0.
 
-O deployment integral inicial também validou reconexão e recuperação de sala e
-notas após reinício. O seu identificador Azure é
-`31cf6892-fae9-4e5c-8caf-e004882b912b`; SHA-256 do ZIP inicial:
-`1d11be102f86bd32e69a31816f2db3234d57e8a174952668212e5fe57292de21`.
-A interface intermédia `6286c60` foi substituída pela versão atual indicada acima.
+Validação depois da publicação:
 
-As outras apps do plano permaneceram em execução nas verificações realizadas.
-A capacidade sob carga prolongada, os backups externos e a limpeza automática
-de salas continuam por validar/configurar.
+- `/health`: HTTP 200, `{"ok":true}`.
+- HTML, JavaScript e CSS públicos idênticos por SHA-256 aos ficheiros do artefacto.
+- Sala pública **310966**, narrador e oito clientes WSS: partida completa, eleição digital, desempate privado, resultado final e histórico completo; histórico do narrador ausente nas projeções dos jogadores.
+- [Partida autónoma de dez agentes, testes de persistência e revisão da interface](BADGE-HISTORY-QA.md).
+
+A alteração de protocolo exige recarregar os clientes já abertos. Salas anteriores continuam recuperáveis, com indicação de histórico parcial. O estado mantém-se fora de `wwwroot`, em `/home/aldeia-data`.
+
+A revisão anterior Safari/XCTest com teclado validou a interface `547e9e2` localmente e no Azure; não foi repetida nesta publicação. [Percursos e limites](MOBILE-QA.md). O servidor anterior era `a185ce4`; ambos foram substituídos pelo deployment integral acima. Commits posteriores só de documentação não alteram a versão em execução.
+
+Backups externos, limpeza automática de salas e capacidade sob carga prolongada continuam por configurar/validar.
 
 ## Arquitetura
 
@@ -85,10 +81,10 @@ referem-se apenas à app `aldeia-adormece-dc`, no grupo `rg-socios-arcum`.
 ### Obter o pacote validado
 
 Com GitHub CLI autenticado no repositório, descarregar o artefacto do run
-pretendido (o exemplo é a interface atualmente publicada):
+pretendido (o exemplo é o deployment integral atualmente publicado):
 
 ```sh
-CI_RUN=47815373632
+CI_RUN=47834725208
 CI_DIR="output/deploy/ci-$CI_RUN"
 gh run view "$CI_RUN" --json headSha,status,conclusion
 gh run download "$CI_RUN" --name azure-app --dir "$CI_DIR"

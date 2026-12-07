@@ -1,0 +1,649 @@
+{
+  "code": "207255",
+  "phase": "ended",
+  "round": 4,
+  "winner": {
+    "title": "A aldeia ficou em silêncio.",
+    "team": "nenhuma",
+    "ids": []
+  },
+  "sessions": 11,
+  "commands": 115,
+  "discussion": 80,
+  "serverErrors": 0,
+  "privateProjectionsChecked": 1095,
+  "lockedPackStatesChecked": 10,
+  "players": [
+    {
+      "name": "Alice",
+      "role": "cupido",
+      "alive": false,
+      "death": {
+        "round": 4,
+        "phase": "night",
+        "role": "cupido",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "alcateia",
+            "actors": [
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco"
+              }
+            ],
+            "caught": false
+          }
+        ]
+      },
+      "powers": [
+        {
+          "id": "cupido",
+          "label": "Laço dos apaixonados",
+          "status": "Usado",
+          "uses": 1,
+          "lastUse": {
+            "id": "ef28cbf4-7dca-44c7-b620-d95262d4385a",
+            "at": "2026-12-07T13:32:14.986Z",
+            "round": 1,
+            "phase": "night",
+            "kind": "cupido",
+            "type": "power",
+            "actors": [
+              {
+                "id": "7e694378-8f0c-4f5e-87a2-9a488e816fd8",
+                "name": "Alice",
+                "role": "cupido",
+                "team": "aldeia"
+              }
+            ],
+            "targets": [
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco",
+                "team": "lobos"
+              },
+              {
+                "id": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6",
+                "name": "Hugo",
+                "role": "aldeao",
+                "team": "aldeia"
+              }
+            ],
+            "detail": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bruno",
+      "role": "bruxa",
+      "alive": false,
+      "death": {
+        "round": 3,
+        "phase": "night",
+        "role": "bruxa",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "alcateia",
+            "actors": [
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco"
+              }
+            ],
+            "caught": false
+          }
+        ]
+      },
+      "powers": [
+        {
+          "id": "cura",
+          "label": "Poção curativa",
+          "status": "Usado",
+          "uses": 1,
+          "lastUse": {
+            "id": "e8531c1c-ff03-4d84-996e-0278a66c0deb",
+            "at": "2026-12-07T13:34:26.392Z",
+            "round": 1,
+            "phase": "night",
+            "kind": "cura",
+            "type": "power",
+            "actors": [
+              {
+                "id": "c47d7203-5633-4494-9284-c5c96e623ba7",
+                "name": "Bruno",
+                "role": "bruxa",
+                "team": "aldeia"
+              }
+            ],
+            "targets": [
+              {
+                "id": "c47d7203-5633-4494-9284-c5c96e623ba7",
+                "name": "Bruno",
+                "role": "bruxa",
+                "team": "aldeia"
+              }
+            ],
+            "detail": ""
+          }
+        },
+        {
+          "id": "veneno",
+          "label": "Poção venenosa",
+          "status": "Usado",
+          "uses": 1,
+          "lastUse": {
+            "id": "56a249a1-c749-433b-81ec-c1806255d2e6",
+            "at": "2026-12-07T13:53:37.223Z",
+            "round": 3,
+            "phase": "night",
+            "kind": "veneno",
+            "type": "power",
+            "actors": [
+              {
+                "id": "c47d7203-5633-4494-9284-c5c96e623ba7",
+                "name": "Bruno",
+                "role": "bruxa",
+                "team": "aldeia"
+              }
+            ],
+            "targets": [
+              {
+                "id": "5d8248ab-621d-4863-b50e-fa574a31fc02",
+                "name": "Graça",
+                "role": "aldeao",
+                "team": "aldeia"
+              }
+            ],
+            "detail": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Carla",
+      "role": "cacador",
+      "alive": false,
+      "death": {
+        "round": 4,
+        "phase": "day",
+        "role": "cacador",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "aldeia",
+            "actors": [
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco"
+              },
+              {
+                "id": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6",
+                "name": "Hugo",
+                "role": "aldeao"
+              }
+            ]
+          }
+        ]
+      },
+      "powers": [
+        {
+          "id": "cacador",
+          "label": "Disparo do Caçador",
+          "status": "Usado",
+          "uses": 1,
+          "lastUse": {
+            "id": "b60c2b46-2667-4a39-a2a3-2f13fd6055a2",
+            "at": "2026-12-07T14:00:00.969Z",
+            "round": 4,
+            "phase": "day",
+            "kind": "cacador",
+            "type": "power",
+            "actors": [
+              {
+                "id": "3926d9c2-f6be-4c14-9059-153d4280fa54",
+                "name": "Carla",
+                "role": "cacador",
+                "team": "aldeia"
+              }
+            ],
+            "targets": [
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco",
+                "team": "lobos"
+              }
+            ],
+            "detail": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Duarte",
+      "role": "lobeco",
+      "alive": false,
+      "death": {
+        "round": 4,
+        "phase": "day",
+        "role": "lobeco",
+        "team": "lobos",
+        "causes": [
+          {
+            "kind": "cacador",
+            "actors": [
+              {
+                "id": "3926d9c2-f6be-4c14-9059-153d4280fa54",
+                "name": "Carla",
+                "role": "cacador"
+              }
+            ]
+          }
+        ]
+      },
+      "powers": [
+        {
+          "id": "alcateia",
+          "label": "Caçada da alcateia",
+          "status": "Eliminado",
+          "uses": 4,
+          "lastUse": {
+            "id": "6c30646a-f966-489e-b2f9-90604cc9c57b",
+            "at": "2026-12-07T13:57:22.175Z",
+            "round": 4,
+            "phase": "night",
+            "kind": "alcateia",
+            "type": "power",
+            "actors": [
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco",
+                "team": "lobos"
+              }
+            ],
+            "targets": [
+              {
+                "id": "7e694378-8f0c-4f5e-87a2-9a488e816fd8",
+                "name": "Alice",
+                "role": "cupido",
+                "team": "aldeia"
+              }
+            ],
+            "detail": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eva",
+      "role": "vidente",
+      "alive": false,
+      "death": {
+        "round": 2,
+        "phase": "night",
+        "role": "vidente",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "alcateia",
+            "actors": [
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco"
+              },
+              {
+                "id": "f76de88d-2cac-4762-a1b6-0b375e2d27b7",
+                "name": "Inês",
+                "role": "lobeco"
+              }
+            ],
+            "caught": false
+          }
+        ]
+      },
+      "powers": [
+        {
+          "id": "vidente",
+          "label": "Visão da Vidente",
+          "status": "Eliminado",
+          "uses": 1,
+          "lastUse": {
+            "id": "f411faa9-e078-4b1a-9b56-715e88f1671d",
+            "at": "2026-12-07T13:35:39.470Z",
+            "round": 1,
+            "phase": "night",
+            "kind": "vidente",
+            "type": "power",
+            "actors": [
+              {
+                "id": "1a6020e9-85fe-4f98-9b2d-0f7b46ff4c4c",
+                "name": "Eva",
+                "role": "vidente",
+                "team": "aldeia"
+              }
+            ],
+            "targets": [
+              {
+                "id": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6",
+                "name": "Hugo",
+                "role": "aldeao",
+                "team": "aldeia"
+              }
+            ],
+            "detail": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filipe",
+      "role": "aldeao",
+      "alive": false,
+      "death": {
+        "round": 3,
+        "phase": "day",
+        "role": "aldeao",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "aldeia",
+            "actors": [
+              {
+                "id": "7e694378-8f0c-4f5e-87a2-9a488e816fd8",
+                "name": "Alice",
+                "role": "cupido"
+              },
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco"
+              },
+              {
+                "id": "3926d9c2-f6be-4c14-9059-153d4280fa54",
+                "name": "Carla",
+                "role": "cacador"
+              },
+              {
+                "id": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6",
+                "name": "Hugo",
+                "role": "aldeao"
+              }
+            ]
+          }
+        ]
+      },
+      "powers": []
+    },
+    {
+      "name": "Graça",
+      "role": "aldeao",
+      "alive": false,
+      "death": {
+        "round": 3,
+        "phase": "night",
+        "role": "aldeao",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "veneno",
+            "actors": [
+              {
+                "id": "c47d7203-5633-4494-9284-c5c96e623ba7",
+                "name": "Bruno",
+                "role": "bruxa"
+              }
+            ],
+            "caught": false
+          }
+        ]
+      },
+      "powers": []
+    },
+    {
+      "name": "Hugo",
+      "role": "aldeao",
+      "alive": false,
+      "death": {
+        "round": 4,
+        "phase": "day",
+        "role": "aldeao",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "desgosto",
+            "actors": [
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco"
+              }
+            ]
+          }
+        ]
+      },
+      "powers": []
+    },
+    {
+      "name": "Inês",
+      "role": "lobeco",
+      "alive": false,
+      "death": {
+        "round": 2,
+        "phase": "day",
+        "role": "lobeco",
+        "team": "lobos",
+        "causes": [
+          {
+            "kind": "aldeia",
+            "actors": [
+              {
+                "id": "3926d9c2-f6be-4c14-9059-153d4280fa54",
+                "name": "Carla",
+                "role": "cacador"
+              },
+              {
+                "id": "7e694378-8f0c-4f5e-87a2-9a488e816fd8",
+                "name": "Alice",
+                "role": "cupido"
+              },
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco"
+              },
+              {
+                "id": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6",
+                "name": "Hugo",
+                "role": "aldeao"
+              }
+            ]
+          }
+        ]
+      },
+      "powers": [
+        {
+          "id": "alcateia",
+          "label": "Caçada da alcateia",
+          "status": "Eliminado",
+          "uses": 2,
+          "lastUse": {
+            "id": "64819dda-ae2b-4ada-a82f-29f602f3414a",
+            "at": "2026-12-07T13:45:54.232Z",
+            "round": 2,
+            "phase": "night",
+            "kind": "alcateia",
+            "type": "power",
+            "actors": [
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco",
+                "team": "lobos"
+              },
+              {
+                "id": "f76de88d-2cac-4762-a1b6-0b375e2d27b7",
+                "name": "Inês",
+                "role": "lobeco",
+                "team": "lobos"
+              }
+            ],
+            "targets": [
+              {
+                "id": "1a6020e9-85fe-4f98-9b2d-0f7b46ff4c4c",
+                "name": "Eva",
+                "role": "vidente",
+                "team": "aldeia"
+              }
+            ],
+            "detail": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "João",
+      "role": "aldeao",
+      "alive": false,
+      "death": {
+        "round": 1,
+        "phase": "day",
+        "role": "aldeao",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "aldeia",
+            "actors": [
+              {
+                "id": "7e694378-8f0c-4f5e-87a2-9a488e816fd8",
+                "name": "Alice",
+                "role": "cupido"
+              },
+              {
+                "id": "3926d9c2-f6be-4c14-9059-153d4280fa54",
+                "name": "Carla",
+                "role": "cacador"
+              },
+              {
+                "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+                "name": "Duarte",
+                "role": "lobeco"
+              },
+              {
+                "id": "1a6020e9-85fe-4f98-9b2d-0f7b46ff4c4c",
+                "name": "Eva",
+                "role": "vidente"
+              },
+              {
+                "id": "5d8248ab-621d-4863-b50e-fa574a31fc02",
+                "name": "Graça",
+                "role": "aldeao"
+              },
+              {
+                "id": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6",
+                "name": "Hugo",
+                "role": "aldeao"
+              },
+              {
+                "id": "f76de88d-2cac-4762-a1b6-0b375e2d27b7",
+                "name": "Inês",
+                "role": "lobeco"
+              }
+            ]
+          }
+        ]
+      },
+      "powers": []
+    }
+  ],
+  "scores": [
+    {
+      "id": "7e694378-8f0c-4f5e-87a2-9a488e816fd8",
+      "team": 0,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 0
+    },
+    {
+      "id": "c47d7203-5633-4494-9284-c5c96e623ba7",
+      "team": 0,
+      "survival": 0,
+      "power": -5,
+      "couple": 0,
+      "total": -5
+    },
+    {
+      "id": "3926d9c2-f6be-4c14-9059-153d4280fa54",
+      "team": 0,
+      "survival": 0,
+      "power": 5,
+      "couple": 0,
+      "total": 5
+    },
+    {
+      "id": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+      "team": 0,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 0
+    },
+    {
+      "id": "1a6020e9-85fe-4f98-9b2d-0f7b46ff4c4c",
+      "team": 0,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 0
+    },
+    {
+      "id": "cc77e3f1-6b4c-4533-b41f-c037da59e1d0",
+      "team": 0,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 0
+    },
+    {
+      "id": "5d8248ab-621d-4863-b50e-fa574a31fc02",
+      "team": 0,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 0
+    },
+    {
+      "id": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6",
+      "team": 0,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 0
+    },
+    {
+      "id": "f76de88d-2cac-4762-a1b6-0b375e2d27b7",
+      "team": 0,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 0
+    },
+    {
+      "id": "de354c94-b1d1-4914-bbc9-a11cf6818a3e",
+      "team": 0,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 0
+    }
+  ]
+}

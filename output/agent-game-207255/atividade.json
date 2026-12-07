@@ -1,0 +1,2705 @@
+[
+  {
+    "seq": 1,
+    "time": "2026-12-07T13:31:36.539Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "create",
+      "name": "Partida de agentes — 10 jogadores"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 3,
+    "time": "2026-12-07T13:31:36.848Z",
+    "kind": "command",
+    "actor": "p01",
+    "message": {
+      "type": "join",
+      "code": "207255",
+      "name": "Alice"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 6,
+    "time": "2026-12-07T13:31:37.155Z",
+    "kind": "command",
+    "actor": "p02",
+    "message": {
+      "type": "join",
+      "code": "207255",
+      "name": "Bruno"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 10,
+    "time": "2026-12-07T13:31:37.458Z",
+    "kind": "command",
+    "actor": "p03",
+    "message": {
+      "type": "join",
+      "code": "207255",
+      "name": "Carla"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 15,
+    "time": "2026-12-07T13:31:37.762Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "join",
+      "code": "207255",
+      "name": "Duarte"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 21,
+    "time": "2026-12-07T13:31:38.066Z",
+    "kind": "command",
+    "actor": "p05",
+    "message": {
+      "type": "join",
+      "code": "207255",
+      "name": "Eva"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 28,
+    "time": "2026-12-07T13:31:38.370Z",
+    "kind": "command",
+    "actor": "p06",
+    "message": {
+      "type": "join",
+      "code": "207255",
+      "name": "Filipe"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 36,
+    "time": "2026-12-07T13:31:38.674Z",
+    "kind": "command",
+    "actor": "p07",
+    "message": {
+      "type": "join",
+      "code": "207255",
+      "name": "Graça"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 45,
+    "time": "2026-12-07T13:31:38.977Z",
+    "kind": "command",
+    "actor": "p08",
+    "message": {
+      "type": "join",
+      "code": "207255",
+      "name": "Hugo"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 55,
+    "time": "2026-12-07T13:31:39.280Z",
+    "kind": "command",
+    "actor": "p09",
+    "message": {
+      "type": "join",
+      "code": "207255",
+      "name": "Inês"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 66,
+    "time": "2026-12-07T13:31:39.586Z",
+    "kind": "command",
+    "actor": "p10",
+    "message": {
+      "type": "join",
+      "code": "207255",
+      "name": "João"
+    },
+    "reason": "",
+    "before": {}
+  },
+  {
+    "seq": 78,
+    "time": "2026-12-07T13:31:43.810Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "configure",
+      "data": {
+        "mode": "normal",
+        "specials": [
+          "cupido",
+          "vidente",
+          "bruxa",
+          "cacador"
+        ]
+      }
+    },
+    "reason": "",
+    "before": {
+      "phase": "lobby",
+      "round": 0,
+      "revision": 0
+    }
+  },
+  {
+    "seq": 90,
+    "time": "2026-12-07T13:31:46.778Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "start",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "lobby",
+      "round": 0,
+      "revision": 1
+    }
+  },
+  {
+    "seq": 102,
+    "time": "2026-12-07T13:31:47.086Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "A aldeia adormece. Todos fecham os olhos. Escutem a minha voz e só acordem quando forem chamados. O Cupido acorda. Escolhe duas pessoas no telemóvel e confirma. Podes escolher-te a ti próprio."
+  },
+  {
+    "seq": 103,
+    "time": "2026-12-07T13:32:02.672Z",
+    "kind": "command",
+    "actor": "p01",
+    "message": {
+      "type": "powerChoice",
+      "key": "93da0459-72b9-44ca-a1de-c66dc59dabb7:1:night:cupido",
+      "targets": [
+        "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a",
+        "6eb8b9f5-eb31-434d-964b-99a6d32a47e6"
+      ]
+    },
+    "reason": "Uno Duarte e Hugo sem informação sobre papéis. Evito incluir-me para conservar a minha condição de vitória da aldeia; a ligação poderá eliminar um lobo por desgosto.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 2
+    }
+  },
+  {
+    "seq": 115,
+    "time": "2026-12-07T13:32:14.982Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "O Cupido volta a adormecer."
+  },
+  {
+    "seq": 116,
+    "time": "2026-12-07T13:32:14.985Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 3
+    }
+  },
+  {
+    "seq": 128,
+    "time": "2026-12-07T13:32:15.292Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "Os Apaixonados acordam. Consultem o nome do vosso par na app e confirmem. Não mostrem as cartas um ao outro. A partir de agora, os vossos destinos estão ligados."
+  },
+  {
+    "seq": 129,
+    "time": "2026-12-07T13:32:30.333Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "powerChoice",
+      "key": "f362dda0-b37e-423e-9f47-79bdc1723f85:1:night:apaixonados",
+      "targets": []
+    },
+    "reason": "Reconheço Hugo como meu par e procurarei preservar a sobrevivência de ambos.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 4
+    }
+  },
+  {
+    "seq": 141,
+    "time": "2026-12-07T13:32:35.041Z",
+    "kind": "command",
+    "actor": "p08",
+    "message": {
+      "type": "powerChoice",
+      "key": "f362dda0-b37e-423e-9f47-79bdc1723f85:1:night:apaixonados",
+      "targets": []
+    },
+    "reason": "Reconheço Duarte como meu par e confirmo a informação.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 5
+    }
+  },
+  {
+    "seq": 153,
+    "time": "2026-12-07T13:32:52.712Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "Os Apaixonados voltam a adormecer."
+  },
+  {
+    "seq": 154,
+    "time": "2026-12-07T13:32:52.715Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 6
+    }
+  },
+  {
+    "seq": 166,
+    "time": "2026-12-07T13:32:53.024Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "A alcateia acorda. Todos os outros mantêm os olhos fechados. Lobos, escolham a vossa vítima nos telemóveis. Podem ver os votos uns dos outros e mudar de alvo. Quando todos concordarem, cada Lobo confirma o voto. A decisão só fica fechada quando todos tiverem confirmado."
+  },
+  {
+    "seq": 167,
+    "time": "2026-12-07T13:33:03.667Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "packVote",
+      "round": 1,
+      "target": "c47d7203-5633-4494-9284-c5c96e623ba7"
+    },
+    "reason": "Sem indícios de papéis nesta primeira noite, escolho Bruno; preservo Hugo, cujo destino está ligado ao meu.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 7
+    }
+  },
+  {
+    "seq": 179,
+    "time": "2026-12-07T13:33:12.528Z",
+    "kind": "command",
+    "actor": "p09",
+    "message": {
+      "type": "packVote",
+      "round": 1,
+      "target": "c47d7203-5633-4494-9284-c5c96e623ba7"
+    },
+    "reason": "Sem informação especial sobre alvos na primeira noite, concordo com a preferência visível de Duarte por Bruno para garantir ataque coordenado.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 8
+    }
+  },
+  {
+    "seq": 191,
+    "time": "2026-12-07T13:33:15.808Z",
+    "kind": "command",
+    "actor": "p09",
+    "message": {
+      "type": "packConfirm",
+      "round": 1,
+      "version": 2
+    },
+    "reason": "Confirmo o consenso atual em Bruno.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 9
+    }
+  },
+  {
+    "seq": 203,
+    "time": "2026-12-07T13:33:31.280Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "packConfirm",
+      "round": 1,
+      "version": 2
+    },
+    "reason": "Consenso em Bruno corresponde ao meu voto; confirmo esta versão.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 10
+    }
+  },
+  {
+    "seq": 215,
+    "time": "2026-12-07T13:33:39.797Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "Os Lobos voltam a adormecer."
+  },
+  {
+    "seq": 216,
+    "time": "2026-12-07T13:33:39.800Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 11
+    }
+  },
+  {
+    "seq": 228,
+    "time": "2026-12-07T13:33:40.110Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "A Bruxa acorda. No teu telemóvel estão as vítimas que podes salvar. Se ainda tens a poção curativa, podes salvar uma delas ou guardar a poção."
+  },
+  {
+    "seq": 229,
+    "time": "2026-12-07T13:33:53.499Z",
+    "kind": "command",
+    "actor": "p02",
+    "message": {
+      "type": "powerChoice",
+      "key": "0c1809ba-06c8-4fc1-97f0-ddef30a4268e:1:night:cura",
+      "targets": [
+        "c47d7203-5633-4494-9284-c5c96e623ba7"
+      ]
+    },
+    "reason": "Salvar-me preserva uma aldeã confirmada para mim e a poção venenosa para quando houver informação.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 12
+    }
+  },
+  {
+    "seq": 241,
+    "time": "2026-12-07T13:34:26.388Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "A Bruxa mantém os olhos abertos."
+  },
+  {
+    "seq": 242,
+    "time": "2026-12-07T13:34:26.392Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 13
+    }
+  },
+  {
+    "seq": 254,
+    "time": "2026-12-07T13:34:26.701Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "Bruxa, se ainda tens a poção venenosa, podes escolher uma pessoa para eliminar ou guardar a poção."
+  },
+  {
+    "seq": 255,
+    "time": "2026-12-07T13:34:43.230Z",
+    "kind": "command",
+    "actor": "p02",
+    "message": {
+      "type": "powerChoice",
+      "key": "9cd527b5-2f01-41c9-ba2b-24fc9b85decb:1:night:veneno",
+      "targets": []
+    },
+    "reason": "Sem indícios sobre os lobos, envenenar agora arrisca sobretudo matar aldeia. Guardo para uma suspeita informada.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 14
+    }
+  },
+  {
+    "seq": 267,
+    "time": "2026-12-07T13:34:58.088Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "A Bruxa volta a adormecer."
+  },
+  {
+    "seq": 268,
+    "time": "2026-12-07T13:34:58.091Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 15
+    }
+  },
+  {
+    "seq": 280,
+    "time": "2026-12-07T13:34:58.402Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "A Vidente acorda. Escolhe uma pessoa no telemóvel. Receberás em segredo se é Lobo ou Aldeão, quando eu concluir a etapa."
+  },
+  {
+    "seq": 281,
+    "time": "2026-12-07T13:35:11.417Z",
+    "kind": "command",
+    "actor": "p05",
+    "message": {
+      "type": "powerChoice",
+      "key": "1a211d4c-1681-4680-ae25-daa6f93f767d:1:night:vidente",
+      "targets": [
+        "6eb8b9f5-eb31-434d-964b-99a6d32a47e6"
+      ]
+    },
+    "reason": "Investigo Hugo na primeira noite; ainda não há informação pública que distinga os candidatos.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 16
+    }
+  },
+  {
+    "seq": 293,
+    "time": "2026-12-07T13:35:39.465Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 1,
+    "text": "A Vidente volta a adormecer."
+  },
+  {
+    "seq": 294,
+    "time": "2026-12-07T13:35:39.469Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 1,
+      "revision": 17
+    }
+  },
+  {
+    "seq": 306,
+    "time": "2026-12-07T13:35:39.819Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "openBadgeElection",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 18
+    }
+  },
+  {
+    "seq": 318,
+    "time": "2026-12-07T13:35:53.678Z",
+    "kind": "command",
+    "actor": "p01",
+    "message": {
+      "type": "badgeVote",
+      "key": "11b3468b-9614-4b77-bd29-ac437d1de6b9",
+      "target": "7e694378-8f0c-4f5e-87a2-9a488e816fd8"
+    },
+    "reason": "Voto em mim: sou a única pessoa que sei estar com a aldeia e sem vínculo de apaixonados.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 19
+    }
+  },
+  {
+    "seq": 330,
+    "time": "2026-12-07T13:35:57.560Z",
+    "kind": "command",
+    "actor": "p02",
+    "message": {
+      "type": "badgeVote",
+      "key": "11b3468b-9614-4b77-bd29-ac437d1de6b9",
+      "target": "c47d7203-5633-4494-9284-c5c96e623ba7"
+    },
+    "reason": "Voto em mim porque conheço a minha lealdade à aldeia e ainda não há informação pública sobre outros.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 20
+    }
+  },
+  {
+    "seq": 342,
+    "time": "2026-12-07T13:36:03.026Z",
+    "kind": "command",
+    "actor": "p03",
+    "message": {
+      "type": "badgeVote",
+      "key": "11b3468b-9614-4b77-bd29-ac437d1de6b9",
+      "target": "3926d9c2-f6be-4c14-9059-153d4280fa54"
+    },
+    "reason": "Voto em mim: sou a única pessoa que sei com certeza pertencer à aldeia.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 21
+    }
+  },
+  {
+    "seq": 354,
+    "time": "2026-12-07T13:36:21.207Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "badgeVote",
+      "key": "11b3468b-9614-4b77-bd29-ac437d1de6b9",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Voto em mim para poder controlar desempates e proteger a minha sobrevivência e a de Hugo.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 22
+    }
+  },
+  {
+    "seq": 366,
+    "time": "2026-12-07T13:36:27.542Z",
+    "kind": "command",
+    "actor": "p05",
+    "message": {
+      "type": "badgeVote",
+      "key": "11b3468b-9614-4b77-bd29-ac437d1de6b9",
+      "target": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6"
+    },
+    "reason": "Hugo foi investigado como Aldeão; atribuir-lhe a insígnia mantém o desempate fora da alcateia sem revelar o meu papel.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 23
+    }
+  },
+  {
+    "seq": 378,
+    "time": "2026-12-07T13:36:29.056Z",
+    "kind": "command",
+    "actor": "p06",
+    "message": {
+      "type": "badgeVote",
+      "key": "11b3468b-9614-4b77-bd29-ac437d1de6b9",
+      "target": "cc77e3f1-6b4c-4533-b41f-c037da59e1d0"
+    },
+    "reason": "Sou o único candidato cujo alinhamento aldeão conheço com certeza; voto em mim para manter o desempate nas mãos da aldeia.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 24
+    }
+  },
+  {
+    "seq": 390,
+    "time": "2026-12-07T13:36:54.363Z",
+    "kind": "command",
+    "actor": "p07",
+    "message": {
+      "type": "badgeVote",
+      "key": "11b3468b-9614-4b77-bd29-ac437d1de6b9",
+      "target": "5d8248ab-621d-4863-b50e-fa574a31fc02"
+    },
+    "reason": "Sou a única pessoa que sei ser da aldeia; quero manter a decisão de desempate em mãos seguras.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 25
+    }
+  },
+  {
+    "seq": 402,
+    "time": "2026-12-07T13:37:03.384Z",
+    "kind": "command",
+    "actor": "p08",
+    "message": {
+      "type": "badgeVote",
+      "key": "11b3468b-9614-4b77-bd29-ac437d1de6b9",
+      "target": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6"
+    },
+    "reason": "Sou aldeão confirmado para mim e posso proteger a aldeia e o meu par num desempate; voto em mim.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 26
+    }
+  },
+  {
+    "seq": 414,
+    "time": "2026-12-07T13:37:06.261Z",
+    "kind": "command",
+    "actor": "p09",
+    "message": {
+      "type": "badgeVote",
+      "key": "11b3468b-9614-4b77-bd29-ac437d1de6b9",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Aproveito a dispersão de votos para dar vantagem ao meu aliado Duarte e tentar colocar a Insígnia na alcateia.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 27
+    }
+  },
+  {
+    "seq": 426,
+    "time": "2026-12-07T13:37:17.579Z",
+    "kind": "command",
+    "actor": "p10",
+    "message": {
+      "type": "badgeVote",
+      "key": "11b3468b-9614-4b77-bd29-ac437d1de6b9",
+      "target": "de354c94-b1d1-4914-bbc9-a11cf6818a3e"
+    },
+    "reason": "Voto em mim porque sou o único candidato cuja equipa aldeia conheço com certeza; ainda não há informação pública para confiar noutro.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 28
+    }
+  },
+  {
+    "seq": 438,
+    "time": "2026-12-07T13:37:33.081Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "closeBadgeElection",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 29
+    }
+  },
+  {
+    "seq": 450,
+    "time": "2026-12-07T13:37:47.657Z",
+    "kind": "command",
+    "actor": "p01",
+    "message": {
+      "type": "badgeVote",
+      "key": "9a46444a-4658-4c2d-a929-6ca1241da74a",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Ambos os elegíveis são apaixonados, sem informação que distinga os seus papéis. Escolho Duarte por desempate neutro; não considero a Insígnia prova de inocência.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 30
+    }
+  },
+  {
+    "seq": 462,
+    "time": "2026-12-07T13:37:49.046Z",
+    "kind": "command",
+    "actor": "p02",
+    "message": {
+      "type": "badgeVote",
+      "key": "9a46444a-4658-4c2d-a929-6ca1241da74a",
+      "target": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6"
+    },
+    "reason": "Entre Hugo e Duarte não há indício diferenciador disponível. Escolho Hugo para resolver a eleição, sem considerar isso confirmação de equipa.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 31
+    }
+  },
+  {
+    "seq": 474,
+    "time": "2026-12-07T13:37:53.673Z",
+    "kind": "command",
+    "actor": "p03",
+    "message": {
+      "type": "badgeVote",
+      "key": "9a46444a-4658-4c2d-a929-6ca1241da74a",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Sem indícios distintivos entre os candidatos, escolho Duarte para resolver a eleição.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 32
+    }
+  },
+  {
+    "seq": 486,
+    "time": "2026-12-07T13:38:11.251Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "badgeVote",
+      "key": "9a46444a-4658-4c2d-a929-6ca1241da74a",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Mantenho candidatura própria para decidir desempates favoráveis à minha sobrevivência.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 33
+    }
+  },
+  {
+    "seq": 498,
+    "time": "2026-12-07T13:38:14.673Z",
+    "kind": "command",
+    "actor": "p05",
+    "message": {
+      "type": "badgeVote",
+      "key": "9a46444a-4658-4c2d-a929-6ca1241da74a",
+      "target": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6"
+    },
+    "reason": "Mantenho voto em Hugo, confirmado Aldeão pela minha visão.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 34
+    }
+  },
+  {
+    "seq": 510,
+    "time": "2026-12-07T13:38:21.075Z",
+    "kind": "command",
+    "actor": "p06",
+    "message": {
+      "type": "badgeVote",
+      "key": "9a46444a-4658-4c2d-a929-6ca1241da74a",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Sem informação para distinguir os candidatos, escolho Duarte para resolver a eleição e exigir responsabilidade pública pelo desempate.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 35
+    }
+  },
+  {
+    "seq": 522,
+    "time": "2026-12-07T13:38:37.476Z",
+    "kind": "command",
+    "actor": "p07",
+    "message": {
+      "type": "badgeVote",
+      "key": "9a46444a-4658-4c2d-a929-6ca1241da74a",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Sem informação distintiva entre candidatos, apoio Duarte para concluir eleição e responsabilizá-lo pelas decisões públicas.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 36
+    }
+  },
+  {
+    "seq": 534,
+    "time": "2026-12-07T13:38:41.219Z",
+    "kind": "command",
+    "actor": "p08",
+    "message": {
+      "type": "badgeVote",
+      "key": "9a46444a-4658-4c2d-a929-6ca1241da74a",
+      "target": "6eb8b9f5-eb31-434d-964b-99a6d32a47e6"
+    },
+    "reason": "Mantenho voto em mim: conheço o meu alinhamento e poderei decidir com essa certeza.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 37
+    }
+  },
+  {
+    "seq": 546,
+    "time": "2026-12-07T13:38:46.670Z",
+    "kind": "command",
+    "actor": "p09",
+    "message": {
+      "type": "badgeVote",
+      "key": "9a46444a-4658-4c2d-a929-6ca1241da74a",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Mantenho Duarte para assegurar à alcateia a Insígnia.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 38
+    }
+  },
+  {
+    "seq": 558,
+    "time": "2026-12-07T13:39:02.628Z",
+    "kind": "command",
+    "actor": "p10",
+    "message": {
+      "type": "badgeVote",
+      "key": "9a46444a-4658-4c2d-a929-6ca1241da74a",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Sem indícios que distingam Duarte de Hugo, acompanho preferência maioritária para atribuir Insígnia e observar como Duarte a usa.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 39
+    }
+  },
+  {
+    "seq": 570,
+    "time": "2026-12-07T13:39:10.700Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "closeBadgeElection",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 40
+    }
+  },
+  {
+    "seq": 582,
+    "time": "2026-12-07T13:39:12.672Z",
+    "kind": "discussion",
+    "actor": "p01",
+    "name": "Alice",
+    "phase": "day",
+    "round": 1,
+    "text": "A noite sem vítimas é boa notícia, mas não inocenta ninguém. Votei em mim e depois em Duarte sem informação sobre os papéis; a Insígnia não é um certificado de confiança. Quero ouvir sobretudo Duarte e Hugo: quem suspeitam e porquê? Vou avaliar acusações concretas e defesas recíprocas, sem pedir que os papéis úteis se exponham já."
+  },
+  {
+    "seq": 583,
+    "time": "2026-12-07T13:39:30.027Z",
+    "kind": "discussion",
+    "actor": "p02",
+    "name": "Bruno",
+    "phase": "day",
+    "round": 1,
+    "text": "Votei em mim e depois em Hugo, sem informação que distinguisse os candidatos. Concordo que a Insígnia não inocenta Duarte. Ainda não tenho suspeita forte: quero que cada um indique uma suspeita provisória e o que o faria mudar de opinião. Acusações só por um voto na eleição parecem-me frágeis; a primeira reação de Alice parece prudente."
+  },
+  {
+    "seq": 584,
+    "time": "2026-12-07T13:39:54.535Z",
+    "kind": "discussion",
+    "actor": "p03",
+    "name": "Carla",
+    "phase": "day",
+    "round": 1,
+    "text": "Também votei em mim e depois em Duarte sem conhecer os candidatos. Alice e Bruno foram prudentes, mas repetir prudência não chega para encontrar lobos. Bruno, a tua concordância rápida com Alice é a minha primeira suspeita leve: quero ver uma leitura independente quando ouvirmos os outros. Mudarei de opinião perante razões concretas e coerentes; por agora ninguém está inocentado."
+  },
+  {
+    "seq": 585,
+    "time": "2026-12-07T13:40:14.007Z",
+    "kind": "discussion",
+    "actor": "p04",
+    "name": "Duarte",
+    "phase": "day",
+    "round": 1,
+    "text": "Votei em mim nas duas rondas e assumo a responsabilidade pelos desempates. A minha suspeita provisória é Carla: destacou a concordância de Bruno com Alice, mas ele acrescentou um critério próprio para avaliar mudanças de opinião. Pode ser apenas pressão inicial; recuo se a leitura dela evoluir com as próximas falas. Quero ouvir todos antes de fechar um alvo."
+  },
+  {
+    "seq": 586,
+    "time": "2026-12-07T13:40:33.375Z",
+    "kind": "discussion",
+    "actor": "p05",
+    "name": "Eva",
+    "phase": "day",
+    "round": 1,
+    "text": "Votei em Hugo nas duas rondas. A suspeita de Carla sobre Bruno parece-me demasiado fraca: concordar e propor um critério não basta. Neste momento inclino-me ligeiramente para Carla, mas quero ouvir a resposta e os restantes antes de fixar voto; a defesa de Bruno por Duarte também não prova uma aliança."
+  },
+  {
+    "seq": 587,
+    "time": "2026-12-07T13:40:55.238Z",
+    "kind": "discussion",
+    "actor": "p06",
+    "name": "Filipe",
+    "phase": "day",
+    "round": 1,
+    "text": "Votei em mim e depois em Duarte, sem informação especial. A pressão inicial de Carla sobre Bruno é fraca, mas útil para arrancar respostas; não a considero motivo suficiente para eliminar. Suspeito ligeiramente mais de Eva por se juntar ao alvo de Duarte sem acrescentar um sinal novo. Eva, que comportamento distinguiria Carla de alguém da aldeia a tentar iniciar o debate? Reavalio após ouvir os restantes."
+  },
+  {
+    "seq": 588,
+    "time": "2026-12-07T13:41:14.007Z",
+    "kind": "discussion",
+    "actor": "p07",
+    "name": "Graça",
+    "phase": "day",
+    "round": 1,
+    "text": "Votei em mim e depois em Duarte, sem informação especial. Vejo mais motivo para pressionar Eva do que Carla: Carla arriscou a primeira suspeita concreta, enquanto Eva repetiu um alvo já lançado. É uma leitura fraca, não uma condenação. Eva, gostava de uma suspeita tua independente; Bruno, também ainda falta a tua. Não vou transformar o primeiro desacordo numa certeza."
+  },
+  {
+    "seq": 589,
+    "time": "2026-12-07T13:41:41.629Z",
+    "kind": "discussion",
+    "actor": "p08",
+    "name": "Hugo",
+    "phase": "day",
+    "round": 1,
+    "text": "Votei em mim nas duas rondas. A suspeita inicial de Carla era ténue, mas fazê-la falar não me parece comportamento condenável. Eva é a minha principal dúvida: apoiou Duarte com a mesma razão, sem desenvolver outra leitura. Bruno também ainda pediu suspeitas sem dar a sua; quero ouvir ambos antes de decidir. Filipe e Graça fizeram perguntas úteis, sem que isso os inocente."
+  },
+  {
+    "seq": 590,
+    "time": "2026-12-07T13:42:04.092Z",
+    "kind": "discussion",
+    "actor": "p09",
+    "name": "Inês",
+    "phase": "day",
+    "round": 1,
+    "text": "Votei em Duarte nas duas rondas para concentrar a eleição, sem informação sobre o papel dele. A minha dúvida maior é Hugo: criticou Eva por repetir Duarte, mas voltou ao alvo Eva depois de Filipe e Graça já terem feito essa leitura. Gostava de perceber o que acrescenta. Carla abriu uma pista fraca, mas útil; ainda não vejo fundamento para uma condenação segura."
+  },
+  {
+    "seq": 591,
+    "time": "2026-12-07T13:42:21.473Z",
+    "kind": "discussion",
+    "actor": "p10",
+    "name": "João",
+    "phase": "day",
+    "round": 1,
+    "text": "Votei em mim e depois em Duarte, sem informação especial. A minha suspeita provisória é Hugo: foi o terceiro a pressionar Eva pela repetição, repetindo ele próprio a mesma leitura; concordo com a pergunta de Inês. Mas essa cadeia também pode virar um alvo fácil. Quero uma resposta concreta de Eva e uma suspeita independente de Bruno antes de decidir; Carla iniciar pressão fraca parece-me insuficiente para a eliminar."
+  },
+  {
+    "seq": 592,
+    "time": "2026-12-07T13:42:50.597Z",
+    "kind": "discussion",
+    "actor": "p05",
+    "name": "Eva",
+    "phase": "day",
+    "round": 1,
+    "text": "A pressão sobre mim e Hugo torna útil revelar: sou a Vidente e investiguei Hugo esta noite; recebi que é Aldeão. Não eliminem nenhum de nós. A minha leitura de Carla era apenas provisória, pela acusação frágil a Bruno. Agora suspeito mais de João: repetiu a acusação de Inês a Hugo precisamente por Hugo repetir uma leitura. Não é prova, mas prefiro investigar essa incoerência a condenar quem inicia debate."
+  },
+  {
+    "seq": 593,
+    "time": "2026-12-07T13:43:09.664Z",
+    "kind": "discussion",
+    "actor": "p02",
+    "name": "Bruno",
+    "phase": "day",
+    "round": 1,
+    "text": "Eu tinha ouvido apenas Alice quando falei; pedir leituras antes de inventar um culpado não era esquivar-me. Agora a minha suspeita provisória é Graça: repetiu Filipe contra Eva pela repetição, o mesmo padrão que depois se condenou em Hugo. Carla iniciou pressão e isso, por si, não me basta para votar nela. A alegação de Eva merece ser preservada se não surgir outra Vidente; o resultado sobre Hugo baixa a minha suspeita dele, sem confirmar automaticamente a alegação."
+  },
+  {
+    "seq": 594,
+    "time": "2026-12-07T13:43:31.453Z",
+    "kind": "discussion",
+    "actor": "p08",
+    "name": "Hugo",
+    "phase": "day",
+    "round": 1,
+    "text": "Inês e João têm razão sobre a simetria: concordei com uma leitura já lançada, o que por si só não prova nada contra Eva. Eu queria a resposta dela e retiro-a do topo perante a alegação de Vidente, que é compatível comigo ser aldeão. Agora inclino-me para João: repetiu a acusação de Inês usando precisamente essa repetição como motivo. É uma suspeita fraca; não considero Eva confirmada apenas por me defender."
+  },
+  {
+    "seq": 595,
+    "time": "2026-12-07T13:43:37.664Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "openVote",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 41
+    }
+  },
+  {
+    "seq": 607,
+    "time": "2026-12-07T13:43:51.753Z",
+    "kind": "command",
+    "actor": "p01",
+    "message": {
+      "type": "vote",
+      "target": "de354c94-b1d1-4914-bbc9-a11cf6818a3e"
+    },
+    "reason": "Preservo Eva como Vidente não contestada e Hugo como resultado aldeão provisório. Entre suspeitas sociais fracas, João aderiu tarde à acusação a Hugo pela mesma repetição que praticou; sigo esse alvo hoje sem o considerar confirmado.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 619,
+    "time": "2026-12-07T13:43:53.680Z",
+    "kind": "command",
+    "actor": "p02",
+    "message": {
+      "type": "vote",
+      "target": "5d8248ab-621d-4863-b50e-fa574a31fc02"
+    },
+    "reason": "Mantenho suspeita provisória de Graça por aderir à pressão contra Eva e exigir leitura de mim antes de nova oportunidade de falar. A corrente contra João reproduz o mesmo padrão, e não há prova mais sólida. Preservo a alegada Vidente e Hugo.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 631,
+    "time": "2026-12-07T13:44:01.147Z",
+    "kind": "command",
+    "actor": "p03",
+    "message": {
+      "type": "vote",
+      "target": "de354c94-b1d1-4914-bbc9-a11cf6818a3e"
+    },
+    "reason": "Preservo Eva que se declarou Vidente sem contestação e Hugo que ela inocentou. Bruno respondeu com leitura própria e baixou a minha suspeita. João acrescentou uma nova adesão contra Hugo com o mesmo argumento de repetição que criticava; é a minha melhor hipótese disponível, embora fraca.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 643,
+    "time": "2026-12-07T13:44:13.544Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "vote",
+      "target": "de354c94-b1d1-4914-bbc9-a11cf6818a3e"
+    },
+    "reason": "João é um alvo viável de aldeão e acusou Hugo, meu par. Preservo Hugo e acompanho a suspeita pública sustentada por Eva.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 655,
+    "time": "2026-12-07T13:44:13.968Z",
+    "kind": "discussion",
+    "actor": "p04",
+    "name": "Duarte",
+    "phase": "vote",
+    "round": 1,
+    "text": "A pressão inicial de Carla ganhou contexto e deixo de a priorizar. Sem contraposição à Vidente, preservo Eva e Hugo hoje. Voto João pela incoerência de repetir a acusação de Inês contra repetição; é uma decisão com pouca informação, não uma certeza."
+  },
+  {
+    "seq": 656,
+    "time": "2026-12-07T13:44:15.361Z",
+    "kind": "command",
+    "actor": "p05",
+    "message": {
+      "type": "vote",
+      "target": "de354c94-b1d1-4914-bbc9-a11cf6818a3e"
+    },
+    "reason": "João reforçou um alvo que sei ser Aldeão com um critério que ele próprio viola; é a minha melhor suspeita pública disponível, embora fraca.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 668,
+    "time": "2026-12-07T13:44:23.758Z",
+    "kind": "command",
+    "actor": "p06",
+    "message": {
+      "type": "vote",
+      "target": "5d8248ab-621d-4863-b50e-fa574a31fc02"
+    },
+    "reason": "Preservo Eva e Hugo perante alegação de Vidente sem contraposição. Suspeita fraca em Graça por reproduzir a minha acusação de repetição sem nova informação; João reconheceu o risco de criar um alvo fácil, pelo que a concentração nele não me convence mais.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 680,
+    "time": "2026-12-07T13:44:33.612Z",
+    "kind": "command",
+    "actor": "p07",
+    "message": {
+      "type": "vote",
+      "target": "de354c94-b1d1-4914-bbc9-a11cf6818a3e"
+    },
+    "reason": "Preservo alegação não contestada da Vidente e o seu investigado. Entre mim e João, sei que sou aldeã; a suspeita dele sobre Hugo repetiu a acusação de Inês. Informação fraca, mas voto João também para evitar minha eliminação.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 692,
+    "time": "2026-12-07T13:44:38.590Z",
+    "kind": "command",
+    "actor": "p08",
+    "message": {
+      "type": "vote",
+      "target": "de354c94-b1d1-4914-bbc9-a11cf6818a3e"
+    },
+    "reason": "Mantenho suspeita anunciada sobre João: aderiu à acusação contra mim com o mesmo comportamento que criticou. Não há contraposição à Vidente; prefiro preservar Eva. Evidência fraca, mas é a minha melhor leitura atual.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 704,
+    "time": "2026-12-07T13:44:41.857Z",
+    "kind": "command",
+    "actor": "p09",
+    "message": {
+      "type": "vote",
+      "target": "de354c94-b1d1-4914-bbc9-a11cf6818a3e"
+    },
+    "reason": "João é aldeão para mim e a maioria já o escolheu. A alegação de Eva torna Hugo mau alvo público; acompanho João com fundamento público na incoerência que Eva apontou, preservando a minha credibilidade e Duarte.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 716,
+    "time": "2026-12-07T13:44:55.323Z",
+    "kind": "discussion",
+    "actor": "p10",
+    "name": "João",
+    "phase": "vote",
+    "round": 1,
+    "text": "Sou Aldeão. Aceito a simetria da crítica e retiro Hugo como prioridade perante a alegação de Eva, ainda sem contraposição. Eu próprio avisei que a cadeia podia criar um alvo fácil; agora oito votos caíram em mim pelo mesmo comportamento cometido por vários. Vou votar Graça: repetiu Filipe e exigiu independência aos outros. Se morrer, não tratem esta maioria como prova de aldeia e reavaliem quem a dirigiu."
+  },
+  {
+    "seq": 717,
+    "time": "2026-12-07T13:44:55.437Z",
+    "kind": "command",
+    "actor": "p10",
+    "message": {
+      "type": "vote",
+      "target": "5d8248ab-621d-4863-b50e-fa574a31fc02"
+    },
+    "reason": "Preservo a alegada Vidente Eva e Hugo. Graça tem o mesmo padrão de acusar repetição repetindo outro, sem defesa subsequente; é também o único alvo alternativo com votos, embora não consiga evitar sozinho a minha eliminação.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 729,
+    "time": "2026-12-07T13:45:06.862Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "closeVote",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "vote",
+      "round": 1,
+      "revision": 42
+    }
+  },
+  {
+    "seq": 741,
+    "time": "2026-12-07T13:45:07.217Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "nextNight",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 1,
+      "revision": 43
+    }
+  },
+  {
+    "seq": 753,
+    "time": "2026-12-07T13:45:07.527Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 2,
+    "text": "A aldeia adormece. Todos fecham os olhos. Escutem a minha voz e só acordem quando forem chamados. A alcateia acorda. Todos os outros mantêm os olhos fechados. Lobos, escolham a vossa vítima nos telemóveis. Podem ver os votos uns dos outros e mudar de alvo. Quando todos concordarem, cada Lobo confirma o voto. A decisão só fica fechada quando todos tiverem confirmado."
+  },
+  {
+    "seq": 754,
+    "time": "2026-12-07T13:45:19.693Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "packVote",
+      "round": 2,
+      "target": "1a6020e9-85fe-4f98-9b2d-0f7b46ff4c4c"
+    },
+    "reason": "Eva revelou-se Vidente sem contraposição e pode identificar-me. A cura foi provavelmente gasta na primeira noite, portanto eliminar Eva reduz a ameaça investigativa e confirma a inocência aparente de Hugo.",
+    "before": {
+      "phase": "night",
+      "round": 2,
+      "revision": 44
+    }
+  },
+  {
+    "seq": 766,
+    "time": "2026-12-07T13:45:23.966Z",
+    "kind": "command",
+    "actor": "p09",
+    "message": {
+      "type": "packVote",
+      "round": 2,
+      "target": "1a6020e9-85fe-4f98-9b2d-0f7b46ff4c4c"
+    },
+    "reason": "Eva revelou-se Vidente, é a ameaça prioritária; a cura provavelmente foi consumida em Bruno na primeira noite. Concordo com Duarte.",
+    "before": {
+      "phase": "night",
+      "round": 2,
+      "revision": 45
+    }
+  },
+  {
+    "seq": 778,
+    "time": "2026-12-07T13:45:29.673Z",
+    "kind": "command",
+    "actor": "p09",
+    "message": {
+      "type": "packConfirm",
+      "round": 2,
+      "version": 2
+    },
+    "reason": "Confirmo consenso em Eva, Vidente declarada.",
+    "before": {
+      "phase": "night",
+      "round": 2,
+      "revision": 46
+    }
+  },
+  {
+    "seq": 790,
+    "time": "2026-12-07T13:45:46.664Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "packConfirm",
+      "round": 2,
+      "version": 2
+    },
+    "reason": "Confirmo consenso em Eva para eliminar a ameaça da Vidente.",
+    "before": {
+      "phase": "night",
+      "round": 2,
+      "revision": 47
+    }
+  },
+  {
+    "seq": 802,
+    "time": "2026-12-07T13:45:54.228Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 2,
+    "text": "Os Lobos voltam a adormecer."
+  },
+  {
+    "seq": 803,
+    "time": "2026-12-07T13:45:54.231Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 2,
+      "revision": 48
+    }
+  },
+  {
+    "seq": 815,
+    "time": "2026-12-07T13:45:54.536Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 2,
+    "text": "A Bruxa acorda. No teu telemóvel estão as vítimas que podes salvar. Se ainda tens a poção curativa, podes salvar uma delas ou guardar a poção."
+  },
+  {
+    "seq": 816,
+    "time": "2026-12-07T13:45:57.739Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 2,
+    "text": "A Bruxa mantém os olhos abertos."
+  },
+  {
+    "seq": 817,
+    "time": "2026-12-07T13:45:57.743Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 2,
+      "revision": 49
+    }
+  },
+  {
+    "seq": 829,
+    "time": "2026-12-07T13:45:58.049Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 2,
+    "text": "Bruxa, se ainda tens a poção venenosa, podes escolher uma pessoa para eliminar ou guardar a poção."
+  },
+  {
+    "seq": 830,
+    "time": "2026-12-07T13:46:13.152Z",
+    "kind": "command",
+    "actor": "p02",
+    "message": {
+      "type": "powerChoice",
+      "key": "c8e6ec70-69d0-4ddc-a1aa-20c1dad19813:2:night:veneno",
+      "targets": []
+    },
+    "reason": "João era aldeão e a acusação de repetição mostrou-se pouco discriminadora. Graça continua suspeita mas sem prova suficiente para gastar veneno; aguardo informação adicional da Vidente e o próximo debate.",
+    "before": {
+      "phase": "night",
+      "round": 2,
+      "revision": 50
+    }
+  },
+  {
+    "seq": 842,
+    "time": "2026-12-07T13:46:20.421Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 2,
+    "text": "A Bruxa volta a adormecer."
+  },
+  {
+    "seq": 843,
+    "time": "2026-12-07T13:46:20.426Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 2,
+      "revision": 51
+    }
+  },
+  {
+    "seq": 855,
+    "time": "2026-12-07T13:46:20.731Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 2,
+    "text": "A Vidente acorda. Escolhe uma pessoa no telemóvel. Receberás em segredo se é Lobo ou Aldeão, quando eu concluir a etapa."
+  },
+  {
+    "seq": 856,
+    "time": "2026-12-07T13:46:49.698Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 2,
+    "text": "A Vidente volta a adormecer."
+  },
+  {
+    "seq": 857,
+    "time": "2026-12-07T13:46:49.703Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 2,
+      "revision": 52
+    }
+  },
+  {
+    "seq": 869,
+    "time": "2026-12-07T13:47:08.779Z",
+    "kind": "discussion",
+    "actor": "p01",
+    "name": "Alice",
+    "phase": "day",
+    "round": 2,
+    "text": "Votei João e errei: a contradição sobre repetição era fraca e demasiado comum para justificar aquela maioria. Eva era mesmo Vidente, portanto tomo o resultado de Hugo como não-lobo, sem transformar as suspeitas dela em provas. Hoje quero ouvir Graça: ontem pressionaste Eva e Bruno, mas qual foi o teu voto final e o que mudou? És a minha suspeita provisória pela facilidade com que a pressão sobre Eva acabou diluída no alvo João; quero uma explicação concreta antes de decidir."
+  },
+  {
+    "seq": 870,
+    "time": "2026-12-07T13:47:25.593Z",
+    "kind": "discussion",
+    "actor": "p02",
+    "name": "Bruno",
+    "phase": "day",
+    "round": 2,
+    "text": "Votei Graça ontem; João ser aldeão não prova que eu tenha acertado, e a repetição isolada já se mostrou um critério fraco. Hugo fica fora dos meus alvos pelo resultado da Vidente confirmada. Graça continua a minha suspeita provisória, mas quero saber por que abandonou a pressão inicial e votou como votou. Também quero que Duarte explique por que João lhe pareceu pior do que Graça: a diferença de tratamento é mais útil do que voltar a acusar toda a gente de repetir."
+  },
+  {
+    "seq": 871,
+    "time": "2026-12-07T13:47:44.940Z",
+    "kind": "discussion",
+    "actor": "p03",
+    "name": "Carla",
+    "phase": "day",
+    "round": 2,
+    "text": "Votei João e errei; baixei a suspeita de Bruno após a resposta dele e protegi a alegação de Eva, mas o salto para João assentou numa razão demasiado fraca. Hugo está fora dos meus alvos. Quero ouvir Inês: levantaste a suspeita sobre Hugo antes de João e depois a revelação obrigou a mudar; em quem votaste e porquê? É a minha dúvida provisória para além de Graça, porque ainda falta perceber essa transição. Não vou considerar Bruno inocente apenas por ter ficado fora da maioria."
+  },
+  {
+    "seq": 872,
+    "time": "2026-12-07T13:48:11.934Z",
+    "kind": "discussion",
+    "actor": "p04",
+    "name": "Duarte",
+    "phase": "day",
+    "round": 2,
+    "text": "Votei João e errei. Bruno, dei mais peso à sequência imediata Inês–João contra Hugo do que à repetição anterior de Graça; depois da revelação, preservei Eva e Hugo mas não reavaliei suficientemente o resto. A diferença era fraca, assumo-a. Hoje quero comparar as transições de Graça e Inês: ambas precisam de explicar o voto final. Inclino-me ligeiramente para Inês pela acusação que abriu contra Hugo e pelo que fez depois da revelação, mas quero ouvir a resposta."
+  },
+  {
+    "seq": 873,
+    "time": "2026-12-07T13:48:34.531Z",
+    "kind": "discussion",
+    "actor": "p06",
+    "name": "Filipe",
+    "phase": "day",
+    "round": 2,
+    "text": "Votei Graça ontem; a eliminação de João não confirma a minha suspeita. Hugo fica fora dos meus alvos pelo resultado de Eva. Continuo a querer a transição de Graça: de pressionar Eva e Bruno, como chegaste ao voto final? Duarte também merece atenção: ontem escolheu João entre casos semelhantes, hoje inclina-se para Inês antes de ouvir as duas. A tua explicação admite o erro, mas quero saber que critério novo sustenta essa preferência. Não basta trocar o alvo da mesma acusação fraca."
+  },
+  {
+    "seq": 874,
+    "time": "2026-12-07T13:49:06.766Z",
+    "kind": "discussion",
+    "actor": "p07",
+    "name": "Graça",
+    "phase": "day",
+    "round": 2,
+    "text": "Votei João. Abandonei Eva pela alegação de Vidente sem contraposição e preservei Hugo pelo resultado; entre João e mim, também pesei sobrevivência, porque sei que sou aldeã. A acusação por repetição era fraca e assumo o erro. Não vou reutilizá-la hoje. Suspeito mais de Alice: também votou João, mas descreve a minha transição como suspeita sem explicar por que a sua foi diferente. Bruno manteve uma escolha anterior e isso é mais coerente, embora não o inocente. Quero ouvir Inês antes de fechar voto."
+  },
+  {
+    "seq": 875,
+    "time": "2026-12-07T13:49:30.539Z",
+    "kind": "discussion",
+    "actor": "p08",
+    "name": "Hugo",
+    "phase": "day",
+    "round": 2,
+    "text": "Votei João e errei; fui dos que ajudaram a concentrar uma suspeita fraca. A resposta de Graça explica a mudança: a revelação de Eva alterou também o meu voto, por isso não a condeno por isso. A minha dúvida maior agora é Alice: ontem pediu acusações concretas sem assumir um alvo antes do voto, e hoje concentra-se numa transição que também fez. Alice, o que distinguiu João dos restantes para ti? Quero ouvir Inês, mas ter suspeitado de mim antes da revelação não basta para a acusar."
+  },
+  {
+    "seq": 876,
+    "time": "2026-12-07T13:49:48.467Z",
+    "kind": "discussion",
+    "actor": "p09",
+    "name": "Inês",
+    "phase": "day",
+    "round": 2,
+    "text": "Votei João e errei. A revelação de Eva retirou Hugo dos meus alvos; depois dei peso à incoerência apontada por ela e Hugo, quando devia ter mantido a mesma exigência sobre todos. Não tinha informação adicional. Hoje suspeito mais de Alice: também mudou para João sem explicitar o alvo antes do voto, mas pede a Graça uma diferença que ainda não explicou em si. Graça respondeu concretamente; quero a mesma resposta de Alice antes de decidir."
+  },
+  {
+    "seq": 877,
+    "time": "2026-12-07T13:49:53.927Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "openVote",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 2,
+      "revision": 53
+    }
+  },
+  {
+    "seq": 889,
+    "time": "2026-12-07T13:50:13.005Z",
+    "kind": "discussion",
+    "actor": "p02",
+    "name": "Bruno",
+    "phase": "vote",
+    "round": 2,
+    "text": "A resposta de Graça explica a mudança e baixa a minha suspeita. Mudo para Duarte: reconheceu que a diferença entre João e Graça era fraca, mas hoje voltou a preferir Inês por uma acusação feita antes de conhecermos o resultado sobre Hugo. Falta o critério novo que Filipe também pediu. A questão a Alice é válida, mas quero evitar outra maioria automática por uma transição comum."
+  },
+  {
+    "seq": 890,
+    "time": "2026-12-07T13:50:15.232Z",
+    "kind": "discussion",
+    "actor": "p01",
+    "name": "Alice",
+    "phase": "vote",
+    "round": 2,
+    "text": "A minha transição não foi melhor: escolhi João pela contradição apontada por Eva, sem prova adicional, e assumi esse erro antes de perguntar a Graça. A resposta dela baixa a minha suspeita. Para não eliminarmos outro papel da aldeia: sou o Cupido e uni Duarte e Hugo. Isso explica por que quis ouvir ambos ontem e por que digo que Hugo é não-lobo, sem garantir que joga pela aldeia: os apaixonados têm objetivo próprio. Não estou apaixonada. Inclino-me para Inês, que volta a concentrar uma acusação já lançada sem distinguir a minha pergunta de uma condenação."
+  },
+  {
+    "seq": 891,
+    "time": "2026-12-07T13:50:17.456Z",
+    "kind": "command",
+    "actor": "p02",
+    "message": {
+      "type": "vote",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "A defesa de Graça é plausível. Duarte continua a selecionar alvos com critério assimétrico e voltou a privilegiar Inês sem sinal novo; prefiro isto à corrente contra Alice.",
+    "before": {
+      "phase": "vote",
+      "round": 2,
+      "revision": 54
+    }
+  },
+  {
+    "seq": 903,
+    "time": "2026-12-07T13:50:20.292Z",
+    "kind": "command",
+    "actor": "p03",
+    "message": {
+      "type": "vote",
+      "target": "f76de88d-2cac-4762-a1b6-0b375e2d27b7"
+    },
+    "reason": "Inês abriu pressão contra Hugo e mudou para João apoiando a crítica à repetição da sua própria acusação; hoje passa a Alice seguindo as defesas de Graça e Hugo. A explicação admite o erro mas a sucessão de alvos convenientes deixa-me mais desconfiada do que Graça, cuja sobrevivência explica parcialmente o voto. Informação limitada, sem certeza.",
+    "before": {
+      "phase": "vote",
+      "round": 2,
+      "revision": 54
+    }
+  },
+  {
+    "seq": 915,
+    "time": "2026-12-07T13:50:21.370Z",
+    "kind": "command",
+    "actor": "p01",
+    "message": {
+      "type": "vote",
+      "target": "f76de88d-2cac-4762-a1b6-0b375e2d27b7"
+    },
+    "reason": "A resposta de Graça é plausível e Hugo tem objetivo dos apaixonados, pelo que a sua acusação não é necessariamente caça a lobos. Inês segue uma acusação conveniente contra mim após repetir uma leitura social falhada ontem. Voto nela com confiança limitada; revelei informação verificável do Cupido para evitar eliminação da aldeia.",
+    "before": {
+      "phase": "vote",
+      "round": 2,
+      "revision": 54
+    }
+  },
+  {
+    "seq": 927,
+    "time": "2026-12-07T13:50:57.954Z",
+    "kind": "discussion",
+    "actor": "p06",
+    "name": "Filipe",
+    "phase": "vote",
+    "round": 2,
+    "text": "A resposta de Graça baixa a minha suspeita. Voto Duarte: ainda falta o critério novo que pedi para preferir Inês, e a revelação de Alice torna especialmente relevante saber se Duarte confirma a ligação com Hugo. Hugo ser não-lobo não inocenta o parceiro. Não considero a ligação, por si só, prova de lobo; pesa mais a escolha repetida de alvos por um critério que Duarte já admitiu ser fraco."
+  },
+  {
+    "seq": 928,
+    "time": "2026-12-07T13:50:58.065Z",
+    "kind": "command",
+    "actor": "p06",
+    "message": {
+      "type": "vote",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Graça explicou a transição de forma plausível. Duarte continua sem fundamentar preferência por Inês com algo novo, depois de conduzir voto errado contra João. Ligação alegada por Cupido com Hugo não o inocenta e pode explicar defesa de par misto.",
+    "before": {
+      "phase": "vote",
+      "round": 2,
+      "revision": 54
+    }
+  },
+  {
+    "seq": 940,
+    "time": "2026-12-07T13:51:00.369Z",
+    "kind": "discussion",
+    "actor": "p04",
+    "name": "Duarte",
+    "phase": "vote",
+    "round": 2,
+    "text": "Confirmo que estou ligado a Hugo; isso não diz qual é o meu papel. Filipe, o critério novo é a escolha posterior: Inês aceitou a mesma razão de Eva e Hugo para eliminar João e hoje concentra-se em Alice por pedir uma explicação, depois de Graça e Hugo já terem lançado esse alvo. A revelação de Cupido é compatível com o que sei. Voto Inês; também preciso de preservar a minha sobrevivência."
+  },
+  {
+    "seq": 941,
+    "time": "2026-12-07T13:51:00.477Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "vote",
+      "target": "f76de88d-2cac-4762-a1b6-0b375e2d27b7"
+    },
+    "reason": "Elimino a outra loba para aproximar a vitória dos apaixonados e ganhar credibilidade pública; é também o alvo viável que preserva a minha vida e a de Hugo.",
+    "before": {
+      "phase": "vote",
+      "round": 2,
+      "revision": 54
+    }
+  },
+  {
+    "seq": 953,
+    "time": "2026-12-07T13:51:04.606Z",
+    "kind": "discussion",
+    "actor": "p07",
+    "name": "Graça",
+    "phase": "vote",
+    "round": 2,
+    "text": "A explicação de Alice e a alegação de Cupido baixam a minha suspeita dela, na ausência de contraposição. Voto Duarte: continua sem explicar um critério novo para passar de João a Inês, e a Insígnia dá peso extra às suas escolhas. Ser apaixonado não prova que seja lobo; o motivo é a condução dos alvos. A transição de Inês é semelhante à minha e não a condeno por isso."
+  },
+  {
+    "seq": 954,
+    "time": "2026-12-07T13:51:04.731Z",
+    "kind": "command",
+    "actor": "p07",
+    "message": {
+      "type": "vote",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Alice alega Cupido sem contraposição; Duarte dirigiu voto João e mantém pressão em Inês com critério fraco. Possível lobo com influência da Insígnia; reconheço risco de morte conjunta de Hugo se ligação confirmada.",
+    "before": {
+      "phase": "vote",
+      "round": 2,
+      "revision": 54
+    }
+  },
+  {
+    "seq": 966,
+    "time": "2026-12-07T13:51:21.589Z",
+    "kind": "discussion",
+    "actor": "p08",
+    "name": "Hugo",
+    "phase": "vote",
+    "round": 2,
+    "text": "Confirmo a ligação com Duarte: Alice identificou corretamente o par, o que baixa muito a minha suspeita dela. Não conheço o papel de Duarte, mas a sua morte também me elimina. Entre ele e Inês voto Inês, assumindo esse interesse de sobrevivência; a acusação contra Duarte continua a apoiar-se em critérios frágeis, tal como a votação de ontem."
+  },
+  {
+    "seq": 967,
+    "time": "2026-12-07T13:51:21.692Z",
+    "kind": "command",
+    "actor": "p08",
+    "message": {
+      "type": "vote",
+      "target": "f76de88d-2cac-4762-a1b6-0b375e2d27b7"
+    },
+    "reason": "Preciso preservar a minha vida e o meu par Duarte. Alice revelou corretamente a ligação, afastando a minha principal suspeita. Entre os dois alvos competitivos escolho Inês: não há prova sólida contra qualquer deles e eliminar Duarte também me mata.",
+    "before": {
+      "phase": "vote",
+      "round": 2,
+      "revision": 54
+    }
+  },
+  {
+    "seq": 979,
+    "time": "2026-12-07T13:51:25.448Z",
+    "kind": "discussion",
+    "actor": "p09",
+    "name": "Inês",
+    "phase": "vote",
+    "round": 2,
+    "text": "A explicação e a confirmação de Duarte tornam plausível Alice ser Cupido; retiro-a do topo. Duarte, aplicar a mim a mesma transição que assumiste em ti continua sem nos distinguir. Voto em ti por essa diferença de tratamento e por sobrevivência; não considero a ligação amorosa prova de lobo."
+  },
+  {
+    "seq": 980,
+    "time": "2026-12-07T13:51:25.551Z",
+    "kind": "command",
+    "actor": "p09",
+    "message": {
+      "type": "vote",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Duarte é lobo apaixonado por Hugo não-lobo, portanto um rival com objetivo próprio que votou em mim. Votá-lo é a minha única hipótese de sobrevivência e remove o casal misto.",
+    "before": {
+      "phase": "vote",
+      "round": 2,
+      "revision": 54
+    }
+  },
+  {
+    "seq": 992,
+    "time": "2026-12-07T13:52:29.513Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "closeVote",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "vote",
+      "round": 2,
+      "revision": 54
+    }
+  },
+  {
+    "seq": 1004,
+    "time": "2026-12-07T13:52:29.867Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "nextNight",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 2,
+      "revision": 55
+    }
+  },
+  {
+    "seq": 1016,
+    "time": "2026-12-07T13:52:30.181Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 3,
+    "text": "A aldeia adormece. Todos fecham os olhos. Escutem a minha voz e só acordem quando forem chamados. A alcateia acorda. Todos os outros mantêm os olhos fechados. Lobos, escolham a vossa vítima nos telemóveis. Podem ver os votos uns dos outros e mudar de alvo. Quando todos concordarem, cada Lobo confirma o voto. A decisão só fica fechada quando todos tiverem confirmado."
+  },
+  {
+    "seq": 1017,
+    "time": "2026-12-07T13:52:42.693Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "packVote",
+      "round": 3,
+      "target": "c47d7203-5633-4494-9284-c5c96e623ba7"
+    },
+    "reason": "Bruno votou contra mim e foi salvo na primeira noite, podendo ser a Bruxa que se salvou. Eliminar essa ameaça preserva o par e remove um opositor ativo; a cura já parece gasta.",
+    "before": {
+      "phase": "night",
+      "round": 3,
+      "revision": 56
+    }
+  },
+  {
+    "seq": 1029,
+    "time": "2026-12-07T13:52:47.906Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "packConfirm",
+      "round": 3,
+      "version": 1
+    },
+    "reason": "Confirmo Bruno conforme escolha estratégica e consenso atual.",
+    "before": {
+      "phase": "night",
+      "round": 3,
+      "revision": 57
+    }
+  },
+  {
+    "seq": 1041,
+    "time": "2026-12-07T13:53:00.882Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 3,
+    "text": "Os Lobos voltam a adormecer."
+  },
+  {
+    "seq": 1042,
+    "time": "2026-12-07T13:53:00.889Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 3,
+      "revision": 58
+    }
+  },
+  {
+    "seq": 1054,
+    "time": "2026-12-07T13:53:01.202Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 3,
+    "text": "A Bruxa acorda. No teu telemóvel estão as vítimas que podes salvar. Se ainda tens a poção curativa, podes salvar uma delas ou guardar a poção."
+  },
+  {
+    "seq": 1055,
+    "time": "2026-12-07T13:53:04.526Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 3,
+    "text": "A Bruxa mantém os olhos abertos."
+  },
+  {
+    "seq": 1056,
+    "time": "2026-12-07T13:53:04.530Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 3,
+      "revision": 59
+    }
+  },
+  {
+    "seq": 1068,
+    "time": "2026-12-07T13:53:04.842Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 3,
+    "text": "Bruxa, se ainda tens a poção venenosa, podes escolher uma pessoa para eliminar ou guardar a poção."
+  },
+  {
+    "seq": 1069,
+    "time": "2026-12-07T13:53:24.292Z",
+    "kind": "command",
+    "actor": "p02",
+    "message": {
+      "type": "powerChoice",
+      "key": "eddfa5fa-06d7-457a-89a4-f98c9ce8df97:3:night:veneno",
+      "targets": [
+        "5d8248ab-621d-4863-b50e-fa574a31fc02"
+      ]
+    },
+    "reason": "Inês confirmada loba altera a leitura: Graça iniciou a alternativa Alice seguida por Inês e depois defendeu explicitamente a transição de Inês votando Duarte. Combina com a minha suspeita inicial. Alice e Hugo têm informação forte, Carla lançou Inês, Duarte ajudou eliminá-la; entre Graça e Filipe escolho Graça. Uso agora antes de morrer e perder o poder.",
+    "before": {
+      "phase": "night",
+      "round": 3,
+      "revision": 60
+    }
+  },
+  {
+    "seq": 1081,
+    "time": "2026-12-07T13:53:37.219Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 3,
+    "text": "A Bruxa volta a adormecer."
+  },
+  {
+    "seq": 1082,
+    "time": "2026-12-07T13:53:37.223Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 3,
+      "revision": 61
+    }
+  },
+  {
+    "seq": 1094,
+    "time": "2026-12-07T13:53:37.534Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 3,
+    "text": "A Vidente acorda. Escolhe uma pessoa no telemóvel. Receberás em segredo se é Lobo ou Aldeão, quando eu concluir a etapa."
+  },
+  {
+    "seq": 1095,
+    "time": "2026-12-07T13:53:41.725Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 3,
+    "text": "A Vidente volta a adormecer."
+  },
+  {
+    "seq": 1096,
+    "time": "2026-12-07T13:53:41.729Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 3,
+      "revision": 62
+    }
+  },
+  {
+    "seq": 1108,
+    "time": "2026-12-07T13:54:00.663Z",
+    "kind": "discussion",
+    "actor": "p01",
+    "name": "Alice",
+    "phase": "day",
+    "round": 3,
+    "text": "Inês era lobo; resta um entre Carla, Duarte e Filipe. Hugo foi visto como não-lobo e eu sou o Cupido confirmado pelo par. Carla pressionou Inês antes da votação, enquanto Filipe votou Duarte; isso põe Filipe ligeiramente à frente nas minhas suspeitas, mas Bruno também votou Duarte e era inocente. Duarte eliminar Inês não o absolve: o objetivo dos apaixonados permite-lhe eliminar outro lobo. Com cinco vivos, quero ouvir os papéis declarados dos três e uma comparação concreta entre os outros dois antes de decidir."
+  },
+  {
+    "seq": 1109,
+    "time": "2026-12-07T13:54:18.710Z",
+    "kind": "discussion",
+    "actor": "p03",
+    "name": "Carla",
+    "phase": "day",
+    "round": 3,
+    "text": "Sou a Caçadora, não estou apaixonada. Restando um lobo, e aceitando Alice como Cupido e Hugo como não-lobo, a escolha para mim é Filipe ou Duarte. Inclino-me para Filipe: votou contra Duarte junto de Inês e tentou travar a suspeita sobre ela; reconheço que Bruno também errou assim. Duarte perseguiu Inês antes de estar ameaçado, o que pesa a favor dele, embora o objetivo do casal impeça considerá-lo inocente por isso. Quero ouvir os dois declararem o papel."
+  },
+  {
+    "seq": 1110,
+    "time": "2026-12-07T13:54:40.805Z",
+    "kind": "discussion",
+    "actor": "p04",
+    "name": "Duarte",
+    "phase": "day",
+    "round": 3,
+    "text": "Sou Aldeão, apaixonado por Hugo. Entre Carla e Filipe suspeito de Filipe: Carla abriu a pressão sobre Inês antes de mim, enquanto Filipe desviou a atenção para mim e manteve o voto mesmo depois da minha explicação. Sei que Bruno também errou, portanto o voto sozinho não basta; pesa a tentativa de desvalorizar a pista sobre a loba antes da revelação. A alegação de Caçadora de Carla é compatível com os papéis restantes. A minha prioridade é sobrevivermos, mas não preciso de fingir que eliminar Inês me inocenta automaticamente."
+  },
+  {
+    "seq": 1111,
+    "time": "2026-12-07T13:55:09.074Z",
+    "kind": "discussion",
+    "actor": "p06",
+    "name": "Filipe",
+    "phase": "day",
+    "round": 3,
+    "text": "Sou Aldeão, sem apaixonado. Votei Duarte antes da explicação final dele; não mantive um voto após a ler e não tinha informação sobre Inês. Há uma verificação concreta: o baralho tem quatro Aldeões, João e Graça já eram dois, e eu sou o terceiro. Se Duarte também for Aldeão, Hugo tem de ser Caçador e a alegação de Carla é falsa. Se Hugo for Aldeão, Duarte é o lobo, aceitando Alice como Cupido. Hugo, declara o teu papel: entre Duarte e Carla, a contagem permite identificar a contradição. O casal tem interesse comum, por isso precisamos de comparar as declarações com cuidado."
+  },
+  {
+    "seq": 1112,
+    "time": "2026-12-07T13:55:33.776Z",
+    "kind": "discussion",
+    "actor": "p08",
+    "name": "Hugo",
+    "phase": "day",
+    "round": 3,
+    "text": "Sou Aldeão. Filipe, a contagem demonstra que uma das declarações de Aldeão — a tua ou a de Duarte — é falsa, não identifica Duarte automaticamente: João, Graça e eu ocupamos três lugares, resta um para vocês dois. Carla pode ser a Caçadora sem contradição. Inclino-me para Filipe pela defesa de Inês e por apresentar a própria declaração como premissa garantida para condenar Duarte. Reconheço que tenho interesse em preservar Duarte, mas a contagem não resolve isso a favor de Filipe."
+  },
+  {
+    "seq": 1113,
+    "time": "2026-12-07T13:55:47.898Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "openVote",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 3,
+      "revision": 63
+    }
+  },
+  {
+    "seq": 1125,
+    "time": "2026-12-07T13:56:08.083Z",
+    "kind": "command",
+    "actor": "p01",
+    "message": {
+      "type": "vote",
+      "target": "cc77e3f1-6b4c-4533-b41f-c037da59e1d0"
+    },
+    "reason": "Carla é Caçadora sem contraposição, Hugo não-lobo e eu Cupido: o lobo está entre Filipe e Duarte. A contagem não resolve qual mente. Prefiro Filipe pelo esforço anterior de desvalorizar a pista sobre Inês e pelo voto que a teria salvo; Duarte levantou a suspeita dela antes de estar ameaçado. Reconheço que Duarte apaixonado poderia sacrificar a colega, mas a evidência comportamental favorece ligeiramente este voto.",
+    "before": {
+      "phase": "vote",
+      "round": 3,
+      "revision": 64
+    }
+  },
+  {
+    "seq": 1137,
+    "time": "2026-12-07T13:56:11.823Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "vote",
+      "target": "cc77e3f1-6b4c-4533-b41f-c037da59e1d0"
+    },
+    "reason": "Filipe é o rival viável e a sua eliminação mantém o casal vivo. A narrativa pública já concentra suspeita nele.",
+    "before": {
+      "phase": "vote",
+      "round": 3,
+      "revision": 64
+    }
+  },
+  {
+    "seq": 1149,
+    "time": "2026-12-07T13:56:12.180Z",
+    "kind": "command",
+    "actor": "p03",
+    "message": {
+      "type": "vote",
+      "target": "cc77e3f1-6b4c-4533-b41f-c037da59e1d0"
+    },
+    "reason": "Sei que sou Caçadora; Alice identificou o par e Hugo foi visto pela Vidente. O último lobo está entre Duarte e Filipe. A contagem não confirma a declaração de Filipe e mantenho a leitura comportamental: Filipe desviou pressão de Inês para Duarte, enquanto Duarte a acusou antes de estar ameaçado. Escolho Filipe.",
+    "before": {
+      "phase": "vote",
+      "round": 3,
+      "revision": 64
+    }
+  },
+  {
+    "seq": 1161,
+    "time": "2026-12-07T13:56:36.237Z",
+    "kind": "discussion",
+    "actor": "p06",
+    "name": "Filipe",
+    "phase": "vote",
+    "round": 3,
+    "text": "Hugo, expliquei a contagem a partir do meu papel, não pedi que tratassem a minha declaração como prova pública. Com a tua declaração, voto Duarte. Alice e Carla: o voto dele em Inês é compatível com um lobo apaixonado a eliminar a rival; a Insígnia e o apoio de Hugo dão ao casal três votos. Se me eliminarem e o meu papel Aldeão aparecer, Duarte fica identificado pela mesma contagem. Carla, preserva essa conclusão para o teu disparo se fores atacada: o lobo será Duarte, não Alice nem Hugo."
+  },
+  {
+    "seq": 1162,
+    "time": "2026-12-07T13:56:36.343Z",
+    "kind": "command",
+    "actor": "p06",
+    "message": {
+      "type": "vote",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Sei que sou Aldeão. Hugo declara Aldeão e está confirmado não-lobo; Alice Cupido confirmada pelo par, Carla única Caçadora. Com João e Graça Aldeões mortos, Duarte é a declaração excedente e o lobo restante. Voto Duarte para vencer.",
+    "before": {
+      "phase": "vote",
+      "round": 3,
+      "revision": 64
+    }
+  },
+  {
+    "seq": 1174,
+    "time": "2026-12-07T13:56:37.655Z",
+    "kind": "command",
+    "actor": "p08",
+    "message": {
+      "type": "vote",
+      "target": "cc77e3f1-6b4c-4533-b41f-c037da59e1d0"
+    },
+    "reason": "Filipe e Duarte disputam o último lugar de Aldeão. A proteção anterior de Inês pesa contra Filipe, além de precisar preservar o meu par. Voto Filipe para tentar eliminar o último lobo.",
+    "before": {
+      "phase": "vote",
+      "round": 3,
+      "revision": 64
+    }
+  },
+  {
+    "seq": 1186,
+    "time": "2026-12-07T13:56:49.842Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "closeVote",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "vote",
+      "round": 3,
+      "revision": 64
+    }
+  },
+  {
+    "seq": 1198,
+    "time": "2026-12-07T13:56:50.193Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "nextNight",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 3,
+      "revision": 65
+    }
+  },
+  {
+    "seq": 1210,
+    "time": "2026-12-07T13:56:50.504Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 4,
+    "text": "A aldeia adormece. Todos fecham os olhos. Escutem a minha voz e só acordem quando forem chamados. A alcateia acorda. Todos os outros mantêm os olhos fechados. Lobos, escolham a vossa vítima nos telemóveis. Podem ver os votos uns dos outros e mudar de alvo. Quando todos concordarem, cada Lobo confirma o voto. A decisão só fica fechada quando todos tiverem confirmado."
+  },
+  {
+    "seq": 1211,
+    "time": "2026-12-07T13:57:06.343Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "packVote",
+      "round": 4,
+      "target": "7e694378-8f0c-4f5e-87a2-9a488e816fd8"
+    },
+    "reason": "Alice é Cupido e eliminá-la evita ativar já o tiro da Caçadora Carla. Preservo Hugo e obtenho maioria do casal no dia seguinte.",
+    "before": {
+      "phase": "night",
+      "round": 4,
+      "revision": 66
+    }
+  },
+  {
+    "seq": 1223,
+    "time": "2026-12-07T13:57:10.389Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "packConfirm",
+      "round": 4,
+      "version": 1
+    },
+    "reason": "Confirmo Alice para preservar o casal e evitar tiro imediato da Caçadora.",
+    "before": {
+      "phase": "night",
+      "round": 4,
+      "revision": 67
+    }
+  },
+  {
+    "seq": 1235,
+    "time": "2026-12-07T13:57:22.170Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 4,
+    "text": "Os Lobos voltam a adormecer."
+  },
+  {
+    "seq": 1236,
+    "time": "2026-12-07T13:57:22.175Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 4,
+      "revision": 68
+    }
+  },
+  {
+    "seq": 1248,
+    "time": "2026-12-07T13:57:22.486Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 4,
+    "text": "A Bruxa acorda. No teu telemóvel estão as vítimas que podes salvar. Se ainda tens a poção curativa, podes salvar uma delas ou guardar a poção."
+  },
+  {
+    "seq": 1249,
+    "time": "2026-12-07T13:57:26.925Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 4,
+    "text": "A Bruxa mantém os olhos abertos."
+  },
+  {
+    "seq": 1250,
+    "time": "2026-12-07T13:57:26.930Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 4,
+      "revision": 69
+    }
+  },
+  {
+    "seq": 1262,
+    "time": "2026-12-07T13:57:27.241Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 4,
+    "text": "Bruxa, se ainda tens a poção venenosa, podes escolher uma pessoa para eliminar ou guardar a poção."
+  },
+  {
+    "seq": 1263,
+    "time": "2026-12-07T13:57:34.910Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 4,
+    "text": "A Bruxa volta a adormecer."
+  },
+  {
+    "seq": 1264,
+    "time": "2026-12-07T13:57:34.914Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 4,
+      "revision": 70
+    }
+  },
+  {
+    "seq": 1276,
+    "time": "2026-12-07T13:57:35.226Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 4,
+    "text": "A Vidente acorda. Escolhe uma pessoa no telemóvel. Receberás em segredo se é Lobo ou Aldeão, quando eu concluir a etapa."
+  },
+  {
+    "seq": 1277,
+    "time": "2026-12-07T13:57:38.292Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "night",
+    "round": 4,
+    "text": "A Vidente volta a adormecer."
+  },
+  {
+    "seq": 1278,
+    "time": "2026-12-07T13:57:38.296Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "night",
+      "round": 4,
+      "revision": 71
+    }
+  },
+  {
+    "seq": 1290,
+    "time": "2026-12-07T13:57:54.763Z",
+    "kind": "discussion",
+    "actor": "p03",
+    "name": "Carla",
+    "phase": "day",
+    "round": 4,
+    "text": "Filipe tinha razão e errei ao eliminá-lo. Agora a informação fecha: Alice era Cupido, Hugo foi visto como não-lobo e eu sou a Caçadora; Duarte é o último lobo. Votarei Duarte. Se o casal me eliminar, o meu disparo será contra Duarte, levando também Hugo pela ligação. A vossa maioria não muda essa conclusão."
+  },
+  {
+    "seq": 1291,
+    "time": "2026-12-07T13:57:56.506Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "day",
+    "round": 4,
+    "text": "A aldeia acorda. Esta noite, Alice morreu. Os sobreviventes podem discutir e defender-se antes da votação."
+  },
+  {
+    "seq": 1292,
+    "time": "2026-12-07T13:58:22.847Z",
+    "kind": "discussion",
+    "actor": "p04",
+    "name": "Duarte",
+    "phase": "day",
+    "round": 4,
+    "text": "Carla, a tua conclusão depende da tua própria declaração de Caçadora, que não posso confirmar. Filipe ser Aldeão mostra que uma declaração anterior era falsa, mas Hugo só foi visto como não-lobo, não com um papel específico. Eu preservarei o nosso par e escolherei Carla; a ameaça de disparo não me leva a votar pela nossa eliminação."
+  },
+  {
+    "seq": 1293,
+    "time": "2026-12-07T13:58:47.520Z",
+    "kind": "discussion",
+    "actor": "p08",
+    "name": "Hugo",
+    "phase": "day",
+    "round": 4,
+    "text": "Filipe era Aldeão e a minha leitura estava errada. Mantenho que sou Aldeão; não vou inventar agora ser Caçador para resolver a contradição. Carla, compreendo a tua conclusão e a ameaça de disparo. A minha prioridade continua a ser sobreviver com Duarte: votar nele elimina-me também, por isso escolherei Carla. Não apresento isso como uma prova contra o teu papel."
+  },
+  {
+    "seq": 1294,
+    "time": "2026-12-07T13:58:57.314Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "openVote",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 4,
+      "revision": 72
+    }
+  },
+  {
+    "seq": 1306,
+    "time": "2026-12-07T13:59:16.642Z",
+    "kind": "command",
+    "actor": "p03",
+    "message": {
+      "type": "vote",
+      "target": "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+    },
+    "reason": "Duarte é necessariamente o último lobo: sou Caçadora, Hugo foi visto como não-lobo pela Vidente confirmada e todos os outros papéis foram revelados. Voto para eliminar o lobo.",
+    "before": {
+      "phase": "vote",
+      "round": 4,
+      "revision": 73
+    }
+  },
+  {
+    "seq": 1318,
+    "time": "2026-12-07T13:59:19.364Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "vote",
+      "target": "3926d9c2-f6be-4c14-9059-153d4280fa54"
+    },
+    "reason": "Carla é a única escolha que não mata imediatamente o par; mantenho a possibilidade de vitória apesar da ameaça do disparo.",
+    "before": {
+      "phase": "vote",
+      "round": 4,
+      "revision": 73
+    }
+  },
+  {
+    "seq": 1330,
+    "time": "2026-12-07T13:59:23.884Z",
+    "kind": "command",
+    "actor": "p08",
+    "message": {
+      "type": "vote",
+      "target": "3926d9c2-f6be-4c14-9059-153d4280fa54"
+    },
+    "reason": "Votar Duarte elimina imediatamente o par. Escolho Carla como única tentativa de sobrevivência e vitória dos apaixonados, apesar do risco do seu disparo.",
+    "before": {
+      "phase": "vote",
+      "round": 4,
+      "revision": 73
+    }
+  },
+  {
+    "seq": 1342,
+    "time": "2026-12-07T13:59:36.139Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "closeVote",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "vote",
+      "round": 4,
+      "revision": 73
+    }
+  },
+  {
+    "seq": 1354,
+    "time": "2026-12-07T13:59:36.451Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "day",
+    "round": 4,
+    "text": "O Caçador foi eliminado e tem direito ao seu último disparo. Escolhe e confirma no teu telemóvel quem levas contigo. Não há discussão nem defesa."
+  },
+  {
+    "seq": 1355,
+    "time": "2026-12-07T13:59:50.182Z",
+    "kind": "command",
+    "actor": "p03",
+    "message": {
+      "type": "powerChoice",
+      "key": "d2f4592b-ef19-4130-a439-5148e0c0de41:4:day:cacador",
+      "targets": [
+        "0385b1ec-ef1e-43e3-80ed-12b0d42eab8a"
+      ]
+    },
+    "reason": "Disparo contra Duarte, o último lobo identificado pela exclusão dos papéis revelados e pelo resultado da Vidente sobre Hugo. A ligação amorosa elimina também Hugo.",
+    "before": {
+      "phase": "day",
+      "round": 4,
+      "revision": 74
+    }
+  },
+  {
+    "seq": 1367,
+    "time": "2026-12-07T14:00:00.963Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "day",
+    "round": 4,
+    "text": "O disparo ficou confirmado. A aldeia aguarda que eu anuncie o resultado."
+  },
+  {
+    "seq": 1368,
+    "time": "2026-12-07T14:00:00.968Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 4,
+      "revision": 75
+    }
+  },
+  {
+    "seq": 1380,
+    "time": "2026-12-07T14:00:01.280Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "day",
+    "round": 4,
+    "text": "O portador da Insígnia foi eliminado. Escolhe quem deve receber a Insígnia entre os sobreviventes."
+  },
+  {
+    "seq": 1381,
+    "time": "2026-12-07T14:00:16.040Z",
+    "kind": "command",
+    "actor": "p04",
+    "message": {
+      "type": "powerChoice",
+      "key": "53ea32f7-dac1-4d77-9fdc-110ad221cd69:4:day:sucessor",
+      "targets": []
+    },
+    "reason": "Não há sobreviventes nem alvos; confirmo o reconhecimento apresentado pela app.",
+    "before": {
+      "phase": "day",
+      "round": 4,
+      "revision": 76
+    }
+  },
+  {
+    "seq": 1393,
+    "time": "2026-12-07T14:00:26.465Z",
+    "kind": "discussion",
+    "actor": "host",
+    "name": "Narrador",
+    "phase": "day",
+    "round": 4,
+    "text": "A Insígnia foi entregue ao sucessor."
+  },
+  {
+    "seq": 1394,
+    "time": "2026-12-07T14:00:26.470Z",
+    "kind": "command",
+    "actor": "host",
+    "message": {
+      "type": "action",
+      "action": "advance",
+      "data": {}
+    },
+    "reason": "Narrador: concluir a etapa apenas após respostas dos jogadores, seguindo o guião.",
+    "before": {
+      "phase": "day",
+      "round": 4,
+      "revision": 77
+    }
+  }
+]
