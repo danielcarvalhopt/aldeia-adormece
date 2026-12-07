@@ -1,0 +1,266 @@
+import http from "node:http";
+import os from "node:os";
+import { WebSocketServer } from "ws";
+import { randomInt } from "node:crypto";
+import { readFile, mkdir, writeFile, rename, stat } from "node:fs/promises";
+import path from "node:path";
+import { createReadStream } from "node:fs";
+import {
+  createGame,
+  addPlayer,
+  action,
+  vote,
+  view,
+  packAction,
+  submitPower,
+} from "./game.js";
+const port = Number(process.env.PORT || 3017),
+  production = process.env.NODE_ENV === "production";
+const dataDir = path.resolve(process.env.DATA_DIR || ".data");
+let saved = {};
+try {
+  saved = JSON.parse(await readFile(path.join(dataDir, "rooms.json"), "utf8"));
+} catch {}
+const rooms = new Map(Object.entries(saved)),
+  clients = new Set();
+let persistence = Promise.resolve();
+function persist() {
+  const json = JSON.stringify(Object.fromEntries(rooms));
+  persistence = persistence
+    .then(async () => {
+      await mkdir(dataDir, { recursive: true });
+      await writeFile(path.join(dataDir, "rooms.tmp"), json, { mode: 0o600 });
+      await rename(
+        path.join(dataDir, "rooms.tmp"),
+        path.join(dataDir, "rooms.json"),
+      );
+    })
+    .catch((e) =>
+      console.error("Não foi possível guardar as salas:", e.message),
+    );
+}
+const vite = production
+  ? null
+  : await (
+      await import("vite")
+    ).createServer({
+      server: {
+        middlewareMode: true,
+        fs: {
+          deny: [
+            "**/.data/**",
+            "**/.git/**",
+            "**/.env*",
+            "**/server/**",
+            "**/tests/**",
+          ],
+        },
+      },
+      appType: "spa",
+    });
+const mime = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp",
+  ".json": "application/json",
+  ".webmanifest": "application/manifest+json",
+  ".pdf": "application/pdf",
+  ".mp3": "audio/mpeg",
+};
+const server = http.createServer(async (req, res) => {
+  if (req.url === "/health") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end('{"ok":true}');
+    return;
+  }
+  if (vite) {
+    if (/(?:^|\/)(?:\.data|\.git|server|tests)(?:\/|$)/.test(req.url)) {
+      res.writeHead(403);
+      res.end("Forbidden");
+      return;
+    }
+    vite.middlewares(req, res);
+    return;
+  }
+  try {
+    const url = new URL(req.url, "http://localhost");
+    let file = path.resolve("dist", "." + decodeURIComponent(url.pathname));
+    if (!file.startsWith(path.resolve("dist") + path.sep))
+      file = path.resolve("dist/index.html");
+    if (file.endsWith(".mp3")) {
+      const info = await stat(file);
+      const range = req.headers.range;
+      const match = range?.match(/^bytes=(\d+)-(\d*)$/);
+      const start = match ? Number(match[1]) : 0;
+      const end =
+        match && match[2]
+          ? Math.min(Number(match[2]), info.size - 1)
+          : info.size - 1;
+      if (range && (!match || start > end || start >= info.size)) {
+        res.writeHead(416, { "Content-Range": `bytes */${info.size}` });
+        res.end();
+        return;
+      }
+      res.writeHead(match ? 206 : 200, {
+        "Content-Type": "audio/mpeg",
+        "Accept-Ranges": "bytes",
+        "Content-Length": end - start + 1,
+        ...(match
+          ? { "Content-Range": `bytes ${start}-${end}/${info.size}` }
+          : {}),
+      });
+      createReadStream(file, { start, end }).pipe(res);
+      return;
+    }
+    let bytes;
+    try {
+      bytes = await readFile(file);
+    } catch {
+      if (path.extname(url.pathname)) {
+        res.writeHead(404);
+        res.end("Not found");
+        return;
+      }
+      file = path.resolve("dist/index.html");
+      bytes = await readFile(file);
+    }
+    res.writeHead(200, {
+      "Content-Type": mime[path.extname(file)] || "application/octet-stream",
+      "X-Content-Type-Options": "nosniff",
+    });
+    res.end(bytes);
+  } catch {
+    res.writeHead(400);
+    res.end("Bad request");
+  }
+});
+const wss = new WebSocketServer({ noServer: true, maxPayload: 16384 });
+server.on("upgrade", (req, socket, head) => {
+  if (req.url !== "/ws") return;
+  const origin = req.headers.origin;
+  try {
+    if (origin && new URL(origin).host !== req.headers.host) {
+      socket.destroy();
+      return;
+    }
+  } catch {
+    socket.destroy();
+    return;
+  }
+  wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req));
+});
+const send = (ws, data) => {
+  if (ws.readyState === 1) ws.send(JSON.stringify(data));
+};
+function broadcast(g) {
+  for (const c of clients)
+    if (c.code === g.code) {
+      try {
+        send(c, {
+          type: "state",
+          state: { ...view(g, c.token), inviteBase: c.inviteBase },
+        });
+      } catch {
+        send(c, { type: "revoked" });
+        c.code = null;
+      }
+    }
+}
+wss.on("connection", (ws, req) => {
+  const addresses = Object.values(os.networkInterfaces())
+    .flat()
+    .filter((a) => a.family === "IPv4" && !a.internal)
+    .map((a) => a.address);
+  const lan =
+    addresses.find((a) => a.startsWith("192.168.")) ||
+    addresses.find((a) => a.startsWith("10.")) ||
+    addresses.find((a) => /^172\.(1[6-9]|2[0-9]|3[01])\./.test(a));
+  ws.inviteBase =
+    process.env.PUBLIC_URL ||
+    (/^(localhost|127\.0\.0\.1)(:|$)/.test(req.headers.host) && lan
+      ? `http://${lan}:${port}`
+      : req.headers.origin || `http://${req.headers.host}`);
+  clients.add(ws);
+  ws.count = 0;
+  ws.window = Date.now();
+  ws.on("message", (raw) => {
+    try {
+      if (Date.now() - ws.window > 10000) {
+        ws.count = 0;
+        ws.window = Date.now();
+      }
+      if (++ws.count > 100)
+        throw Error("Demasiados pedidos. Aguarda alguns segundos.");
+      const m = JSON.parse(raw);
+      let g;
+      if (m.type === "create") {
+        if (rooms.size >= 2000) throw Error("O servidor está cheio.");
+        let code;
+        do {
+          code = String(randomInt(100000, 1000000));
+        } while (rooms.has(code));
+        g = createGame(
+          code,
+          String(m.name || "")
+            .trim()
+            .slice(0, 40),
+        );
+        rooms.set(code, g);
+        ws.code = code;
+        ws.token = g.host;
+        send(ws, { type: "session", code, token: g.host });
+      } else if (m.type === "join") {
+        g = rooms.get(String(m.code));
+        if (!g) throw Error("Não encontrámos essa aldeia. Confirma o código.");
+        const p = addPlayer(g, m.name);
+        ws.code = g.code;
+        ws.token = p.token;
+        send(ws, { type: "session", code: g.code, token: p.token });
+      } else if (m.type === "resume") {
+        g = rooms.get(String(m.code));
+        if (!g) throw Error("Esta aldeia já não está disponível.");
+        view(g, m.token);
+        ws.code = g.code;
+        ws.token = m.token;
+      } else {
+        g = rooms.get(ws.code);
+        if (!g) throw Error("Entra numa aldeia primeiro.");
+        const draft = structuredClone(g);
+        if (m.type === "action") {
+          if (ws.token !== g.host)
+            throw Error("Só o narrador pode fazer isso.");
+          action(draft, m.action, m.data);
+        } else if (m.type === "powerChoice") {
+          const p = g.players.find((p) => p.token === ws.token);
+          if (!p) throw Error("Só os jogadores podem escolher.");
+          submitPower(draft, p.id, m);
+        } else if (m.type === "packVote" || m.type === "packConfirm") {
+          const p = g.players.find((p) => p.token === ws.token);
+          if (!p) throw Error("Só os jogadores podem votar.");
+          packAction(
+            draft,
+            p.id,
+            m.type === "packVote" ? "vote" : "confirm",
+            m,
+          );
+        } else if (m.type === "vote") {
+          const p = g.players.find((p) => p.token === ws.token);
+          if (!p) throw Error("Só os jogadores podem votar.");
+          vote(draft, p.id, m.target);
+        } else throw Error("Pedido desconhecido.");
+        g = draft;
+        rooms.set(g.code, g);
+      }
+      persist();
+      broadcast(g);
+    } catch (e) {
+      send(ws, { type: "error", message: e.message });
+    }
+  });
+  ws.on("close", () => clients.delete(ws));
+});
+server.listen(port, "0.0.0.0", () =>
+  console.log(`A Aldeia Adormece — http://localhost:${port}`),
+);

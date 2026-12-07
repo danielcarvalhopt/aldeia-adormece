@@ -1,0 +1,195 @@
+1
+00:00:00,700 --> 00:00:07,018
+A aldeia adormece. À noite, nem todos fecham os olhos. Entre amigos, escondem-se os
+
+2
+00:00:07,018 --> 00:00:10,367
+lobos. E cada olhar pode guardar um segredo.
+
+3
+00:00:12,367 --> 00:00:18,389
+Esta aplicação acompanha o jogo presencial. Reúne oito a vinte e cinco jogadores e
+
+4
+00:00:18,389 --> 00:00:24,485
+um narrador. Os telemóveis guardam as cartas. A conversa, as suspeitas e o mistério
+
+5
+00:00:24,485 --> 00:00:25,733
+continuam à mesa.
+
+6
+00:00:27,733 --> 00:00:33,499
+O narrador cria uma aldeia, partilha o convite e escolhe o nível da partida. Começa
+
+7
+00:00:33,499 --> 00:00:39,055
+com as personagens essenciais, ou junta poderes especiais para tornar a história
+
+8
+00:00:39,055 --> 00:00:40,167
+mais desafiante.
+
+9
+00:00:42,167 --> 00:00:47,548
+Cada jogador entra no seu próprio telemóvel, com o código da sala e o seu nome.
+
+10
+00:00:47,548 --> 00:00:52,998
+Quando todos estiverem prontos, o narrador inicia a partida e as personagens são
+
+11
+00:00:52,998 --> 00:00:54,633
+distribuídas em segredo.
+
+12
+00:00:56,633 --> 00:01:02,163
+A tua carta começa escondida. Um toque revela a identidade, com uma animação de
+
+13
+00:01:02,163 --> 00:01:07,903
+virar a carta. Outro toque volta a escondê-la. A explicação do teu poder abre aqui
+
+14
+00:01:07,903 --> 00:01:09,933
+mesmo, sem saíres da partida.
+
+15
+00:01:11,933 --> 00:01:17,678
+No catálogo, todos podem ver as cartas incluídas na partida, as suas quantidades e
+
+16
+00:01:17,678 --> 00:01:22,863
+os respetivos poderes. Sabes o que pode acontecer, mas nunca quem tem cada
+
+17
+00:01:22,863 --> 00:01:23,633
+personagem.
+
+18
+00:01:25,633 --> 00:01:31,703
+Neste exemplo, o Cupido escolhe João e Ana no seu telemóvel. Revê o par e confirma.
+
+19
+00:01:31,703 --> 00:01:37,699
+O narrador recebe a escolha, acompanha o estado da ação e conclui o passo. O guião
+
+20
+00:01:37,699 --> 00:01:43,548
+avança para os apaixonados, enquanto cada um recebe, em privado, a identidade do
+
+21
+00:01:43,548 --> 00:01:44,133
+seu par.
+
+22
+00:01:46,133 --> 00:01:51,760
+Na alcateia, João e Diogo começam por votar em pessoas diferentes. Cada lobo vê
+
+23
+00:01:51,760 --> 00:01:57,671
+imediatamente quem votou em quem. João muda para Ana e chegam a consenso. Mas ainda
+
+24
+00:01:57,671 --> 00:02:03,369
+é preciso confirmar. Se alguém voltar a mudar de alvo, todas as confirmações são
+
+25
+00:02:03,369 --> 00:02:07,500
+anuladas. O narrador acompanha cada alteração no seu ecrã.
+
+26
+00:02:09,500 --> 00:02:15,409
+Quando os dois lobos confirmam Ana, a decisão fica bloqueada. Já não podem alterar
+
+27
+00:02:15,409 --> 00:02:21,319
+o voto. O narrador vê o mesmo resultado e conclui a ação, avançando para o próximo
+
+28
+00:02:21,319 --> 00:02:22,400
+poder da noite.
+
+29
+00:02:24,400 --> 00:02:30,285
+Ao amanhecer, chegam as notícias. É tempo de observar reações, fazer perguntas e
+
+30
+00:02:30,285 --> 00:02:36,243
+defender suspeitas. O narrador modera a conversa e pode usar um temporizador para
+
+31
+00:02:36,243 --> 00:02:37,567
+orientar o debate.
+
+32
+00:02:39,567 --> 00:02:45,202
+Depois, cada jogador vota no seu telemóvel. A aplicação contabiliza os votos e
+
+33
+00:02:45,202 --> 00:02:51,126
+respeita a imunidade, a prisão e a Insígnia. Resolvida a votação, a aldeia volta a
+
+34
+00:02:51,126 --> 00:02:55,100
+adormecer, até a história encontrar os seus vencedores.
+
+35
+00:02:57,100 --> 00:03:03,211
+Noutro exemplo, João é o Caçador e foi eliminado. A aplicação abre o seu último
+
+36
+00:03:03,211 --> 00:03:09,632
+disparo. João escolhe Bruno, revê e confirma no telemóvel. O narrador recebe o alvo
+
+37
+00:03:09,632 --> 00:03:16,052
+e conclui a ação. Bruno é eliminado. Na mesa, ficam visíveis os jogadores vivos, as
+
+38
+00:03:16,052 --> 00:03:19,533
+eliminações, a sua causa e o poder utilizado.
+
+39
+00:03:21,533 --> 00:03:27,667
+Com as ilustrações e a banda sonora originais, o ambiente está preparado. Reúne os
+
+40
+00:03:27,667 --> 00:03:33,427
+teus amigos. Guarda o teu segredo. E descobre em quem podes confiar. A aldeia
+
+41
+00:03:33,427 --> 00:03:34,100
+adormece.
+
+42
+00:03:36,100 --> 00:03:41,933
+A Aldeia adormece tem coordenação e grafismo de André do Estaminé e banda sonora de
+
+43
+00:03:41,933 --> 00:03:47,626
+João Neves. A ficha artística reconhece os jogos de Philippe des Pallières, Hervé
+
+44
+00:03:47,626 --> 00:03:53,038
+Marly e Ted Alspach. Esta aplicação é uma adaptação digital independente, não
+
+45
+00:03:53,038 --> 00:03:53,600
+oficial.
+
+46
+00:03:55,600 --> 00:04:00,646
+As cartas que dão vida à aldeia são obra destes vinte e três ilustradores,
+
+47
+00:04:00,646 --> 00:04:05,965
+identificados na ficha artística original. O seu trabalho mantém a sua autoria
+
+48
+00:04:05,965 --> 00:04:10,875
+nesta aplicação e nesta apresentação. Os créditos completos estão sempre
+
+49
+00:04:10,875 --> 00:04:13,467
+disponíveis na aplicação e no projeto.

@@ -1,0 +1,125 @@
+[
+  {
+    "kind": "intro",
+    "title": "A aldeia\nadormece.",
+    "label": "Talasnal · 1911",
+    "sub": "À noite, nem todos fecham os olhos.",
+    "voice": "A aldeia adormece. À noite, nem todos fecham os olhos. Entre amigos, escondem-se os lobos. E cada olhar pode guardar um segredo."
+  },
+  {
+    "kind": "desktop",
+    "shot": "home",
+    "title": "O jogo acontece\nentre vocês.",
+    "label": "Uma mesa. Muitos segredos.",
+    "sub": "8 a 25 jogadores + um narrador",
+    "voice": "Esta aplicação acompanha o jogo presencial. Reúne oito a vinte e cinco jogadores e um narrador. Os telemóveis guardam as cartas. A conversa, as suspeitas e o mistério continuam à mesa."
+  },
+  {
+    "kind": "desktop",
+    "shot": "lobby",
+    "title": "Cria a tua\naldeia.",
+    "label": "O início da história",
+    "sub": "Iniciante · Normal · Avançada",
+    "voice": "O narrador cria uma aldeia, partilha o convite e escolhe o nível da partida. Começa com as personagens essenciais, ou junta poderes especiais para tornar a história mais desafiante."
+  },
+  {
+    "kind": "phone",
+    "shot": "join",
+    "title": "Um código.\nTodos à mesa.",
+    "label": "No telemóvel de cada jogador",
+    "sub": "Entra com o código e o teu nome.",
+    "voice": "Cada jogador entra no seu próprio telemóvel, com o código da sala e o seu nome. Quando todos estiverem prontos, o narrador inicia a partida e as personagens são distribuídas em segredo."
+  },
+  {
+    "kind": "motion-phone",
+    "shot": "secret",
+    "title": "A tua identidade\né só tua.",
+    "label": "A minha carta",
+    "sub": "Revela. Conhece o teu papel. Volta a esconder.",
+    "voice": "A tua carta começa escondida. Um toque revela a identidade, com uma animação de virar a carta. Outro toque volta a escondê-la. A explicação do teu poder abre aqui mesmo, sem saíres da partida.",
+    "motion": "carta-3d"
+  },
+  {
+    "kind": "desktop",
+    "shot": "catalogue",
+    "title": "Conhece todas\nas cartas em jogo.",
+    "label": "Os segredos desta aldeia",
+    "sub": "Poderes e quantidades. Identidades protegidas.",
+    "voice": "No catálogo, todos podem ver as cartas incluídas na partida, as suas quantidades e os respetivos poderes. Sabes o que pode acontecer, mas nunca quem tem cada personagem."
+  },
+  {
+    "kind": "dual",
+    "motion": "cupido-final",
+    "role": "CUPIDO",
+    "title": "O Cupido liga dois destinos.",
+    "label": "",
+    "sub": "Escolha privada → confirmação → guião dos apaixonados.",
+    "voice": "Neste exemplo, o Cupido escolhe João e Ana no seu telemóvel. Revê o par e confirma. O narrador recebe a escolha, acompanha o estado da ação e conclui o passo. O guião avança para os apaixonados, enquanto cada um recebe, em privado, a identidade do seu par."
+  },
+  {
+    "kind": "dual",
+    "motion": "alcateia-votos",
+    "role": "LOBECO",
+    "title": "Uma alcateia. Uma decisão.",
+    "label": "",
+    "sub": "Votos visíveis em tempo real. Mudar o alvo anula as confirmações.",
+    "voice": "Na alcateia, João e Diogo começam por votar em pessoas diferentes. Cada lobo vê imediatamente quem votou em quem. João muda para Ana e chegam a consenso. Mas ainda é preciso confirmar. Se alguém voltar a mudar de alvo, todas as confirmações são anuladas. O narrador acompanha cada alteração no seu ecrã."
+  },
+  {
+    "kind": "dual",
+    "motion": "alcateia-bloqueio",
+    "role": "LOBECO",
+    "title": "Todos confirmam. O voto fica.",
+    "label": "",
+    "sub": "Duas confirmações: decisão bloqueada e pronta para o narrador.",
+    "voice": "Quando os dois lobos confirmam Ana, a decisão fica bloqueada. Já não podem alterar o voto. O narrador vê o mesmo resultado e conclui a ação, avançando para o próximo poder da noite."
+  },
+  {
+    "kind": "desktop",
+    "shot": "day",
+    "title": "A aldeia acorda.\nA dúvida também.",
+    "label": "O dia pertence à conversa",
+    "sub": "Observa. Argumenta. Escolhe em quem confiar.",
+    "voice": "Ao amanhecer, chegam as notícias. É tempo de observar reações, fazer perguntas e defender suspeitas. O narrador modera a conversa e pode usar um temporizador para orientar o debate."
+  },
+  {
+    "kind": "phone",
+    "shot": "player-vote",
+    "title": "Uma escolha\npode mudar tudo.",
+    "label": "A votação",
+    "sub": "Votos, imunidade, Insígnia e desempates.",
+    "voice": "Depois, cada jogador vota no seu telemóvel. A aplicação contabiliza os votos e respeita a imunidade, a prisão e a Insígnia. Resolvida a votação, a aldeia volta a adormecer, até a história encontrar os seus vencedores."
+  },
+  {
+    "kind": "dual",
+    "motion": "cacador",
+    "role": "CAÇADOR",
+    "title": "O último disparo do Caçador.",
+    "label": "",
+    "sub": "O jogador escolhe. O narrador acompanha. A mesa regista as consequências.",
+    "voice": "Noutro exemplo, João é o Caçador e foi eliminado. A aplicação abre o seu último disparo. João escolhe Bruno, revê e confirma no telemóvel. O narrador recebe o alvo e conclui a ação. Bruno é eliminado. Na mesa, ficam visíveis os jogadores vivos, as eliminações, a sua causa e o poder utilizado."
+  },
+  {
+    "kind": "outro",
+    "title": "Reúne os teus amigos.\nGuarda o teu segredo.",
+    "label": "A Aldeia Adormece",
+    "sub": "E descobre em quem podes confiar.",
+    "voice": "Com as ilustrações e a banda sonora originais, o ambiente está preparado. Reúne os teus amigos. Guarda o teu segredo. E descobre em quem podes confiar. A aldeia adormece."
+  },
+  {
+    "kind": "credits",
+    "page": "authors",
+    "title": "Os autores do jogo.",
+    "label": "Créditos · materiais originais",
+    "sub": "A Aldeia adormece · ficha técnica e artística",
+    "voice": "A Aldeia adormece tem coordenação e grafismo de André do Estaminé e banda sonora de João Neves. A ficha artística reconhece os jogos de Philippe des Pallières, Hervé Marly e Ted Alspach. Esta aplicação é uma adaptação digital independente, não oficial."
+  },
+  {
+    "kind": "credits",
+    "page": "illustrators",
+    "title": "A arte tem assinatura.",
+    "label": "Créditos · ilustrações originais",
+    "sub": "Os vinte e três ilustradores de A Aldeia adormece",
+    "voice": "As cartas que dão vida à aldeia são obra destes vinte e três ilustradores, identificados na ficha artística original. O seu trabalho mantém a sua autoria nesta aplicação e nesta apresentação. Os créditos completos estão sempre disponíveis na aplicação e no projeto."
+  }
+]

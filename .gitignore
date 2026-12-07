@@ -1,0 +1,13 @@
+node_modules/
+dist/
+tmp/
+.data/
+playwright-report/
+test-results/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+# Cópia local do vídeo; a versão publicada fica em output/video/.
+/A-Aldeia-Adormece-Apresentacao.mp4
