@@ -240,3 +240,20 @@ test("nova partida limpa Insígnia, vencedor e decisões sem perder sessões dos
   action(g, "openBadgeElection");
   assert.ok(g.badgeElection);
 });
+
+test("presos não votam na eleição e não impedem o seu fecho", () => {
+  const g = fixture();
+  g.players[3].jailed = true;
+  action(g, "openBadgeElection");
+  const key = g.badgeElection.key;
+  assert.equal(personal(g, 3).badgeElection.canVote, false);
+  assert.equal(personal(g, 0).badgeElection.canVote, true);
+  assert.equal(view(g, g.host).badgeElection.voterCount, 7);
+  assert.throws(() => badgeVote(g, id(g, 3), key, id(g, 2)), /presos/);
+  for (const p of g.players.filter((p) => !p.jailed))
+    badgeVote(g, p.id, key, id(g, 2));
+  assert.equal(view(g, g.host).badgeElection.ready, true);
+  action(g, "closeBadgeElection");
+  assert.equal(g.badge, id(g, 2));
+  assert.equal(g.decisions.filter((e) => e.kind === "badgeVote").length, 7);
+});

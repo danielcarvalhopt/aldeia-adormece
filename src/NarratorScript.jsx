@@ -7,8 +7,8 @@ export default function NarratorScript({ state }) {
   if (!step) {
     if (state.badgeElection)
       say = [
-        "A aldeia elege o portador da Insígnia. Cada pessoa viva escolhe no seu telemóvel.",
-        "Todos têm um voto nesta eleição. Em caso de empate, voltamos a votar entre os candidatos empatados.",
+        "A aldeia elege o portador da Insígnia. Cada pessoa viva e não presa escolhe no seu telemóvel.",
+        "Cada participante elegível tem um voto nesta eleição. Em caso de empate, voltamos a votar entre os candidatos empatados.",
       ];
     else if (state.phase === "vote")
       say = state.runoff

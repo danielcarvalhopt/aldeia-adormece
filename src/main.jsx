@@ -82,7 +82,7 @@ function App() {
     !state?.isHost &&
     ((state?.myAction && !state.myAction.submitted) ||
       (state?.pack && !state.pack.locked) ||
-      (state?.badgeElection && state.me?.alive) ||
+      state?.badgeElection?.canVote ||
       (state?.phase === "vote" &&
         !state.pendingTieBreak &&
         state.me?.alive &&
@@ -1522,7 +1522,7 @@ function Player({ state, send, onCard, busy }) {
   const activeAction =
     !!state.myAction ||
     (me.alive &&
-      (!!state.badgeElection ||
+      (!!state.badgeElection?.canVote ||
         (state.phase === "vote" && !state.pendingTieBreak) ||
         !!state.pack));
   const personalCard = (

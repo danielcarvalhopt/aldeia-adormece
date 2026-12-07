@@ -38,7 +38,7 @@ npm --ignore-scripts=false run package:azure
 bash scripts/test-azure-package.sh
 ```
 
-A última validação teve **87 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
+A última validação teve **88 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
 
 O [CI](.github/workflows/ci.yml) corre em Linux nos pushes para `master` e nas pull requests. Compila, testa e produz o artefacto `azure-app` (`aldeia.zip`), retido durante 7 dias; **não publica automaticamente**.
 
@@ -68,7 +68,7 @@ A revisão mobile cobriu narrador e jogadores em Chromium e, separadamente, Safa
 O narrador continua a ser o juiz do jogo, como no livro. A app não substitui a conversa nem observa gestos:
 
 - A escolha dos Lobos é recebida dos dispositivos e exige consenso confirmado; o narrador não pode substituí-la. Regista apenas a observação presencial da Menina apanhada; os outros alvos e poderes são escolhidos pelos jogadores na app. A opção «Não atacar» também exige consenso.
-- O narrador abre a eleição da Insígnia; cada jogador vivo vota no seu telemóvel. Só se pode concluir depois de todos votarem. Um empate abre novo escrutínio entre os candidatos empatados. Nas eliminações diurnas empatadas, os votos ficam fechados e o portador decide na app; o narrador aguarda a confirmação e aplica o resultado. As sucessões também são escolhidas pelo portador, mesmo depois de eliminado.
+- O narrador abre a eleição da Insígnia; cada jogador vivo e não preso vota no seu telemóvel. Só se pode concluir depois de todos votarem. Um empate abre novo escrutínio entre os candidatos empatados. Nas eliminações diurnas empatadas, os votos ficam fechados e o portador decide na app; o narrador aguarda a confirmação e aplica o resultado. As sucessões também são escolhidas pelo portador, mesmo depois de eliminado.
 - O Médium recebe uma letra privada na app. Não pode ser enviada uma mensagem livre.
 - A vitória por empate técnico é confirmada pelo narrador quando a alcateia tem pelo menos tantos jogadores como a aldeia, depois de verificar os poderes e a Insígnia. Não é aplicada automaticamente por simples paridade.
 - A pontuação da denúncia da Menina (+3) depende do que aconteceu na conversa, pelo que é revista manualmente no final. A app não mantém um campeonato acumulado entre várias partidas.

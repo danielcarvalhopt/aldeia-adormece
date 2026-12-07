@@ -28,8 +28,8 @@ export function badgeVote(g, id, key, target) {
     "Esta eleição já não está aberta. Atualiza a partida.",
   );
   check(
-    g.players.some((p) => p.id === id && p.alive),
-    "Só os jogadores vivos podem eleger a Insígnia.",
+    g.players.some((p) => p.id === id && p.alive && !p.jailed),
+    "Só os jogadores vivos e não presos podem eleger a Insígnia.",
   );
   check(
     e.candidates.includes(target) &&
@@ -48,7 +48,7 @@ export function badgeVote(g, id, key, target) {
 export function electionView(g, playerId, host = false) {
   const e = g.badgeElection;
   if (!e) return null;
-  const voters = g.players.filter((p) => p.alive);
+  const voters = g.players.filter((p) => p.alive && !p.jailed);
   const tally = {};
   for (const p of voters)
     if (e.votes[p.id]) tally[e.votes[p.id]] = (tally[e.votes[p.id]] || 0) + 1;
@@ -61,6 +61,7 @@ export function electionView(g, playerId, host = false) {
     voteCount: voters.filter((p) => e.votes[p.id]).length,
     ready: voters.every((p) => e.votes[p.id]),
     myVote: e.votes[playerId] || null,
+    canVote: voters.some((p) => p.id === playerId),
     ...(host ? { votes: e.votes } : {}),
   };
 }
@@ -69,7 +70,7 @@ export function closeBadgeElection(g) {
   const v = electionView(g);
   check(
     g.phase === "day" && e && v.ready,
-    "Aguarda o voto de todos os jogadores vivos.",
+    "Aguarda o voto de todos os jogadores que podem votar.",
   );
   const max = Math.max(...Object.values(v.tally));
   const tied = e.candidates.filter((id) => v.tally[id] === max);

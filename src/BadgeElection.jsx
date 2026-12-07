@@ -17,14 +17,14 @@ export default function BadgeElection({ state, send, act, busy }) {
       <p>
         {e.ballot > 1
           ? "Houve empate. Todos voltam a votar apenas entre os candidatos empatados."
-          : "Cada pessoa viva tem um voto. O eleito terá voto duplo e decidirá os empates da aldeia."}
+          : "Cada pessoa viva e não presa tem um voto. O eleito terá voto duplo e decidirá os empates da aldeia."}
       </p>
       <p role="status">
-        {e.voteCount} de {e.voterCount} jogadores votaram.
+        {e.voteCount} de {e.voterCount} jogadores elegíveis votaram.
       </p>
       <div className="vote-options">
         {candidates.map((p) =>
-          state.isHost || !state.me?.alive ? (
+          state.isHost || !e.canVote ? (
             <div className="election-result" key={p.id}>
               <span>{p.name}</span>
               <strong>{e.tally[p.id] || 0}</strong>
@@ -44,7 +44,7 @@ export default function BadgeElection({ state, send, act, busy }) {
           ),
         )}
       </div>
-      {!state.isHost && state.me?.alive && (
+      {!state.isHost && e.canVote && (
         <button
           className="primary full"
           disabled={busy || !target}
@@ -53,10 +53,16 @@ export default function BadgeElection({ state, send, act, busy }) {
           {e.myVote ? "Atualizar escolha" : "Votar para a Insígnia"}
         </button>
       )}
+      {!state.isHost && state.me?.jailed && (
+        <p>
+          Estás preso e não podes votar hoje. A eleição continua com os
+          restantes jogadores.
+        </p>
+      )}
       {state.isHost && (
         <>
           {state.players
-            .filter((p) => p.alive && p.offline)
+            .filter((p) => p.alive && !p.jailed && p.offline)
             .map((p) => (
               <label key={p.id}>
                 Voto de {p.name} · sem telemóvel
