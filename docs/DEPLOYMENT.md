@@ -1,6 +1,17 @@
 # Deployment no Azure — A Aldeia Adormece
 
-Decisão: usar a subscrição Azure existente e partilhar o plano Linux B1 `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Branch principal: `master`. A configuração foi preparada; a aplicação ainda não foi publicada.
+Decisão: usar a subscrição Azure existente e partilhar o plano Linux B1 `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Branch principal: `master`. Publicada em 7 de dezembro de 2026: https://aldeia-adormece-dc.azurewebsites.net.
+
+Versão publicada: `a185ce4517c4100a9fc5f08012f651b86926e740`. [CI validado e pacote utilizado](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47733502962). Deployment Azure: `31cf6892-fae9-4e5c-8caf-e004882b912b`.
+
+## Resultado da publicação
+
+- CI Linux: 76 testes aprovados e partida completa sobre o ZIP autónomo.
+- HTTPS: `/health`, página e assets JS/CSS responderam 200; áudio respondeu 206 ao pedido por intervalo.
+- Teste remoto: narrador + oito jogadores por WSS, partida completa, privacidade, desacordo e consenso da alcateia, reconexão e recuperação da sala e nota privada após `az webapp restart`: aprovado.
+- O teste remoto precisou de intervalos maiores entre ações do que o teste local para observar broadcasts entre clientes. Isto não substitui testes presenciais em redes móveis nem validação visual em dispositivos reais. O navegador automatizado não respondeu nesta sessão.
+- As três aplicações preexistentes continuaram com estado `Running`. Não foi possível obter as métricas CPU/memória pela consulta usada; capacidade sob carga prolongada continua por medir.
+- SHA-256 do ZIP publicado: `1d11be102f86bd32e69a31816f2db3234d57e8a174952668212e5fe57292de21`.
 
 ## Arquitetura
 
@@ -66,11 +77,14 @@ az deployment group create --resource-group rg-socios-arcum \
   --template-file infra/azure.bicep --parameters infra/azure.bicepparam
 az webapp stop --resource-group rg-socios-arcum --name aldeia-adormece-dc
 az webapp deploy --resource-group rg-socios-arcum --name aldeia-adormece-dc \
-  --src-path output/deploy/aldeia.zip --type zip --restart false
+  --src-path output/deploy/aldeia.zip --type zip --clean true --restart false \
+  --enable-kudu-warmup false --track-status false
 az webapp start --resource-group rg-socios-arcum --name aldeia-adormece-dc
 az webapp show --resource-group rg-socios-arcum --name aldeia-adormece-dc \
   --query defaultHostName -o tsv
 ```
+
+Confirmar o resultado com `az webapp log deployment list -g rg-socios-arcum -n aldeia-adormece-dc`: `status: 4` e `complete: true` indicam sucesso. Um timeout do comando não significa que a operação no Azure tenha parado; verificar os logs antes de repetir. No primeiro deployment o serviço de publicação demorou vários minutos a arrancar.
 
 Parar explicitamente esta app evita dois processos escritores durante a substituição da versão. Há interrupção; publicar sem partidas em curso. Nunca parar nem reiniciar o plano partilhado ou as outras apps. Se a publicação falhar, investigar o build Oryx e repor o ZIP anterior antes de arrancar.
 

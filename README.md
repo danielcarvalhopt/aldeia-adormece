@@ -66,7 +66,7 @@ Variáveis opcionais:
 - `DATA_DIR`: pasta privada de persistência (`.data`).
 - `PUBLIC_URL`: URL pública usada nos convites, por exemplo `https://aldeia.exemplo.pt`.
 
-Para publicar é necessário um serviço Node persistente com suporte a WebSocket, HTTPS e um volume persistente para `DATA_DIR`. Não é um site exclusivamente estático. O estado é mantido por um único processo; várias réplicas exigiriam uma camada de estado partilhado. A publicação não foi efetuada.
+Para publicar é necessário um serviço Node persistente com suporte a WebSocket, HTTPS e um volume persistente para `DATA_DIR`. Não é um site exclusivamente estático. O estado é mantido por um único processo; várias réplicas exigiriam uma camada de estado partilhado. App publicada: [A Aldeia Adormece](https://aldeia-adormece-dc.azurewebsites.net).
 
 A autorização usa tokens aleatórios distintos para o narrador e cada jogador. O código de sala permite apenas entrar no lobby; não permite obter identidades existentes nem controlar o narrador. O servidor envia projeções filtradas do estado. Os tokens de recuperação são guardados no dispositivo; apagar o armazenamento do browser elimina essa recuperação. A pasta de dados nunca é servida publicamente, incluindo em desenvolvimento.
 
