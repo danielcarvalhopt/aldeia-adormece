@@ -643,11 +643,26 @@ summary {
   padding: 38px;
   position: relative;
 }
+.modal-tools {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 56px;
+  margin-bottom: -56px;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 12px;
+  pointer-events: none;
+}
 .modal-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  color: #acb9c3;
+  position: relative;
+  margin-top: 12px;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  color: #d3dce2;
+  background: #1b2e3e;
+  pointer-events: auto;
 }
 .modal-emblem {
   color: var(--copper);

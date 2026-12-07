@@ -1,3 +1,4 @@
+import { readNoteDraft, writeNoteDraft } from "./note-draft.js";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -402,7 +403,7 @@ function App() {
             {tab === "cards" ? (
               <Catalogue state={state} onCard={setDetail} />
             ) : tab === "notes" && state.isHost ? (
-              <Notes state={state} act={act} />
+              <Notes key={state.code} state={state} act={act} />
             ) : tab === "village" ? (
               <>
                 {state.isHost && state.phase !== "lobby" && (
@@ -720,7 +721,7 @@ function Modal({ title, onClose, children, wide = false }) {
         if (e.target === ref.current) dismiss();
       }}
     >
-      <div className="modal-inner">
+      <div className="modal-tools">
         <button
           className="modal-close icon-button"
           aria-label="Fechar"
@@ -728,6 +729,8 @@ function Modal({ title, onClose, children, wide = false }) {
         >
           <X size={21} />
         </button>
+      </div>
+      <div className="modal-inner">
         <div className="modal-emblem">
           <Moon size={24} />
         </div>
@@ -1017,6 +1020,13 @@ function Lobby({ state, act, busy, copy }) {
     </div>
   );
 }
+function normalizeSearch(value) {
+  return value
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLocaleLowerCase("pt-PT")
+    .trim();
+}
 function Catalogue({ state, onCard }) {
   const [filter, setFilter] = useState("todos"),
     [query, setQuery] = useState("");
@@ -1039,7 +1049,7 @@ function Catalogue({ state, onCard }) {
     (r) =>
       (!state || counts?.[r.id] > 0) &&
       (filter === "todos" || r.team === filter) &&
-      r.name.toLocaleLowerCase("pt").includes(query.toLocaleLowerCase("pt")),
+      normalizeSearch(r.name).includes(normalizeSearch(query)),
   );
   return (
     <section className="catalogue">
@@ -1868,8 +1878,15 @@ function Village({ state, act }) {
   );
 }
 function Notes({ state, act }) {
-  const [text, setText] = useState(state.hostNote || "");
-  const saved = text === (state.hostNote || "");
+  const savedText = state.hostNote || "";
+  const draftKey = `aldeia-note-draft:${state.code}`;
+  const [text, setText] = useState(() =>
+    readNoteDraft(sessionStorage, draftKey, savedText),
+  );
+  const saved = text === savedText;
+  useEffect(() => {
+    writeNoteDraft(sessionStorage, draftKey, text, savedText);
+  }, [text, savedText, draftKey]);
   return (
     <section>
       <div className="section-heading">
@@ -1952,8 +1969,19 @@ function Notes({ state, act }) {
               value={text}
               onChange={(e) => {
                 setText(e.target.value);
+                writeNoteDraft(
+                  sessionStorage,
+                  draftKey,
+                  e.target.value,
+                  savedText,
+                );
               }}
             />
+            {!saved && (
+              <p className="small muted" role="status">
+                Rascunho neste dispositivo · falta guardar na partida.
+              </p>
+            )}
             <button
               className="secondary full"
               onClick={() => {

@@ -224,7 +224,7 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
               className="primary full"
               disabled={busy || !valid}
               onClick={() =>
-                review
+                review || action.kind === "ack"
                   ? submit({ key: action.key, targets, reserve, use, letter })
                   : setReview(true)
               }
