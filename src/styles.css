@@ -3356,7 +3356,8 @@ td:last-child {
 }
 @media (max-width: 700px) {
   .app.in-room {
-    height: 100dvh;
+    /* Reserve space for Safari controls, including after keyboard dismissal. */
+    height: 100svh;
     min-height: 0;
     display: flex;
     flex-direction: column;
@@ -4221,5 +4222,43 @@ summary:focus-visible {
 @media (max-width: 420px) {
   .credits-artists {
     columns: 1;
+  }
+}
+
+/* iOS Safari zooms focused controls below 16px, hiding dialog actions. */
+@media (max-width: 760px) {
+  .app input:not([type="checkbox"]):not([type="range"]),
+  .modal input:not([type="checkbox"]):not([type="range"]),
+  .app textarea,
+  .modal textarea,
+  .app select,
+  .modal select {
+    font-size: 16px;
+    scroll-margin-block: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  :root[data-keyboard-open] .modal {
+    top: calc(var(--keyboard-top) + 12px);
+    bottom: auto;
+    margin-block: 0;
+    max-height: calc(var(--keyboard-height) - 24px);
+    overflow-y: auto;
+  }
+  :root[data-keyboard-open] .app.in-room {
+    height: var(--keyboard-height);
+    position: fixed;
+    top: var(--keyboard-top);
+    left: 0;
+    width: 100%;
+  }
+  :root[data-keyboard-open] .app.in-room > .site-header,
+  :root[data-keyboard-open] .app.in-room .room-heading,
+  :root[data-keyboard-open] .app.in-room .room-tabs {
+    display: none;
+  }
+  :root[data-keyboard-open] .notes-grid textarea {
+    max-height: max(100px, calc(var(--keyboard-height) - 160px));
   }
 }

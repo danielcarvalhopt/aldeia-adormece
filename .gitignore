@@ -14,3 +14,4 @@ test-results/
 
 /output/deploy/
 /infra/*.json
+/output/safari-qa/

@@ -30,3 +30,38 @@ App testada: https://aldeia-adormece-dc.azurewebsites.net, sala de teste 400428.
 Interface `6286c605a08dd2e600f3cdaf7ee65845570d2fa8`, [CI aprovado](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47811247913). Publicação estática sem restart: novos JS/CSS primeiro, `dist/index.html` no fim. Conteúdo HTTP dos três ficheiros comparado por SHA-256 com o artefacto do CI.
 
 Reteste no Azure: pesquisa `cacador`, rascunho após mudar de aba e recarregar, gravação confirmada no servidor e fecho do modal depois de percorrer os créditos até ao fim em 320 × 568. Sem erros de consola nos dois ecrãs inspecionados. A confirmação simples foi validada no navegador local antes de publicar; o fluxo original do Cupido e dos apaixonados foi percorrido na app pública durante a revisão.
+
+## Safari iOS — teclado e formulários (7 de dezembro de 2026)
+
+Teste nativo com XCTest e `simctl`, Safari no simulador iPhone 17e, iOS 27.2,
+390 × 844 pontos. Não é emulação Chromium; não substitui um teste em iPhone físico.
+
+Problemas reproduzidos e corrigidos:
+- Campos com menos de 16 px provocavam zoom automático, incluindo as notas.
+- O modal mantinha a altura do layout com o teclado aberto, tapando a submissão.
+  Agora acompanha a altura e o deslocamento de `visualViewport`, permite scroll
+  e traz o campo focado para a área visível ao alternar entre código e nome.
+- A barra de navegação sobrepunha-se aos controlos inferiores do Safari depois
+  de fechar o teclado. A página respeita os limites do browser e usa `svh`.
+- As notas ficavam numa área demasiado pequena e deslocada ao abrir o teclado.
+  Durante a edição, o conteúdo ocupa a área disponível, sem cabeçalho/separadores;
+  estes regressam ao fechar o teclado. O zoom manual continua permitido.
+
+Cenários XCTest: criar sala; escrever e guardar notas e verificar persistência
+entre separadores; sair e entrar como jogador usando teclado numérico e alfabético;
+pesquisar uma carta; abrir o detalhe e regressar à navegação. As capturas incluem
+teclado visível e botões após scroll. O teste cria uma sala descartável no destino.
+
+Para repetir num Mac com Xcode, runtime iOS e simulador já iniciado:
+
+```sh
+# Dependência apenas do gerador do projeto XCTest, não da aplicação.
+gem install --user-install xcodeproj --version 1.28.1
+xcrun simctl list devices booted
+bash tests/ios/run.sh UUID_DO_SIMULADOR http://127.0.0.1:3017
+# Usar a URL Azure para verificar a versão publicada.
+```
+
+O script guarda `.xcresult` e capturas em `tmp/safari-xctest-*/`. O Safari do
+simulador deve estar em inglês (os botões nativos, como Done, são localizados).
+São necessários teclado de software ativo e acesso à app no endereço escolhido.

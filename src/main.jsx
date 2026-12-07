@@ -1,3 +1,4 @@
+import { observeKeyboardViewport } from "./keyboard-viewport.js";
 import { readNoteDraft, writeNoteDraft } from "./note-draft.js";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -54,6 +55,7 @@ import {
 import "./styles.css";
 const img = (id) => `/assets/${id}.webp`;
 function App() {
+  useEffect(() => observeKeyboardViewport(window, document), []);
   const [state, setState] = useState(null),
     [session, setSession] = useState(() => {
       try {
