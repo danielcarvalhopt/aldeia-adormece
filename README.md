@@ -4,26 +4,45 @@ Webapp em português, pensada para jogar presencialmente com um narrador e 8–2
 
 **Jogo original:** coordenação e grafismo de André do Estaminé; banda sonora de João Neves. [Créditos completos dos ilustradores e jogos de origem](CREDITOS.md). Adaptação digital independente, não oficial.
 
-## Executar
+**App publicada:** [aldeia-adormece-dc.azurewebsites.net](https://aldeia-adormece-dc.azurewebsites.net). Branch principal: `master`.
 
-Requer Node.js 20.19+ e npm.
+- [Deployment Azure: estado atual, arquitetura, publicação e recuperação](docs/DEPLOYMENT.md)
+- [Revisão mobile e testes Safari iOS com teclado](docs/MOBILE-QA.md)
 
-```sh
-npm install
-npm run dev
-```
+## Executar localmente
 
-Abrir http://localhost:3017. Os jogadores devem estar na mesma rede Wi-Fi e abrir o endereço de rede apresentado no convite. Quando o narrador abre a app em localhost, o convite usa automaticamente um IP privado do computador. Uma firewall local pode impedir ligações à porta 3017.
+Requer Node.js 24.x e npm. A versão usada no CI está em [.node-version](.node-version) (24.21.0); o intervalo suportado está em [package.json](package.json). Com nvm, executar `nvm install` e `nvm use` na raiz do repositório.
 
 ```sh
-npm run build
-npm start
-npm test
+npm ci --include=dev
+npm --ignore-scripts=false run dev
 ```
 
-`npm test` executa os testes de regras e um teste de integração com narrador e oito clientes WebSocket. O teste de integração requer o build (`npm run build`) e usa a porta 3097 e uma pasta de dados temporária.
+Abrir http://localhost:3017. Para jogar através do servidor local, os jogadores devem estar na mesma rede Wi-Fi e abrir o endereço de rede apresentado no convite. Quando o narrador abre a app em localhost, o convite usa automaticamente um IP privado do computador. Uma firewall local pode impedir ligações à porta 3017.
 
-Se o ambiente tiver `ignore-scripts=true` configurado globalmente no npm, executar `npm --ignore-scripts=false run dev` (ou `build`, `start`, `test`).
+Para servir o build de produção localmente:
+
+```sh
+npm --ignore-scripts=false run build
+npm --ignore-scripts=false start
+```
+
+A opção `--ignore-scripts=false` permite executar os scripts mesmo quando o npm tem `ignore-scripts=true` configurado globalmente.
+
+## Testes
+
+```sh
+npm --ignore-scripts=false run build
+npm --ignore-scripts=false test
+npm --ignore-scripts=false run package:azure
+bash scripts/test-azure-package.sh
+```
+
+A última validação teve **78 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. A integração requer o build, usa a porta 3097 e dados temporários. O último comando repete a integração contra o ZIP autónomo destinado ao Azure.
+
+O [CI](.github/workflows/ci.yml) corre em Linux nos pushes para `master` e nas pull requests. Compila, testa e produz o artefacto `azure-app` (`aldeia.zip`), retido durante 7 dias; **não publica automaticamente**.
+
+A revisão mobile cobriu narrador e jogadores em Chromium e, separadamente, Safari no simulador iPhone 17e com teclado de software aberto. O teste nativo percorre criação/entrada, notas, pesquisa e detalhe de cartas. Requer macOS, Xcode, runtime iOS e a gem `xcodeproj`; não corre no CI Linux. [Preparação, comando XCTest/simctl e limites da validação](docs/MOBILE-QA.md#safari-ios--teclado-e-formulários-7-de-dezembro-de-2026).
 
 ## Experiência
 
@@ -38,7 +57,7 @@ Se o ambiente tiver `ignore-scripts=true` configurado globalmente no npm, execut
 - Poderes privados com seleção, revisão e confirmação no dispositivo do jogador. Inclui os dois apaixonados do Cupido, disparo do Caçador mesmo depois de eliminado, sucessão da Insígnia, reservas do Ladrão, poções, investigação, conversões e herança. O narrador aguarda as respostas e conclui a etapa; não pode substituir escolhas de jogadores online.
 - Resultados da Vidente/Raposa e letra do Médium entregues em informações secretas. A pessoa eliminada pela aldeia no dia anterior envia a letra pela app.
 - Debate, temporizador, votação, Insígnia, segunda votação em caso de empate, imunidade e prisão.
-- Bloco privado do narrador, histórico, observações da Vidente/Raposa, relações e poderes utilizados.
+- Bloco privado do narrador, com rascunho preservado no dispositivo e gravação explícita na sala; histórico, observações da Vidente/Raposa, relações e poderes utilizados.
 - Banda sonora original, ativada por gesto, com volume. Áudio comprimido para cerca de 28 MB e servido com HTTP Range em produção. Não é descarregado antes de o utilizador o pedir.
 - Pontuação opcional por partida, incluindo revisão dos pontos de poder pelo narrador.
 - Reconexão automática e persistência das salas após reiniciar o servidor.
@@ -57,14 +76,14 @@ O narrador continua a ser o juiz do jogo, como no livro. A app não substitui a 
 
 ## Servidor e publicação
 
-React + Vite no cliente; Node.js + WebSocket no servidor; fontes e recursos locais. Não depende de serviços pagos ou bases de dados externas.
+React + Vite no cliente; Node.js + WebSocket no servidor; fontes e recursos locais. Não requer uma base de dados externa; o alojamento usa os recursos da subscrição Azure existente.
 
 Variáveis opcionais:
 
 - `PORT`: porta HTTP/WebSocket (3017).
 - `NODE_ENV=production`: servir o build de `dist`.
 - `DATA_DIR`: pasta privada de persistência (`.data`).
-- `PUBLIC_URL`: URL pública usada nos convites, por exemplo `https://aldeia.exemplo.pt`.
+- `PUBLIC_URL`: URL pública usada nos convites, por exemplo `https://aldeia.exemplo.pt`. No Azure, `WEBSITE_HOSTNAME` fornece automaticamente a origem quando não há substituição explícita.
 
 Para publicar é necessário um serviço Node persistente com suporte a WebSocket, HTTPS e um volume persistente para `DATA_DIR`. Não é um site exclusivamente estático. O estado é mantido por um único processo; várias réplicas exigiriam uma camada de estado partilhado. App publicada: [A Aldeia Adormece](https://aldeia-adormece-dc.azurewebsites.net).
 
@@ -76,6 +95,22 @@ As cartas foram recortadas do cartaz fornecido (`AAA_cartaz_90x70.pdf`). As regr
 
 Coordenação e grafismo: André do Estaminé. Banda sonora: João Neves. Os 23 ilustradores e os autores dos jogos de origem estão identificados em [CREDITOS.md](CREDITOS.md), na app e no fecho da apresentação. Esta implementação não altera a autoria dos materiais nem constitui uma edição oficial.
 
-## Azure
+## Deployment no Azure
 
-Preparação para Azure App Service no plano Linux existente: [plano, diagrama e procedimento de publicação](docs/DEPLOYMENT.md). Usar Node 24 (`.node-version`). O pipeline valida build e testes; a publicação é manual. Para gerar o ZIP após o build: `npm --ignore-scripts=false run package:azure`.
+A app está publicada no Azure App Service Linux, partilhando o plano B1 existente `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Usa Node 24, HTTPS/WSS, **uma instância e um processo Node**, com dados privados persistentes em `/home/aldeia-data`.
+
+Estado verificado em **7 de dezembro de 2026**:
+
+| Componente | Versão publicada |
+| --- | --- |
+| Servidor | `a185ce4517c4100a9fc5f08012f651b86926e740` |
+| Interface, incluindo correções Safari/teclado | `547e9e2be5a5fc3b5ecf299464928138b8651fe6` |
+
+A interface foi atualizada sem reiniciar o servidor. O [CI da interface publicada](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47815373632) passou; HTML/JS/CSS públicos foram comparados com o artefacto e o teste XCTest foi repetido contra a app Azure.
+
+O [guia de deployment](docs/DEPLOYMENT.md) inclui o diagrama, configuração, preparação do pacote, comandos de publicação e recuperação:
+
+- **Só interface compatível:** enviar os novos assets primeiro e `dist/index.html` no fim, com `--restart false`, mantendo os assets anteriores.
+- **Servidor ou pacote completo:** reservar uma janela sem partidas, parar apenas esta app, publicar o ZIP validado e voltar a arrancar.
+
+Não ativar múltiplas réplicas sobre o mesmo ficheiro de estado. Backups externos e limpeza automática de salas continuam por configurar. O plano partilha CPU/memória com outras apps; a capacidade sob carga prolongada ainda não foi medida.

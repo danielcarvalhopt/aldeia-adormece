@@ -1,6 +1,6 @@
 # Verificação mobile — 7 dezembro 2026
 
-App testada: https://aldeia-adormece-dc.azurewebsites.net, sala de teste 400428. Navegador Chromium com viewport de 390 × 844 e 320 × 568. São testes em emulação, não num iPhone/Android físico; teclado nativo e comportamento específico do Safari ficam por validar.
+App testada: https://aldeia-adormece-dc.azurewebsites.net, sala de teste 400428. Navegador Chromium com viewport de 390 × 844 e 320 × 568. Esta primeira revisão usou emulação, não um iPhone/Android físico. O teclado nativo e o Safari foram posteriormente verificados no simulador iOS, na secção Safari abaixo.
 
 ## Percurso executado na versão publicada
 
