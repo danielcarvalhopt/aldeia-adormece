@@ -24,3 +24,9 @@ App testada: https://aldeia-adormece-dc.azurewebsites.net, sala de teste 400428.
 - Build e 77 testes automatizados aprovados, incluindo recuperação e isolamento de rascunhos.
 - Navegador local: pesquisa sem acentos, mudança de separador e reload com rascunho, gravação das notas, créditos percorridos até ao fim em 320 × 568 e fecho sem voltar ao topo.
 - Formulário de reconhecimento dos apaixonados: um toque por pessoa, ambos confirmados no ecrã do narrador; a revisão de alvos do Cupido mantém-se.
+
+## Publicação e reteste
+
+Interface `6286c605a08dd2e600f3cdaf7ee65845570d2fa8`, [CI aprovado](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47811247913). Publicação estática sem restart: novos JS/CSS primeiro, `dist/index.html` no fim. Conteúdo HTTP dos três ficheiros comparado por SHA-256 com o artefacto do CI.
+
+Reteste no Azure: pesquisa `cacador`, rascunho após mudar de aba e recarregar, gravação confirmada no servidor e fecho do modal depois de percorrer os créditos até ao fim em 320 × 568. Sem erros de consola nos dois ecrãs inspecionados. A confirmação simples foi validada no navegador local antes de publicar; o fluxo original do Cupido e dos apaixonados foi percorrido na app pública durante a revisão.

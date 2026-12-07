@@ -13,6 +13,10 @@ Versão publicada: `a185ce4517c4100a9fc5f08012f651b86926e740`. [CI validado e pa
 - As três aplicações preexistentes continuaram com estado `Running`. Não foi possível obter as métricas CPU/memória pela consulta usada; capacidade sob carga prolongada continua por medir.
 - SHA-256 do ZIP publicado: `1d11be102f86bd32e69a31816f2db3234d57e8a174952668212e5fe57292de21`.
 
+## Atualização da interface mobile
+
+Em 7 de dezembro foi publicada a interface `6286c60`, validada pelo CI, através de três deployments estáticos (JavaScript, CSS e por último `dist/index.html`), todos com `--restart false`. O servidor e as ligações existentes não foram reiniciados. [Relatório da revisão mobile](MOBILE-QA.md). O pacote completo desse commit continua disponível no CI para futuras publicações integrais.
+
 ## Arquitetura
 
 ```mermaid
