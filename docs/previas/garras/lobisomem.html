@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eliminação · rasgões e sangue — prévia local</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import React, { useState } from "react";
+      import { createRoot } from "react-dom/client";
+      import { ClawEffect } from "/src/Elimination.jsx";
+      import "/src/styles.css";
+      const h = React.createElement;
+      function Preview() {
+        const [run, setRun] = useState({ key: 0, speed: 1 });
+        return h(
+          "main",
+          {
+            style: {
+              maxWidth: 800,
+              margin: "32px auto",
+              padding: "24px",
+              textAlign: "center",
+            },
+          },
+          h(
+            "span",
+            { className: "eyebrow" },
+            "Prévia local · componente do jogo",
+          ),
+          h("h1", null, "Eliminação · rasgões e sangue"),
+          h("p", null, "Dois rasgões cruzados · salpicos · sangue a escorrer"),
+          h(
+            "div",
+            {
+              style: {
+                display: "flex",
+                justifyContent: "center",
+                padding: "52px 40px",
+              },
+            },
+            h(
+              "div",
+              {
+                className: "fallen-card",
+                style: { width: 230, minHeight: 320 },
+              },
+              h(
+                "span",
+                { className: "fallen-emblem", "aria-hidden": true },
+                "☾",
+              ),
+              h(ClawEffect, { key: run.key, speed: run.speed }),
+              h("strong", null, "Alice"),
+              h("span", null, "Eliminada"),
+            ),
+          ),
+          h(
+            "div",
+            {
+              style: {
+                display: "flex",
+                justifyContent: "center",
+                flexWrap: "wrap",
+                gap: 12,
+              },
+            },
+            h(
+              "button",
+              {
+                className: "primary",
+                onClick: () => setRun({ key: run.key + 1, speed: 1 }),
+              },
+              "Repetir ataque",
+            ),
+            h(
+              "button",
+              {
+                className: "secondary",
+                onClick: () => setRun({ key: run.key + 1, speed: 0.25 }),
+              },
+              "Câmara lenta",
+            ),
+          ),
+        );
+      }
+      createRoot(document.getElementById("root")).render(h(Preview));
+    </script>
+  </body>
+</html>

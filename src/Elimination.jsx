@@ -1,38 +1,50 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { EFFECT_DURATION, createClawRenderer } from "./claw-renderer.js";
 import { Skull, RotateCcw } from "lucide-react";
 
 // A theatrical motif for every elimination, never an indication of its cause.
-export function ClawEffect() {
+export function ClawEffect({ speed = 1 }) {
+  const canvas = useRef(null);
+  useEffect(() => {
+    let cancelled = false,
+      frame = 0,
+      draw;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      draw?.(EFFECT_DURATION);
+    };
+    const onMotion = () => {
+      if (motion.matches) stop();
+    };
+    const onVisibility = () => {
+      if (document.hidden) stop();
+    };
+    motion.addEventListener("change", onMotion);
+    document.addEventListener("visibilitychange", onVisibility);
+    draw = createClawRenderer(canvas.current);
+    if (motion.matches || document.hidden) {
+      stop();
+    } else {
+      const start = performance.now();
+      const tick = (now) => {
+        if (cancelled) return;
+        const t = Math.min(EFFECT_DURATION, ((now - start) / 1000) * speed);
+        draw(t);
+        if (t < EFFECT_DURATION) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      motion.removeEventListener("change", onMotion);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [speed]);
   return (
     <span className="claw-effect" aria-hidden="true">
-      <svg className="wolf-claw" viewBox="0 0 240 300">
-        <path
-          className="claw-paw"
-          d="M36 48 Q75 12 119 42 Q154 9 184 51 L206 97 158 142 63 117Z"
-        />
-        {[0, 1, 2].map((i) => (
-          <path
-            key={i}
-            className="claw-nail"
-            transform={`translate(${i * 43} ${i * 9})`}
-            d="M52 83 Q89 105 82 147 L56 205 Q64 144 38 119Z"
-          />
-        ))}
-      </svg>
-      <svg className="claw-wounds" viewBox="0 0 240 300">
-        {[0, 1, 2].map((i) => (
-          <path
-            key={i}
-            transform={`translate(${i * 43} ${i * 9})`}
-            d="M64 72 Q91 133 56 221 L65 150Z"
-          />
-        ))}
-      </svg>
-      <span className="blood-drips">
-        {[0, 1, 2, 3].map((i) => (
-          <i key={i} style={{ "--drop": i }} />
-        ))}
-      </span>
+      <canvas className="claw-canvas" ref={canvas} width="780" height="850" />
     </span>
   );
 }

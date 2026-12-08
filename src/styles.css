@@ -4370,50 +4370,21 @@ summary:focus-visible {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  overflow: hidden;
   border-radius: inherit;
 }
-.wolf-claw,
-.claw-wounds {
+.claw-canvas {
   position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
+  width: 180.5556%;
+  height: 132.8125%;
+  left: -40.2778%;
+  top: -13.59375%;
+  pointer-events: none;
 }
-.wolf-claw {
-  filter: drop-shadow(4px 8px 5px #000b);
-  animation: wolf-rake 1100ms cubic-bezier(0.3, 0.05, 0.3, 1) both;
+.fallen-card {
+  overflow: visible;
 }
-.claw-paw {
-  fill: #08090c;
-  stroke: #725059;
-  stroke-width: 2;
-}
-.claw-nail {
-  fill: #d6bcb0;
-  stroke: #493238;
-  stroke-width: 2;
-}
-.claw-wounds {
-  fill: #ad1631;
-  filter: drop-shadow(2px 1px 1px #000);
-  animation: wounds-reveal 700ms 350ms both;
-}
-.blood-drips {
-  position: absolute;
-  inset: 0;
-}
-.blood-drips i {
-  position: absolute;
-  top: calc(37% + var(--drop) * 4%);
-  left: calc(24% + var(--drop) * 15%);
-  width: calc(5px + var(--drop) * 1px);
-  height: calc(32% - var(--drop) * 3%);
-  border-radius: 35% 45% 60% 60%;
-  background: linear-gradient(#931329, #c7253d 65%, #600c1b);
-  transform-origin: top;
-  animation: blood-fall 1800ms calc(650ms + var(--drop) * 140ms)
-    cubic-bezier(0.4, 0, 0.65, 1) both;
+.fallen-personal-card .claw-effect {
+  overflow: hidden;
 }
 .fallen-personal-card .card-rotor {
   filter: grayscale(1) brightness(0.48) sepia(1) saturate(5) hue-rotate(305deg);
@@ -4443,51 +4414,4 @@ summary:focus-visible {
   max-width: 650px;
   margin: 24px auto;
   line-height: 1.6;
-}
-@keyframes wolf-rake {
-  0% {
-    opacity: 0;
-    transform: translate(-65%, -55%) rotate(-28deg);
-  }
-  15% {
-    opacity: 1;
-  }
-  65% {
-    opacity: 1;
-    transform: translate(12%, 12%) rotate(8deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(80%, 85%) rotate(20deg);
-  }
-}
-@keyframes wounds-reveal {
-  from {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0);
-  }
-}
-@keyframes blood-fall {
-  from {
-    transform: scaleY(0);
-    opacity: 0;
-  }
-  to {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wolf-claw {
-    display: none;
-    animation: none;
-  }
-  .claw-wounds,
-  .blood-drips i {
-    animation: none;
-  }
 }

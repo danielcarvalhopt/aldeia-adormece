@@ -2,94 +2,73 @@
 
 Atualizado em **8 de dezembro de 2026** (Europe/Lisbon).
 
-## Ponto de retoma
+## Ponto de retoma — versão aprovada
 
-O utilizador escolheu **ataque cruzado** para anunciar eliminações. Aprovou a versão mais rápida, surreal e sangrenta e pediu depois para substituir apenas as garras. O pedido mais recente é usar **garras de lobisomem tão realistas quanto possível**. Esse novo asset ainda não foi produzido nem integrado.
+O utilizador aprovou a animação **sem a mão/garra de lobisomem**. Manter os dois golpes cruzados em cerca de 0,4 segundos, rasgões em X, salpicos, sangue a escorrer na carta e tons vermelho/preto. Não voltar a introduzir a mão sem novo pedido.
 
-Manter os dois golpes em cerca de **0,4 segundos**, os rasgões em X, os salpicos, o sangue a escorrer e a carta em vermelho e preto. A alteração seguinte deve incidir no desenho das garras: pelo, articulações, tendões e unhas curvas de queratina com anatomia e textura convincentes. A versão demoníaca existente é uma referência intermédia, não a solução final para o pedido de realismo.
+O efeito está integrado em `ClawEffect`, usado no anúncio público de eliminações e na carta pessoal. `src/claw-renderer.js` desenha os rasgões e sangue em Canvas, sem carregar imagens. Preserva as trajetórias e os tempos aprovados. A animação termina aos 2,5 segundos, mantendo o resultado estático.
+
+O componente conserva repetição, cancelamento ao desmontar, finalização ao ocultar a página e alternativa estática para movimento reduzido. O anúncio público usa apenas mortes já reveladas, sem expor personagens ou causas privadas.
 
 ## Repositório e publicação
 
-- Repositório: https://github.com/danielcarvalhopt/aldeia-adormece
+- Repositório: [aldeia-adormece](https://github.com/danielcarvalhopt/aldeia-adormece).
 - Branch: `codex/elimination-and-round-feedback`.
-- Implementação base: commit `6cc9ff9` — `Improve elimination announcements, phase feedback and replay`.
-- [PR #1](https://github.com/danielcarvalhopt/aldeia-adormece/pull/1): aberto em rascunho. A verificação `Validate / test` da implementação base passou, confirmado nesta sessão.
-- Este checkpoint acrescenta documentação e prévias; não altera o comportamento da aplicação.
-- As alterações desta branch **não foram publicadas no site Azure**. Não foi feito merge do PR.
-- O commit deste checkpoint é local; não inclui um novo push. O PR remoto continua com a implementação base até enviar este commit.
+- Base implementada no commit `6cc9ff9`; documentação e primeiras prévias preservadas em `6de5694`.
+- Este checkpoint guarda a versão aprovada sem garra, a prévia do componente, as experiências de imagem e este documento. Consultar `git log -1` para o identificador do commit que o contém.
+- [PR #1](https://github.com/danielcarvalhopt/aldeia-adormece/pull/1): criado anteriormente em rascunho; sem atualização remota neste checkpoint.
+- **Commit local, sem push, merge ou publicação no Azure.** O site público não contém estas alterações locais.
 
-## Já implementado na aplicação
+## Já implementado
 
-1. **Anúncio de eliminações:** cartas públicas com garra animada, sangue e tons vermelho/preto, botão para repetir e alternativa com movimento reduzido. A carta pessoal fica também marcada após a morte. O anúncio usa apenas nomes de mortes já reveladas na ronda, sem acrescentar causas ou papéis privados.
-2. **Mensagens de fase:** distingue amanhecer, votação, desempate, resolução do veredicto, noite e final. Corrige o anúncio incorreto de amanhecer após a votação e a gestão do temporizador do aviso.
-3. **Final da partida:** explica «Sem vencedores» e apresenta cronologicamente as eliminações da última ronda, incluindo consequências como o disparo do Caçador. Causas e autores só são acrescentados a esse resumo depois de terminar a partida.
-4. **Jogar outra vez:** mantém modo, personagens escolhidas e participantes, limpando identidades e dados da partida anterior. O narrador pode alterar as opções antes de redistribuir cartas.
+1. Anúncio de eliminações com rasgões e sangue, repetição e movimento reduzido; marcação da carta pessoal após a morte.
+2. Mensagens distintas para amanhecer, votação, desempate, veredicto, noite e final; correção do aviso de amanhecer após votação e do temporizador do aviso.
+3. Final «Sem vencedores» e resumo cronológico das eliminações da última ronda, incluindo consequências como o disparo do Caçador. Causas e autores apenas no resumo final.
+4. «Jogar outra vez» conserva modo, personagens escolhidas e participantes, limpando identidades e dados da partida anterior. O narrador pode ajustar opções antes de redistribuir.
 
-Ficheiros principais: `src/Elimination.jsx`, `src/GameMotion.jsx`, `src/phase-presentation.js`, `src/main.jsx`, `src/styles.css` e `server/game.js`. Regressões em `tests/game.test.js` e `tests/phase-presentation.test.js`.
+Ficheiros principais: `src/Elimination.jsx`, `src/claw-renderer.js`, `src/styles.css`, `src/GameMotion.jsx`, `src/phase-presentation.js`, `src/main.jsx` e `server/game.js`.
 
-**A aplicação ainda usa a primeira garra SVG/CSS.** As prévias seguintes são experiências independentes em Canvas; ainda não substituem `ClawEffect` no jogo.
+## Prévia e histórico
 
-## Prévias preservadas
+A [prévia atual](previas/garras/lobisomem.html) importa o componente real. O nome do ficheiro foi mantido para conservar o link; mostra apenas rasgões e sangue, com reprodução normal e câmara lenta. Requer o servidor de desenvolvimento, não é HTML autónomo.
 
-As versões para abrir no browser estão em `docs/previas/garras/`. Os fragmentos editáveis originais estão na subpasta `fontes/`. As páginas completas incluem o invólucro de apresentação; não são componentes de produção. Não editar apenas a cópia completa e esquecer a fonte.
+Nesta sessão: [prévia local](http://localhost:3018/docs/previas/garras/lobisomem.html), enquanto o servidor estiver ativo. Para retomar, usar Node 24 e iniciar `npm run dev`, abrindo o mesmo caminho na porta indicada pelo servidor.
 
-| Prévia | Estado e finalidade |
-| --- | --- |
-| [Cinco garras](previas/garras/cinco-garras.html) | Comparação inicial: golpe diagonal, ataque cruzado, arrasto lento, salto da sombra e três rasgões. O utilizador escolheu ataque cruzado. |
-| [Ataque cruzado visceral](previas/garras/ataque-cruzado-visceral.html) | Ritmo e efeitos aprovados: dois golpes rápidos, rasgões irregulares, salpicos e sangue fora da carta. Inclui reprodução normal e câmara lenta. |
-| [Ataque cruzado demoníaco](previas/garras/ataque-cruzado-demoniaco.html) | Última prévia criada. Apenas a função `blade` mudou: garras recurvadas, espinhos e bordas serrilhadas. Tempos, sangue, carta e controlos preservados. Foi depois pedido maior realismo de lobisomem. |
+As prévias anteriores em `docs/previas/garras/` e os fragmentos em `fontes/` ficam como histórico. O utilizador escolheu inicialmente ataque cruzado, experimentou garras demoníacas e realistas, e acabou por aprovar a remoção da mão. Os PNG em `public/assets/effects/` são experiências preservadas; **nenhum é carregado pelo efeito atual**. Como estão em `public/`, continuam a ser copiados pelo build, apesar de não serem usados. [Prompts e origem das imagens](previas/garras/ASSET-LOBISOMEM.md).
 
-Para consultar, abrir uma página completa diretamente no browser ou servir a pasta do repositório localmente:
+O [relatório da segunda partida e feedback dos agentes](feedback/segunda-partida-agentes.md) conserva sugestões anteriores. Foi uma avaliação conceptual com agentes, não um estudo com utilizadores humanos em telemóvel.
 
-```sh
-python3 -m http.server 8080 --bind 127.0.0.1
-```
+## Validação
 
-Depois abrir `http://localhost:8080/docs/previas/garras/ataque-cruzado-demoniaco.html`. Os ficheiros em `fontes/` são fragmentos destinados à apresentação na conversa e não páginas autónomas.
-
-O [relatório da segunda partida e feedback dos agentes](feedback/segunda-partida-agentes.md) também foi guardado no repositório. O feedback dos jogadores foi conceptual, baseado em estados narrados; não representa um estudo com utilizadores humanos em telemóveis.
-
-## Validação já realizada
-
-- **93 testes aprovados** para a implementação base, com Node 24.
-- Build de produção concluído.
-- **2 testes de integração do pacote Azure aprovados**.
-- CI do PR com resultado `SUCCESS`.
-- Primeira animação e mensagens após votação observadas no Chrome em desktop.
-- As cinco alternativas foram reproduzidas na prévia; o controlo de escolha foi verificado.
-- A prévia visceral foi observada no browser, incluindo o resultado com sangue e rasgões.
-- Na revisão demoníaca, a sintaxe JavaScript foi validada e confirmou-se que só a função de desenho das garras mudou. A página foi aberta; a inspeção visual da reprodução não ficou concluída devido a uma mudança de interação no browser.
-- As animações novas **ainda não foram revistas visualmente em telemóvel** nem testadas dentro de uma partida completa.
-
-Os resultados acima pertencem ao trabalho anterior. Este checkpoint é de preservação e documentação; não afirma uma nova execução integral dos testes.
+- Build de produção aprovado após retirar a garra.
+- Suite de 93 testes repetida para este checkpoint; resultado confirmado antes do commit.
+- Prévia final aprovada pelo utilizador. As experiências anteriores foram inspecionadas em Chrome desktop.
+- Os 2 testes do pacote Azure e o CI tinham passado na implementação anterior; **não foram repetidos para esta versão final**.
+- Ainda falta validar a animação final em telemóvel, múltiplas eliminações e uma partida completa. Testes das regras não substituem esta validação visual.
 
 ## Próximas tarefas
 
-- [ ] Produzir um asset de garras de lobisomem realistas, idealmente com fundo transparente, contorno limpo do pelo, iluminação coerente e unhas curvas naturais. Evitar o aspeto de lâminas ou armadura demoníaca das versões anteriores.
-- [ ] Substituir apenas as garras na prévia aprovada e conferir a leitura visual à velocidade normal e em câmara lenta. Preservar o ataque cruzado e os efeitos aprovados.
-- [ ] Integrar o resultado em `ClawEffect` / anúncio de eliminação e carta pessoal. Guardar os assets definitivos no repositório, não apenas na pasta da conversa.
-- [ ] Preservar o botão de repetição, movimento reduzido, privacidade das cartas e anúncios apenas depois da revelação pública. Cancelar animações ao desmontar componentes e evitar que atualizações de estado reiniciem a animação sem motivo.
-- [ ] Validar desempenho e disposição em telemóvel e desktop, incluindo múltiplas eliminações, nomes longos, reconexão e mudança de ronda.
-- [ ] Verificar numa partida local o amanhecer, uma eliminação por votação, uma morte encadeada pelo Caçador, o final sem vencedores e a repetição com a mesma configuração.
-- [ ] Executar os testes, build e validação do pacote depois da integração; atualizar o PR com a implementação final e evidências reais da validação.
-- [ ] Enviar o checkpoint local para a branch remota quando solicitado; rever o PR e tratar a publicação no Azure como uma etapa posterior. Nenhuma publicação foi feita neste trabalho.
+- [ ] Validar a versão final em desktop e telemóvel: velocidade normal, câmara lenta, múltiplas eliminações, nomes longos e desempenho.
+- [ ] Confirmar movimento reduzido, ocultação da página, repetição e ausência de reinícios indevidos após atualizações/reconexão.
+- [ ] Jogar uma partida local para verificar amanhecer, votação, morte encadeada pelo Caçador, final sem vencedores e nova partida com a mesma configuração; conferir privacidade das cartas.
+- [ ] Antes de distribuir, retirar os PNG experimentais de `public/` para um arquivo de documentação, se se pretender conservá-los sem aumentar o pacote de produção.
+- [ ] Gerar e validar novamente o pacote Azure com a versão final.
+- [ ] Enviar os commits locais e atualizar o PR com a solução aprovada e evidências de validação quando solicitado.
+- [ ] Rever e publicar no Azure numa etapa posterior; não há publicação neste checkpoint.
 
-### Dependência para o asset realista
+## Modo claro
 
-Na última tentativa, não estava disponível uma ferramenta integrada de geração de imagens neste chat. A alternativa pela API foi mencionada, mas **não foi autorizada nem utilizada**. Não foi criada uma imagem fotorrealista e não houve custos de geração por API neste trabalho.
+Ainda não existe: paleta escura fixa e `color-scheme: dark`, sem seletor ou adaptação ao sistema. O utilizador perguntou pela disponibilidade, mas não pediu a implementação.
 
-Retomar verificando primeiro as ferramentas disponíveis na sessão; não assumir que continuam iguais. A falta dessa ferramenta não demonstra que o utilizador esteja desligado da conta ou sem subscrição. Não pedir credenciais no chat nem usar uma API paga sem autorização.
-
-## Comandos de validação após alterações de código
+## Comandos de validação
 
 Usar Node 24, conforme `.node-version` e `package.json`:
 
 ```sh
-npm ci --include=dev
-npm --ignore-scripts=false run build
-npm --ignore-scripts=false test
-npm --ignore-scripts=false run package:azure
+npm test
+npm run build
+npm run package:azure
 bash scripts/test-azure-package.sh
 ```
 
-As prévias em `docs/` não são incluídas no bundle de produção do Vite. Consultar também [DEPLOYMENT.md](DEPLOYMENT.md) antes de qualquer publicação.
+Consultar [DEPLOYMENT.md](DEPLOYMENT.md) antes de publicar. As prévias em `docs/` não entram no bundle Vite.
