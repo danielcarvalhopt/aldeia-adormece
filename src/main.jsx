@@ -1,3 +1,5 @@
+import { EliminationNotice, ClawEffect } from "./Elimination.jsx";
+import { phasePresentation } from "./phase-presentation.js";
 import BadgeElection from "./BadgeElection.jsx";
 import { DecisionHistory, ExportHistory } from "./DecisionHistory.jsx";
 import { observeKeyboardViewport } from "./keyboard-viewport.js";
@@ -47,7 +49,7 @@ import credits from "./credits.json";
 import { readSession, saveSession } from "./session";
 import { PowerAction, PowerMonitor } from "./PowerAction";
 import NarratorScript from "./NarratorScript";
-import { HostTable, AuditHistory } from "./HostTable";
+import { HostTable, AuditHistory, causeText } from "./HostTable";
 import {
   PhaseMoment,
   useRoomMotion,
@@ -395,6 +397,7 @@ function App() {
             </button>
           )}
           <div className="room-content">
+            {state.phase !== "lobby" && <EliminationNotice state={state} />}
             {state.isHost && state.phase !== "lobby" && (
               <button
                 className="table-shortcut"
@@ -1161,12 +1164,7 @@ function Narrator({ state, act, busy, onCard }) {
             ? [...prev, id]
             : prev,
     );
-  const progress =
-    state.phase === "night"
-      ? "A noite guarda os segredos."
-      : state.phase === "vote"
-        ? "A aldeia escolhe o seu destino."
-        : "O silêncio deu lugar à suspeita.";
+  const progress = phasePresentation(state)?.detail;
   return (
     <div className="game-grid">
       <section className="panel narrative-panel">
@@ -1537,7 +1535,7 @@ function Player({ state, send, onCard, busy }) {
         </span>
       </div>
       <button
-        className={`secret-card ${revealed ? "revealed" : ""} ${instantHide ? "privacy-reset" : ""}`}
+        className={`secret-card ${!me.alive ? "fallen-personal-card" : ""} ${revealed ? "revealed" : ""} ${instantHide ? "privacy-reset" : ""}`}
         onClick={() => {
           setInstantHide(false);
           setRevealed(!revealed);
@@ -1550,6 +1548,7 @@ function Player({ state, send, onCard, busy }) {
           revealed ? "Ocultar a minha carta" : "Revelar a minha carta"
         }
       >
+        {!me.alive && <ClawEffect />}
         <div className="card-rotor">
           <div className="card-face card-front" aria-hidden={!revealed}>
             <img
@@ -2036,6 +2035,41 @@ function End({ state, act, onCard }) {
       <span className="eyebrow">A história chegou ao fim</span>
       <h2>{state.winner?.title}</h2>
       <p>Os segredos já podem sair à luz.</p>
+      {state.winner?.team === "nenhuma" && (
+        <div className="ending-explanation">
+          <h3>Sem vencedores</h3>
+          <p>
+            Não ficou ninguém vivo. Quando a última ação elimina todos os
+            sobreviventes, nenhuma equipa vence.
+          </p>
+          <p>
+            Os poderes pendentes são resolvidos antes de determinar o resultado,
+            mesmo quando a alcateia já tem tantos jogadores como a aldeia.
+          </p>
+        </div>
+      )}
+      {!!state.endingDeaths?.length && (
+        <section
+          className="ending-explanation"
+          aria-label="Como terminou a partida"
+        >
+          <h3>Como terminou a partida</h3>
+          <ol>
+            {state.endingDeaths.map((p, i) => (
+              <li key={i}>
+                <strong>{p.name} foi eliminado.</strong>{" "}
+                {p.causes.map(causeText).join(" · ")}
+              </li>
+            ))}
+          </ol>
+          <p>
+            {state.players.filter((p) => p.alive).length} sobreviventes ·{" "}
+            {state.winner?.team === "nenhuma"
+              ? "Sem vencedores"
+              : state.winner?.title}
+          </p>
+        </section>
+      )}
       <div className="end-roster">
         {state.players.map((p) => (
           <button key={p.id} onClick={() => onCard(role(p.role))}>
@@ -2052,6 +2086,17 @@ function End({ state, act, onCard }) {
       </div>
       <ExportHistory state={state} />
       <Scores state={state} act={act} />
+      {state.isHost && (
+        <p className="replay-config">
+          Repetir com a mesma configuração:{" "}
+          <strong>
+            {MODES.find((mode) => mode.id === state.mode)?.name || state.mode}
+          </strong>{" "}
+          · {state.players.length} jogadores ·{" "}
+          {state.specials.map((id) => role(id)?.name).join(", ")}. Podes alterar
+          as opções na sala antes de distribuir as cartas.
+        </p>
+      )}
       {state.isHost && (
         <button
           className="primary"

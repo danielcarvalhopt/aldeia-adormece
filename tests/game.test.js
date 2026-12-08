@@ -688,3 +688,85 @@ test("a Menina apanhada mantém a origem do ataque e pode ser curada da alcateia
   advance(g);
   assert.equal(g.players[2].alive, true);
 });
+
+test("repetir preserva configuração e participantes, limpando os dados da partida", () => {
+  const g = game();
+  g.mode = "normal";
+  g.specials = ["vidente", "bruxa", "cacador"];
+  advance(g, { targets: [id(g, 3)] });
+  advance(g);
+  const participants = g.players.map(({ id, name, token, offline }) => ({
+    id,
+    name,
+    token,
+    offline,
+  }));
+  const host = g.host;
+  action(g, "reset");
+  assert.equal(g.phase, "lobby");
+  assert.equal(g.host, host);
+  assert.equal(g.mode, "normal");
+  assert.deepEqual(g.specials, ["vidente", "bruxa", "cacador"]);
+  assert.deepEqual(
+    g.players.map(({ id, name, token, offline }) => ({
+      id,
+      name,
+      token,
+      offline,
+    })),
+    participants,
+  );
+  assert.ok(g.players.every((p) => p.alive && !p.role && !p.death && !p.used));
+  assert.deepEqual(g.votes, {});
+  assert.deepEqual(view(g, host).announcedDeaths, []);
+  start(g);
+  assert.equal(g.players.find((p) => p.role === "cacador")?.alive, true);
+});
+
+test("anúncio só inclui mortes públicas da ronda e nunca revela causas", () => {
+  const g = game();
+  advance(g, { targets: [id(g, 3)] });
+  assert.deepEqual(view(g, g.players[4].token).announcedDeaths, []);
+  advance(g);
+  assert.deepEqual(view(g, g.players[4].token).announcedDeaths, [
+    { id: id(g, 3), name: g.players[3].name },
+  ]);
+  assert.equal(view(g, g.players[4].token).endingDeaths, undefined);
+  g.voted = true;
+  action(g, "nextNight");
+  assert.deepEqual(view(g, g.players[4].token).announcedDeaths, []);
+});
+
+test("final sem vencedores mantém a sequência votação e último disparo do Caçador", () => {
+  const g = game([
+    "lobeco",
+    "lobeco",
+    "cacador",
+    "aldeao",
+    "aldeao",
+    "aldeao",
+    "aldeao",
+    "aldeao",
+  ]);
+  g.players.forEach((p, i) => {
+    p.alive = i === 0 || i === 2;
+  });
+  g.queue = [];
+  g.phase = "vote";
+  vote(g, id(g, 0), id(g, 2));
+  closeVote(g);
+  assert.notEqual(g.phase, "ended");
+  assert.equal(view(g, g.players[0].token).endingDeaths, undefined);
+  advance(g, { targets: [id(g, 0)] });
+  assert.equal(g.phase, "ended");
+  assert.equal(g.winner.team, "nenhuma");
+  const ending = view(g, g.players[0].token).endingDeaths;
+  assert.deepEqual(
+    ending.map((p) => p.name),
+    [g.players[2].name, g.players[0].name],
+  );
+  assert.deepEqual(
+    ending.map((p) => p.causes[0].kind),
+    ["aldeia", "cacador"],
+  );
+});

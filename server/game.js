@@ -962,6 +962,8 @@ export function action(g, type, data = {}) {
     case "reset": {
       const fresh = createGame(g.code, g.name);
       fresh.host = g.host;
+      fresh.mode = g.mode;
+      fresh.specials = [...g.specials];
       fresh.players = g.players.map((p) => ({
         id: p.id,
         token: p.token,
@@ -1035,6 +1037,9 @@ export function view(g, token) {
           }
         : {}),
     })),
+    announcedDeaths: g.players
+      .filter((q) => !q.alive && q.revealed && q.death?.round === g.round)
+      .map((q) => ({ id: q.id, name: q.name })),
     badge: g.badge,
     badgeElection: electionView(g, p?.id, host),
     pendingTieBreak: g.tieBreak || null,
@@ -1095,6 +1100,16 @@ export function view(g, token) {
     result.step.canAdvance = turn.ready;
   }
   if (p) result.myAction = personalTurn(g, turn, p);
+  if (g.phase === "ended")
+    result.endingDeaths = [...(g.events || [])]
+      .reverse()
+      .filter((e) => e.type === "death" && e.round === g.round)
+      .flatMap((e) =>
+        e.targets.map((target) => {
+          const player = find(g, target.id);
+          return { name: target.name, causes: player?.death?.causes || [] };
+        }),
+      );
   if (g.phase === "ended") result.scores = g.players.map((q) => score(g, q));
   if (p)
     result.me = {
