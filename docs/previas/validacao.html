@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Validação de temas e eliminações</title>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import React, { useState, useEffect } from "react";
+      import { createRoot } from "react-dom/client";
+      import { EliminationNotice } from "/src/Elimination.jsx";
+      import { createClawRenderer } from "/src/claw-renderer.js";
+      import "/src/styles.css";
+      const h = React.createElement,
+        query = new URLSearchParams(location.search),
+        fixture = query.has("fixture");
+      document.documentElement.dataset.theme = query.get("theme") || "light";
+      function Fixture() {
+        const [updates, setUpdates] = useState(0),
+          [metric, setMetric] = useState("A medir…");
+        const state = {
+          phase: "day",
+          round: 2,
+          announcedDeaths: [
+            { id: "a", name: "AlexandriníssimaSemEspaçosParaTestar" },
+            { id: "b", name: "Maria da Conceição" },
+            { id: "c", name: "Hugo" },
+          ],
+        };
+        useEffect(() => {
+          const timer = setTimeout(() => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 780;
+            canvas.height = 850;
+            const draw = createClawRenderer(canvas);
+            const times = [];
+            for (let i = 0; i < 150; i++) {
+              const start = performance.now();
+              draw(i / 60);
+              times.push(performance.now() - start);
+            }
+            times.sort((a, b) => a - b);
+            setMetric(
+              `Largura ${innerWidth}px · excesso horizontal ${Math.max(0, document.documentElement.scrollWidth - innerWidth)}px · desenho p95 ${times[142].toFixed(2)} ms (canvas local)`,
+            );
+          }, 3000);
+          return () => clearTimeout(timer);
+        }, []);
+        return h(
+          "main",
+          { style: { padding: 12 } },
+          h("p", null, metric),
+          h(
+            "button",
+            { className: "secondary", onClick: () => setUpdates((x) => x + 1) },
+            `Atualização sem nova ronda (${updates})`,
+          ),
+          h(EliminationNotice, { state }),
+        );
+      }
+      function Suite() {
+        return h(
+          "main",
+          { style: { padding: 24 } },
+          h("h1", null, "Temas e eliminações"),
+          h(
+            "p",
+            null,
+            "Mesmos componentes da aplicação, em viewports de 320 e 390 px.",
+          ),
+          h(
+            "div",
+            { style: { display: "flex", gap: 24, flexWrap: "wrap" } },
+            ...[320, 390].flatMap((width) =>
+              ["light", "dark"].map((theme) =>
+                h(
+                  "section",
+                  { key: width + theme },
+                  h("h2", null, `${width}px · ${theme}`),
+                  h("iframe", {
+                    title: `${width}px ${theme}`,
+                    src: query.has("app") ? "/" : `?fixture=1&theme=${theme}`,
+                    width: width + 2,
+                    height: 1200,
+                    style: { border: "1px solid #888", display: "block" },
+                  }),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+      createRoot(document.getElementById("root")).render(
+        h(fixture ? Fixture : Suite),
+      );
+    </script>
+  </body>
+</html>

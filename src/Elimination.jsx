@@ -1,46 +1,19 @@
 import React, { useEffect, useRef, useState } from "react";
 import { EFFECT_DURATION, createClawRenderer } from "./claw-renderer.js";
+import { playEffect } from "./effect-playback.js";
 import { Skull, RotateCcw } from "lucide-react";
 
 // A theatrical motif for every elimination, never an indication of its cause.
 export function ClawEffect({ speed = 1 }) {
   const canvas = useRef(null);
   useEffect(() => {
-    let cancelled = false,
-      frame = 0,
-      draw;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const stop = () => {
-      cancelAnimationFrame(frame);
-      draw?.(EFFECT_DURATION);
-    };
-    const onMotion = () => {
-      if (motion.matches) stop();
-    };
-    const onVisibility = () => {
-      if (document.hidden) stop();
-    };
-    motion.addEventListener("change", onMotion);
-    document.addEventListener("visibilitychange", onVisibility);
-    draw = createClawRenderer(canvas.current);
-    if (motion.matches || document.hidden) {
-      stop();
-    } else {
-      const start = performance.now();
-      const tick = (now) => {
-        if (cancelled) return;
-        const t = Math.min(EFFECT_DURATION, ((now - start) / 1000) * speed);
-        draw(t);
-        if (t < EFFECT_DURATION) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    }
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(frame);
-      motion.removeEventListener("change", onMotion);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
+    return playEffect({
+      draw: createClawRenderer(canvas.current),
+      duration: EFFECT_DURATION,
+      speed,
+      motion: matchMedia("(prefers-reduced-motion: reduce)"),
+      page: document,
+    });
   }, [speed]);
   return (
     <span className="claw-effect" aria-hidden="true">

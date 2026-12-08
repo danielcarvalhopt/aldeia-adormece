@@ -1,0 +1,186 @@
+{
+  "code": "253793",
+  "name": "Terceira partida — temas e eliminações",
+  "phase": "lobby",
+  "mode": "normal",
+  "specials": [
+    "vidente",
+    "bruxa",
+    "cacador"
+  ],
+  "round": 0,
+  "revision": 1,
+  "isHost": true,
+  "players": [
+    {
+      "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+      "name": "Alice",
+      "alive": true,
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+      "name": "Bruno",
+      "alive": true,
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+      "name": "Clara",
+      "alive": true,
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+      "name": "Diogo",
+      "alive": true,
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+      "name": "Eva",
+      "alive": true,
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+      "name": "Filipe",
+      "alive": true,
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+      "name": "Graça",
+      "alive": true,
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+      "name": "Hugo",
+      "alive": true,
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+      "name": "Inês",
+      "alive": true,
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    }
+  ],
+  "announcedDeaths": [],
+  "badgeElection": null,
+  "pendingTieBreak": null,
+  "log": [],
+  "winner": null,
+  "tally": {},
+  "voteCount": 0,
+  "step": null,
+  "events": [],
+  "decisionHistory": [
+    {
+      "id": "8b79329d-d0af-4de3-9426-fff6e0c3a30f",
+      "sequence": 1,
+      "at": "2026-12-08T02:36:13.991Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "create",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "e9c52c14-70e3-458a-af9f-aebf53b86196",
+      "sequence": 2,
+      "at": "2026-12-08T02:36:13.991Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "host:reset",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "ended",
+          "round": 3,
+          "step": null
+        }
+      }
+    }
+  ],
+  "historyComplete": true,
+  "historyStartedAt": "2026-12-08T02:36:13.991Z",
+  "nightPlan": [],
+  "votes": {},
+  "hostNote": "",
+  "privatePlayers": [
+    {
+      "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+      "notes": []
+    },
+    {
+      "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+      "notes": []
+    },
+    {
+      "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+      "notes": []
+    },
+    {
+      "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+      "notes": []
+    },
+    {
+      "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+      "notes": []
+    },
+    {
+      "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+      "notes": []
+    },
+    {
+      "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+      "notes": []
+    },
+    {
+      "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+      "notes": []
+    },
+    {
+      "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+      "notes": []
+    }
+  ],
+  "inviteBase": "http://192.168.1.214:3018"
+}

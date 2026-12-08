@@ -4468,3 +4468,17 @@ summary:focus-visible {
     height: 44px;
   }
 }
+
+/* Long public names must not widen a narrow player's viewport. */
+.elimination-heading {
+  min-width: 0;
+}
+.elimination-heading > div {
+  min-width: 0;
+}
+.elimination-heading h2 {
+  overflow-wrap: anywhere;
+}
+.elimination-notice {
+  overflow: clip;
+}
