@@ -16,8 +16,8 @@ O componente conserva repetição, cancelamento ao desmontar, finalização ao o
 - Branch: `codex/elimination-and-round-feedback`.
 - Base implementada no commit `6cc9ff9`; documentação e primeiras prévias preservadas em `6de5694`.
 - Este checkpoint guarda a versão aprovada sem garra, a prévia do componente, as experiências de imagem e este documento. Consultar `git log -1` para o identificador do commit que o contém.
-- [PR #1](https://github.com/danielcarvalhopt/aldeia-adormece/pull/1): criado anteriormente em rascunho; sem atualização remota neste checkpoint.
-- **Commit local, sem push, merge ou publicação no Azure.** O site público não contém estas alterações locais.
+- [PR #1](https://github.com/danielcarvalhopt/aldeia-adormece/pull/1): mantido em rascunho e atualizado com a versão aprovada e o modo claro.
+- **Checkpoints enviados para a branch remota e PR atualizado; sem merge ou publicação no Azure.** O site público mantém a versão anterior.
 
 ## Já implementado
 
@@ -41,7 +41,7 @@ O [relatório da segunda partida e feedback dos agentes](feedback/segunda-partid
 ## Validação
 
 - Build de produção aprovado após retirar a garra.
-- Suite de 93 testes repetida para este checkpoint; resultado confirmado antes do commit.
+- 98 testes aprovados após adicionar modo claro, incluindo cinco casos de inicialização do tema (preferência válida, inválida e armazenamento indisponível).
 - Prévia final aprovada pelo utilizador. As experiências anteriores foram inspecionadas em Chrome desktop.
 - Os 2 testes do pacote Azure e o CI tinham passado na implementação anterior; **não foram repetidos para esta versão final**.
 - Ainda falta validar a animação final em telemóvel, múltiplas eliminações e uma partida completa. Testes das regras não substituem esta validação visual.
@@ -53,12 +53,12 @@ O [relatório da segunda partida e feedback dos agentes](feedback/segunda-partid
 - [ ] Jogar uma partida local para verificar amanhecer, votação, morte encadeada pelo Caçador, final sem vencedores e nova partida com a mesma configuração; conferir privacidade das cartas.
 - [ ] Antes de distribuir, retirar os PNG experimentais de `public/` para um arquivo de documentação, se se pretender conservá-los sem aumentar o pacote de produção.
 - [ ] Gerar e validar novamente o pacote Azure com a versão final.
-- [ ] Enviar os commits locais e atualizar o PR com a solução aprovada e evidências de validação quando solicitado.
+- [x] Enviar os checkpoints e atualizar o PR com a solução aprovada e o modo claro.
 - [ ] Rever e publicar no Azure numa etapa posterior; não há publicação neste checkpoint.
 
 ## Modo claro
 
-Ainda não existe: paleta escura fixa e `color-scheme: dark`, sem seletor ou adaptação ao sistema. O utilizador perguntou pela disponibilidade, mas não pediu a implementação.
+Implementado a pedido do utilizador: seletor sol/lua no cabeçalho, fundos marfim e texto escuro, preferência persistida em `localStorage` e aplicada antes da renderização. O tema inicial continua escuro. Funciona mesmo quando o armazenamento está indisponível. Formulários, painéis, navegação e avisos adaptam-se ao tema; ilustrações e eliminações mantêm as cores. Página inicial, formulário e persistência após recarregar verificados no Chrome desktop. Falta validação em telemóvel e de todos os estados de uma partida.
 
 ## Comandos de validação
 

@@ -59,6 +59,20 @@ import {
 import "./styles.css";
 const img = (id) => `/assets/${id}.webp`;
 function App() {
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.dataset.theme === "light" ? "light" : "dark",
+  );
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "light" ? "#f6f2e9" : "#142431");
+    try {
+      localStorage.setItem("aldeia-theme", theme);
+    } catch {
+      /* Keep the control usable without storage. */
+    }
+  }, [theme]);
   useEffect(() => observeKeyboardViewport(window, document), []);
   const [state, setState] = useState(null),
     [session, setSession] = useState(() => {
@@ -270,6 +284,18 @@ function App() {
           </button>
         </nav>
         <div className="header-actions">
+          <button
+            className="icon-button theme-toggle"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label={
+              theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"
+            }
+            title={
+              theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"
+            }
+          >
+            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
           <div className={`music-control ${music ? "playing" : ""}`}>
             <button
               onClick={toggleMusic}
