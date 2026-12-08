@@ -1,0 +1,597 @@
+{
+  "game": 2,
+  "room": "186343",
+  "mode": "Normal",
+  "players": {
+    "Alice": "Bruxa",
+    "Bruno": "Lobeco",
+    "Clara": "Aldeão",
+    "Diogo": "Vidente",
+    "Eva": "Lobeco",
+    "Filipe": "Aldeão",
+    "Graça": "Aldeão",
+    "Hugo": "Caçador",
+    "Inês": "Aldeão"
+  },
+  "events": [
+    {
+      "phase": "Setup",
+      "event": "Jogar outra vez preservou nove nomes, mas regressou ao modo Iniciante. Coordenador selecionou Normal. Segunda confirmação antes de reiniciar."
+    },
+    {
+      "phase": "Noite1",
+      "event": "Bruno e Eva propuseram independentemente Clara como alvo; consenso transmitido para registo UI."
+    },
+    {
+      "phase": "Noite1",
+      "event": "AtaqueClara confirmado 2/2. Alice curou Clara (cura gasta) e guardou veneno. Diogo investigou Clara: Clara é Aldeão."
+    },
+    {
+      "phase": "Dia1",
+      "event": "Nove vivos; zero vítimas."
+    },
+    {
+      "phase": "Dia1 debate",
+      "event": "Todos os nove falaram antes de votar. Ninguém acusou um nome nem revelou papel. Resumo de todas as falas foi transmitido a cada jogador antes de voto independente."
+    },
+    {
+      "phase": "Dia1 votação",
+      "event": "Pacote transmitido para UI: Diogo4, Eva2, Bruno2, Filipe1. Alice→Eva, Bruno→Diogo, Clara→Diogo, Diogo→Bruno, Eva→Filipe, Filipe→Diogo, Graça→Eva, Hugo→Diogo, Inês→Bruno."
+    },
+    {
+      "phase": "Dia1 resultado",
+      "event": "App confirmou Diogo eliminado com4votos;8vivos2lobos. Papel não anunciado."
+    },
+    {
+      "phase": "Noite2 decisões",
+      "event": "Bruno e Eva escolhem independentemente Alice: votouEva e pode insistir. Alice decide guardarveneno, sem conhecer ataque."
+    },
+    {
+      "phase": "Noite2 resultado/Dia2",
+      "event": "AtaqueAlice confirmado; Alice pôde agir veneno apesar vítima pendente e guardou. Diogo indisponível por eliminado. Amanhecer Alice morreu;7vivos2lobos."
+    },
+    {
+      "phase": "Dia2 debate",
+      "event": "Sete falas iniciais e sete respostas; resumos equivalentes de todas as intervenções transmitidos a cada jogador antes de voto independente."
+    },
+    {
+      "phase": "Dia2 votação1",
+      "event": "Votos transmitidos: Bruno2,Hugo2,Inês1,Clara1,Eva1. Empate a confirmar pela UI."
+    },
+    {
+      "phase": "Dia2 empate",
+      "event": "App confirmou empate2–2; repetição automaticamente aberta e restrita a Bruno/Hugo, todos7 votam, pode votar em si próprio. Dois suspeitos tiveram defesa pública."
+    },
+    {
+      "phase": "Dia2 defesa",
+      "event": "Bruno considera acusação desigual de Hugo pior que sua omissão. Hugo reivindica Caçador, relembra correção pública e votoEva; risco de segunda morte se eliminado."
+    },
+    {
+      "phase": "Dia2 resultado",
+      "event": "Filipe e Inês mudaram pelo risco do Caçador; Bruno eliminado5–2.6vivos1lobo. Papel não anunciado."
+    },
+    {
+      "phase": "Noite3/Dia3",
+      "event": "Eva ataca Inês para retirar quem pressionava Bruno, evitando risco do Caçador Hugo. App confirmou ataque e morteInês. Poderes Alice/Diogo indisponíveis.5vivos Clara,Eva,Filipe,Graça,Hugo;1lobo."
+    },
+    {
+      "phase": "Dia3 votação",
+      "event": "Após5falas+5respostas+defesa finalEva, resumos partilhados com todos. Votos Clara4,Eva1 transmitidos. Filipe,Graça,Hugo dão peso à coerência da falsa visão e ausência de contra-reivindicação viva; reconhecem incerteza."
+    },
+    {
+      "phase": "Dia3 resultado",
+      "event": "App confirmou Clara eliminada4–1;4vivos Eva,Filipe,Graça,Hugo;1lobo; jogo continua. Papel não divulgado."
+    },
+    {
+      "phase": "Noite4 decisão",
+      "event": "Eva escolheFilipe: deixaGraça para próximo bluff, evita riscoCaçadorHugo e contradizer falso resultado inocenteFilipe."
+    },
+    {
+      "phase": "Noite4 resultado/Dia4",
+      "event": "App confirmou morteFilipe;3vivos Eva,Graça,Hugo;1lobo; jogo continua. Nenhum papel morto divulgado."
+    },
+    {
+      "phase": "Dia4 debate",
+      "event": "3falas+3respostas+defesa finalGraça. Todos recebem mesmas respostas antes dos votos. Eva prolonga falsa reivindicaçãoVidente com Graça=Lobeco; Hugo inclina-se a acreditar; Graça nega."
+    },
+    {
+      "phase": "Dia4 resultado",
+      "event": "Graça eliminada2–1.2vivos EvaLobeco/HugoCaçador. App não encerrou. Ofereceu Verificar empate técnico, confirmar vitóriaAlcateia somente após verificar poderes/Insígnia; coordenador não confirmou pois disparoHugo disponível."
+    },
+    {
+      "phase": "Noite5 decisão",
+      "event": "Eva decide não atacar se permitido; se alvo obrigatório, atacaHugo, único possível. Aguarda opçõesUI."
+    },
+    {
+      "phase": "Noite5 resultado/Dia5",
+      "event": "Não atacar permitido e registado. Dia5 sem vítimas, apenasEva/Hugo, jogo continua. Ambos informados de auto-voto, repetição no1ºempate e semeliminação no2º; regraCaçador ao morrer."
+    },
+    {
+      "phase": "Dia5 debate",
+      "event": "Eva confessa últimoLobeco e bluffVidente; propõe impasse e anunciavotoHugo. Hugo recusa antecipar voto para não facilitar empate, promete disparoEva se eliminado."
+    },
+    {
+      "phase": "Dia5 votação",
+      "event": "Escolhas secretas independentes finais Eva→Hugo; Hugo→Hugo. Hugo decide auto-voto para acionar disparo e autorizaexplicitamente alvoEva seeliminado. Transmitido paraUI; aguardaconfirmação."
+    },
+    {
+      "phase": "Final confirmado",
+      "event": "Hugo eliminado por dois votos, disparou emEva. App completa com0vivos9eliminados e winner.team=nenhuma. Não houve vencedores."
+    }
+  ],
+  "method": "9 agentes jogadores novos, contextos isolados; narrador orquestra; coordenador root opera UI porque browser não disponível no subagente. Feedback jogadores é conceptual, não observação visual.",
+  "ui_observations": [
+    "N1 guião4 etapas: lobos,cura,veneno,vidente; progresso1/4; guião público separado de nota privada.",
+    "Já existem Rever a minha escolha e Confirmar escolha definitiva, com alvo e aviso de não poder alterar.",
+    "Após encerrar votaçãoD1, toast A aldeia acorda. Dia1·Todos têm uma história; cabeçalho A aldeia volta a adormecer; guião Hoje,Diogo morreu. Estado capturado pelo coordenador; duração não avaliada.",
+    "AmanhecerD2 em ecrã narrador: aviso geral A aldeia acorda; guião Esta noite,Alice morreu; histórico Alice morreu; contador7vivos2eliminados; carta privadaBruxaEliminado. Screenshot estática; não representa ecrã jogador nem prova ausência de animação.",
+    "Inspeção visual coordenador screenshot amanhecer2: Alice em negrito no guião, histórico pequeno, etiqueta Eliminado na carta; centro dominado por A aldeia acorda. Overlay de transição em fade visível. Não há evidência de ausência de animação; sugestão é melhorar hierarquia e foco no nome/retrato sem revelar causa/papel.",
+    "Narrador inspecionou as capturas locais de amanhecer2 e votação1. Confirma morte em negrito no guião e título genérico grande; painel privado mostra papéis/causas. Na votação1 persiste faixa verde de resultado secreto de Diogo acima do guião após eliminação dele; isto é vista de narrador, não fuga demonstrada.",
+    "N3 etapas de curaAlice, venenoAlice, visãoDiogo indisponíveis exigiram cada uma Concluir e continuar, guião normal e aviso privado para não revelar indisponibilidade. Preserva segredo de papéis; não recomendar saltar etapas com padrão detetável.",
+    "Com Eva e Hugo vivos, jogo continua. Verificar empate técnico alerta que alcance de paridade não basta se poderes/Insígnia alterarem resultado; botão Confirmar vitóriaAlcateia requer avaliação narrador. CaçadorHugo disponível justifica não confirmar."
+  ],
+  "day1_statements": {
+    "Alice": "Procura contradições e acusações copiadas. Não revela cura.",
+    "Bruno": "Pede suspeita provisória e razão a cada um; compara mudanças para acompanhar maioria.",
+    "Clara": "Não tem informação especial nem suspeitas; procura contradições e adesão sem razões.",
+    "Diogo": "Questiona concentração de votos prematura; valoriza coerência. Não revela investigação.",
+    "Eva": "Desconfia de certezas prematuras.",
+    "Filipe": "Pede nome de quem questionar e motivo; vigia mudanças sem explicação.",
+    "Graça": "Pede suspeita e o que faria mudar de ideias.",
+    "Hugo": "Desaconselha revelar papéis; pede critério; não quer punir quem fala menos.",
+    "Inês": "Pede critérios; vigia acusações sem motivo e seguir maioria; não pede revelações."
+  },
+  "day1_votes": {
+    "Alice": {
+      "target": "Eva",
+      "reason": "Certezas prematuras, mas menos pistas concretas para avançar; muito fraco."
+    },
+    "Bruno": {
+      "target": "Diogo",
+      "reason": "Concentração de votos cedo pode desencorajar perguntas e compromissos; fraco."
+    },
+    "Clara": {
+      "target": "Diogo",
+      "reason": "Não ofereceu alternativa concreta à concentração de votos; fraco."
+    },
+    "Diogo": {
+      "target": "Bruno",
+      "reason": "Pedir já suspeita nominal pode pressionar a fabricar acusações; fraco."
+    },
+    "Eva": {
+      "target": "Filipe",
+      "reason": "Pedir nome para questionar pode incentivar acusações fabricadas; fraco."
+    },
+    "Filipe": {
+      "target": "Diogo",
+      "reason": "Cautela com concentração pode desencorajar coordenação legítima; muito fraco."
+    },
+    "Graça": {
+      "target": "Eva",
+      "reason": "Pouco critério concreto além de cautela; fraco."
+    },
+    "Hugo": {
+      "target": "Diogo",
+      "reason": "Preocupação prematura com concentração pode desencorajar investigação; fraco."
+    },
+    "Inês": {
+      "target": "Bruno",
+      "reason": "Pediu suspeita nominal mas não ofereceu a sua; fraco."
+    }
+  },
+  "day2_statements": {
+    "Bruno": "Pergunta Inês distinçãoBruno/Filipe; Eva motivo votoFilipe.",
+    "Clara": "SuspeitaBruno por pedir nomes sem dar suspeita; pede razõesBruno/Filipe/Hugo.",
+    "Eva": "Pergunta razõesFilipe/Hugo→Diogo e Graça→Eva.",
+    "Filipe": "Pergunta razõesHugo→Diogo e Eva→Filipe.",
+    "Graça": "SuspeitaClara por passar de sem suspeitas a votoDiogo; pede detalhe decisivo.",
+    "Hugo": "SuspeitaClara pela passagem de sem suspeitas a votoDiogo.",
+    "Inês": "Mantém suspeitaBruno por pedir nomes sem dar suspeita; pede frase deDiogo e razõesoutros votos."
+  },
+  "day2_responses": {
+    "Bruno": "Alerta contra concentrar votos pareceu travão. Reconhece inconsistência de pedir nomes sem dar suspeita.",
+    "Clara": "Teve de escolher sem pista nova. Critério de Diogo contra concentração foi desempate. Questiona assimetria de Hugo.",
+    "Eva": "Pedir nome pareceu pressão; Bruno pediu semelhante e não fica ilibado.",
+    "Filipe": "Concentração pode ser prudência, critério fraco. Passar de sem suspeitas a voto não incrimina.",
+    "Graça": "Eva propunha cautela vaga. Passagem de sem suspeita a voto não incrimina Clara.",
+    "Hugo": "Critério de concentração fraco. Passagem de sem suspeita a voto não incrimina Clara.",
+    "Inês": "Distinguiu suspeita de Bruno de pessoa a questionar de Filipe, diferença pequena."
+  },
+  "day2_votes": {
+    "Bruno": {
+      "target": "Inês",
+      "reason": "Excesso de peso à pequena distinção inicial apesar respostas."
+    },
+    "Clara": {
+      "target": "Bruno",
+      "reason": "Pede iniciativa e suspeitas sem dar exemplo; incoerência."
+    },
+    "Eva": {
+      "target": "Clara",
+      "reason": "Cautela de Diogo compatível com própria cautela de Clara."
+    },
+    "Filipe": {
+      "target": "Hugo",
+      "reason": "Aplicação desigual de critério a Clara apesar mesmo voto fraco."
+    },
+    "Graça": {
+      "target": "Bruno",
+      "reason": "Diferença entre exigir iniciativa e não a tomar."
+    },
+    "Hugo": {
+      "target": "Eva",
+      "reason": "Pressão de Filipe motivou voto, mas Bruno fez semelhante."
+    },
+    "Inês": {
+      "target": "Hugo",
+      "reason": "Aplicação desigual de critério a Clara apesar própria passagem semelhante."
+    }
+  },
+  "day2_runoff_votes": {
+    "Bruno": "Hugo",
+    "Clara": "Bruno",
+    "Eva": "Hugo",
+    "Filipe": "Bruno",
+    "Graça": "Bruno",
+    "Hugo": "Bruno",
+    "Inês": "Bruno"
+  },
+  "day3_statements": {
+    "Clara": "Mantém base do votoBruno; suspeitaEva e questiona escolhaHugo apesar correção e reivindicaçãoCaçador. Pede informação concreta.",
+    "Eva": "FALSA REIVINDICAÇÃO pública: Sou Vidente. Vi Alice na primeira noite e Filipe na segunda, ambos da Aldeia. Esta noite vi Clara: é Lobeco. Mantive-me discreta enquanto só tinha resultados inocentes.",
+    "Filipe": "MudouBruno pelo riscoCaçador não prova. PerguntaHugo fundamento concreto para votoEva; mantém preocupação com critérios desiguais.",
+    "Graça": "QuestionaEva por preferirHugo aBruno; não consideraHugo inocente pela reivindicação.",
+    "Hugo": "Mantém suspeitaEva pelos critérios diferentesBruno/Filipe e voto comBruno no desempate; reafirmaCaçador."
+  },
+  "day3_responses": {
+    "Clara": "Sou Aldeã, sem poder; visãoEva falsa. Alice não pode confirmar, Filipe inocente não valida. Pede informação de verdadeiroVidente vivo.",
+    "Eva": "ReivindicaçãoHugo não confirmava; pode ter avaliado mal. Perguntas aFilipe comparavam razões sem expor resultado. Mantém visãoClara lobo.",
+    "Filipe": "Ser dito inocente não confirmaEva pois lobo sabe quem não é lobo. Visão reivindicada merece peso, pede razões investigaçãoClara.",
+    "Graça": "Pergunta por que Eva questionouFilipe depois de alegado resultado inocente e preferiuHugo; quer comparar percursos.",
+    "Hugo": "VotouEva por critério seletivoBruno/Filipe. ReivindicaçãoVidente exige reavaliação; pede razão investigarClara e eventual outroVidente."
+  },
+  "day3_eva_final_defense": "Alega investigar Clara porque nela votou inicialmente noD2. Desempate limitou escolhaBruno/Hugo. PerguntasFilipe serviam comparar razões, alegada inocência não torna raciocínio correto.",
+  "day3_votes": {
+    "Clara": "Eva",
+    "Eva": "Clara",
+    "Filipe": "Clara",
+    "Graça": "Clara",
+    "Hugo": "Clara"
+  },
+  "day4_statements": {
+    "Eva": "Mantém bluffVidente; afirma investigarGraça N4 com resultadoLobeco. EscolheuGraça pois Filipe já inocente e HugoCaçador.",
+    "Graça": "ReivindicaAldeã; entreEva/Hugo há mentira. Pergunta resultadoEva e alvo deHugo se eliminado; mortes não confirmam versões.",
+    "Hugo": "ReafirmaCaçador; pergunta nova visãoEva e papelGraça; sobrevivênciaVidente merece atenção mas não prova."
+  },
+  "day4_responses": {
+    "Eva": "Mantém visãoGraça falsa. Sobrevivência permite argumento ao lobo; matarFilipe remove referência inocente.",
+    "Graça": "SouAldeã, visãofalsa. Errou ao dar peso à falta contra-reivindicaçãoVidente. Lobo pode dar inocentes verdadeiros.",
+    "Hugo": "Dá pesoEva; provisoriamente levariaGraça se morresse. SeEva morresse ficavamHugo,Filipe(dito inocente),Graça; manterEva permite contestar história. Pede votosGraça.",
+    "Graça_defesa_final": "VotouBruno pela incoerência e manteve contraEva no desempate. VotouClara por confiar na visão, agora sabe que errou ao ser alvo de visãofalsa."
+  },
+  "day4_votes": {
+    "Eva": "Graça",
+    "Graça": "Eva",
+    "Hugo": "Graça"
+  },
+  "day5_votes": {
+    "Eva": "Hugo",
+    "Hugo": "Hugo"
+  },
+  "feedback": {
+    "Alice": [
+      [
+        "Curou Clara na N1 e conservou o veneno.",
+        "Consolidar na área privada da Bruxa o estado de cada poção, com noite e alvo da utilização.",
+        "Perceber recursos restantes sem reconstruir o histórico nem expor segredos.",
+        [
+          "recursos"
+        ],
+        "Disponível/gasta e último uso já foram observados no painel do narrador; validar a experiência privada do jogador antes de duplicar essa informação."
+      ],
+      [
+        "Votou Eva com confiança muito baixa, após declarações semelhantes.",
+        "Acrescentar ao guião uma ronda opcional de perguntas dirigidas, com oportunidade de resposta antes do voto.",
+        "Gerar informação mais útil e reduzir decisões baseadas em diferenças superficiais de linguagem.",
+        [
+          "debate"
+        ],
+        ""
+      ],
+      [
+        "Morreu na N2, mas ainda pôde decidir guardar o veneno.",
+        "Explicar nas instruções privadas como a ação da Bruxa se resolve quando ela também é alvo nessa noite.",
+        "Compreender o valor e os limites de guardar uma poção, sem antecipar publicamente a morte.",
+        [
+          "regras_poderes"
+        ],
+        ""
+      ]
+    ],
+    "Bruno": [
+      [
+        "O debate inicial tinha critérios semelhantes e ninguém nomeara suspeitos.",
+        "Oferecer campos opcionais: quem questiono, porquê e o que me faria mudar de ideias.",
+        "Comparar posições e reduzir acusações assentes apenas na formulação das palavras.",
+        [
+          "debate"
+        ],
+        ""
+      ],
+      [
+        "Enfrentou um desempate com Hugo depois da reivindicação de Caçador.",
+        "Apresentar um resumo específico do desempate: candidatos elegíveis, contagem anterior e reivindicações identificadas como declarações.",
+        "Avaliar as defesas sem confundir argumento público com informação comprovada.",
+        [
+          "alegacoes",
+          "historico"
+        ],
+        "A app já restringiu automaticamente as opções a Bruno e Hugo; a proposta amplia o contexto, não corrige uma restrição ausente."
+      ],
+      [
+        "Soube do duelo Eva/Hugo que terminou sem sobreviventes.",
+        "Disponibilizar a todos, desde o início, exemplos interativos sobre paridade, poderes pendentes, auto-voto e disparo do Caçador.",
+        "Tomar decisões informadas sobre finais que podem não ter vencedores.",
+        [
+          "fim"
+        ],
+        ""
+      ]
+    ],
+    "Clara": [
+      [
+        "Foi questionada por passar de ausência de suspeitas a um voto em Diogo.",
+        "Ligar cada voto à declaração anterior e a uma confiança opcional, divulgada apenas quando os votos forem revelados.",
+        "Distinguir mudança de opinião de uma escolha que continua sem pistas sólidas.",
+        [
+          "historico"
+        ],
+        ""
+      ],
+      [
+        "Uma falsa visão de Eva levou à sua eliminação por 4–1.",
+        "Registar autor, papel alegado, noite, alvo e resultado declarado numa tabela de reivindicações, identificada como testemunho não confirmado.",
+        "Comparar coerência com votos anteriores sem validar alegações nem revelar papéis.",
+        [
+          "alegacoes",
+          "historico"
+        ],
+        ""
+      ],
+      [
+        "A paridade não terminou o jogo e o último disparo não deu vitória à Aldeia.",
+        "Destacar previamente as regras de paridade, poderes pendentes e zero sobreviventes; explicar a sequência concreta no encerramento.",
+        "Compreender por que eliminar o último Lobeco pode não equivaler a vencer.",
+        [
+          "fim"
+        ],
+        ""
+      ]
+    ],
+    "Diogo": [
+      [
+        "Investigou Clara na N1 e guardou a informação.",
+        "Indicar no resultado privado quem conhece a informação e que a divulgação depende da fala do jogador.",
+        "Distinguir conhecimento pessoal de informação pública sem aconselhar uma estratégia.",
+        [
+          "privacidade"
+        ],
+        ""
+      ],
+      [
+        "Votou Bruno com suspeita fraca após ouvir posições semelhantes.",
+        "Acrescentar ao histórico uma comparação das declarações por jogador, preservando as palavras usadas e sem pontuações automáticas de suspeita.",
+        "Encontrar diferenças reais e fundamentar melhor o voto.",
+        [
+          "historico",
+          "debate"
+        ],
+        ""
+      ],
+      [
+        "Morreu no D1 e só depois conheceu o desfecho.",
+        "Apresentar uma sequência final que ligue a continuação na paridade ao poder pendente e o disparo ao resultado sem vencedores.",
+        "Permitir que quem saiu cedo compreenda a conclusão da partida.",
+        [
+          "fim"
+        ],
+        ""
+      ]
+    ],
+    "Eva": [
+      [
+        "O verdadeiro Vidente morreu cedo e o seu blefe convenceu a aldeia.",
+        "Enriquecer a revisão após a partida com ações reais, informação disponível a cada jogador e reivindicações públicas ligadas aos votos.",
+        "Explicar por que a estratégia funcionou sem divulgar segredos durante o jogo.",
+        [
+          "historico",
+          "revisao"
+        ],
+        ""
+      ],
+      [
+        "Escolheu não atacar Hugo e manteve os dois vivos.",
+        "Explicar a consequência imediata de não atacar e, como variante acordada antes da partida, permitir uma regra para ciclos repetidos.",
+        "Distinguir uma escolha estratégica válida de uma sequência sem perspetiva de conclusão.",
+        [
+          "fim"
+        ],
+        "Uma regra de impasse seria uma opção nova de configuração; não foi aplicada nem assumida nesta partida."
+      ],
+      [
+        "O auto-voto de Hugo desencadeou o disparo e deixou zero sobreviventes.",
+        "Mostrar a cadeia votação 2–0 → Hugo eliminado → disparo em Eva → zero sobreviventes → sem vencedores, incluindo a razão de a paridade anterior não encerrar.",
+        "Evitar confundir a morte do último lobo com uma vitória automática da Aldeia.",
+        [
+          "fim"
+        ],
+        ""
+      ]
+    ],
+    "Filipe": [
+      [
+        "O seu voto fraco em Diogo coincidiu com outros três.",
+        "Associar ao voto uma justificação e confiança, com partilha opcional depois de fechar a votação.",
+        "Distinguir várias suspeitas frágeis de acusações sustentadas sem antecipar votos secretos.",
+        [
+          "historico"
+        ],
+        ""
+      ],
+      [
+        "Mudou de Hugo para Bruno após a reivindicação de Caçador.",
+        "Juntar à reivindicação uma regra pública contextual do poder e a indicação de papel não confirmado.",
+        "Ponderar consequências sem confundir a declaração com validação do narrador.",
+        [
+          "alegacoes",
+          "regras_poderes"
+        ],
+        ""
+      ],
+      [
+        "Aceitou a falsa visão de Eva e votou Clara.",
+        "Rever cada decisão em duas perspetivas: o que Filipe sabia então e o que os papéis revelados esclarecem.",
+        "Compreender como a afirmação acertada da sua inocência tornou credível uma acusação falsa, sem avaliação retrospetiva injusta.",
+        [
+          "revisao",
+          "historico"
+        ],
+        ""
+      ]
+    ],
+    "Graça": [
+      [
+        "Retirou a suspeita de Clara ao reconhecer que todos tiveram de escolher com pouca informação.",
+        "Comparar por jogador o voto, a justificação dada na altura e correções posteriores, mantendo os momentos distintos.",
+        "Evitar que acusações retiradas continuem a pesar como posições atuais.",
+        [
+          "historico"
+        ],
+        ""
+      ],
+      [
+        "As falsas visões de Eva orientaram a morte de Clara e depois a sua.",
+        "Registar alegações com autor, noite, alvo e resultado, sempre marcadas como afirmação do jogador não confirmada.",
+        "Verificar coerência sem dar às declarações a autoridade de um resultado da app.",
+        [
+          "alegacoes",
+          "historico"
+        ],
+        ""
+      ],
+      [
+        "A paridade e o tiro final aconteceram depois da sua eliminação.",
+        "Explicar nas regras como poderes pendentes afetam o encerramento e apresentar a sequência que determinou o resultado final.",
+        "Distinguir eliminar o último Lobeco de obter uma vitória da Aldeia.",
+        [
+          "fim"
+        ],
+        ""
+      ]
+    ],
+    "Hugo": [
+      [
+        "Auto-votou esperando dar a vitória à Aldeia, mas o disparo deixou zero sobreviventes.",
+        "Incluir na explicação privada do Caçador um exemplo do duelo final que pode terminar sem equipa vencedora.",
+        "Decidir conhecendo a condição real de vitória, além da eliminação do adversário.",
+        [
+          "fim",
+          "regras_poderes"
+        ],
+        "O exemplo de zero sobreviventes não tinha sido transmitido a Hugo antes da decisão. Não verificámos se já está explicado na documentação ou na vista privada da app."
+      ],
+      [
+        "Confiou nas visões inventadas e votou em duas Aldeãs.",
+        "Complementar o histórico com alegações atribuídas, incluindo autor, noite alegada, alvo e resultado declarado.",
+        "Comparar versões sem transformar declarações convincentes em factos.",
+        [
+          "alegacoes",
+          "historico"
+        ],
+        ""
+      ],
+      [
+        "Restaram dois jogadores e discutiu-se um possível impasse.",
+        "Criar uma apresentação do duelo final com opções legais, efeitos dos empates e existência ou ausência de regra oficial de impasse.",
+        "Reduzir repetição e incerteza, distinguindo eventual acordo de encerramento de uma vitória.",
+        [
+          "fim"
+        ],
+        ""
+      ]
+    ],
+    "Inês": [
+      [
+        "Votou Bruno com um indício que também podia aplicar-se a Filipe.",
+        "Oferecer um formato opcional de suspeita, frase que a sustenta e condição para mudar de opinião, referenciável na justificação do voto.",
+        "Comparar critérios e reconhecer diferenças frágeis antes de eliminar alguém.",
+        [
+          "debate",
+          "historico"
+        ],
+        ""
+      ],
+      [
+        "Mudou de Hugo para Bruno depois da reivindicação de Caçador.",
+        "Marcar a reivindicação como não confirmada e permitir consultar a regra pública do papel, incluindo o momento e a obrigatoriedade do poder.",
+        "Avaliar risco sem dar validação automática a uma alegação estratégica.",
+        [
+          "alegacoes",
+          "regras_poderes"
+        ],
+        ""
+      ],
+      [
+        "Morreu na N3 por decisão de Eva e só no balanço soube da motivação.",
+        "Rever momentos decisivos: mudanças de voto, alegações falsas e efeitos dos poderes no resultado, separando factos registados de motivações relatadas.",
+        "Perceber a contribuição de quem morreu e explicar por que o último lobo eliminado não garantiu vitória.",
+        [
+          "revisao",
+          "historico",
+          "fim"
+        ],
+        ""
+      ]
+    ],
+    "Narrador": [
+      [
+        "As capturas mostram a morte em negrito no guião, mas o centro é dominado por um título genérico; após o voto D1 houve mensagens de fase contraditórias.",
+        "Dar à transição um cartão persistente com Dia/Noite, nome do eliminado e estado; alinhar toast, título, guião e ação seguinte com a mesma fase. Acrescentar uma animação breve opcional, com redução de movimento e forma de repetir o anúncio.",
+        "Tornar o acontecimento decisivo imediatamente identificável e evitar que o narrador tenha de reconciliar mensagens divergentes.",
+        [
+          "eventos"
+        ],
+        "Foi observado um overlay em fade no amanhecer. Esta proposta melhora destaque e coerência; não afirma ausência de animação. Usar nome ou avatar neutro, preservando causa e papel secretos."
+      ],
+      [
+        "Jogar outra vez preservou os nove nomes, mas regressou a Iniciante.",
+        "Oferecer repetir com a mesma configuração, com resumo do modo Normal e composição antes da confirmação, além de alterar configuração.",
+        "Evitar uma partida iniciada com composição inesperada e reduzir trabalho repetido.",
+        [
+          "configuracao"
+        ],
+        "Observação operacional comunicada pelo coordenador que executou o browser; ele teve de selecionar Normal novamente."
+      ],
+      [
+        "O ecrã final mostra A aldeia ficou em silêncio e zero vivos; o JSON é que explicita team=nenhuma.",
+        "Juntar ao título narrativo o resultado Sem vencedores e uma explicação curta da sequência final, ligada à regra de zero sobreviventes.",
+        "Resolver a discrepância entre a expectativa de Hugo e o resultado efetivo sem exigir exportar ou ler JSON.",
+        [
+          "fim",
+          "eventos"
+        ],
+        "Captura final e exportação oficial confirmam o desfecho. Isto é clareza de apresentação; não é uma afirmação de erro na regra implementada."
+      ]
+    ]
+  },
+  "result": {
+    "complete": true,
+    "winner": {
+      "title": "A aldeia ficou em silêncio.",
+      "team": "nenhuma",
+      "ids": []
+    },
+    "alive": 0,
+    "decisions": 150
+  }
+}

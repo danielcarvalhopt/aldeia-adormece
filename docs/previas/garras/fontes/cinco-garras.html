@@ -1,0 +1,105 @@
+<div id="claw-choices" class="viz-carousel viz-dotted-background" aria-label="Cinco animações de eliminação" data-previous-label="Anterior" data-next-label="Seguinte">
+  <section data-variant="Golpe diagonal"><div class="claw-stage" data-kind="0"><h3>Golpe diagonal</h3><p>Uma investida rápida, três cortes e sangue a escorrer.</p><canvas width="540" height="680" role="img" aria-label="Carta de Alice com animação de um golpe diagonal"></canvas><div class="claw-actions"><button type="button" data-play>▶ Reproduzir</button><button type="button" data-pick>Escolher esta</button></div><span class="claw-status" aria-live="polite"></span></div></section>
+  <section data-variant="Ataque cruzado" hidden><div class="claw-stage" data-kind="1"><h3>Ataque cruzado</h3><p>Duas garras em sentidos opostos deixam uma marca em X.</p><canvas width="540" height="680" role="img" aria-label="Carta de Alice com dois golpes cruzados"></canvas><div class="claw-actions"><button type="button" data-play>▶ Reproduzir</button><button type="button" data-pick>Escolher esta</button></div><span class="claw-status" aria-live="polite"></span></div></section>
+  <section data-variant="Arrasto lento" hidden><div class="claw-stage" data-kind="2"><h3>Arrasto lento</h3><p>A garra prende-se à carta e rasga-a lentamente de cima a baixo.</p><canvas width="540" height="680" role="img" aria-label="Carta de Alice com uma garra a arrastar lentamente"></canvas><div class="claw-actions"><button type="button" data-play>▶ Reproduzir</button><button type="button" data-pick>Escolher esta</button></div><span class="claw-status" aria-live="polite"></span></div></section>
+  <section data-variant="Salto da sombra" hidden><div class="claw-stage" data-kind="3"><h3>Salto da sombra</h3><p>A sombra cresce, a garra salta para a frente e a carta estremece.</p><canvas width="540" height="680" role="img" aria-label="Carta de Alice com uma garra que avança da sombra"></canvas><div class="claw-actions"><button type="button" data-play>▶ Reproduzir</button><button type="button" data-pick>Escolher esta</button></div><span class="claw-status" aria-live="polite"></span></div></section>
+  <section data-variant="Três rasgões" hidden><div class="claw-stage" data-kind="4"><h3>Três rasgões</h3><p>Três ataques curtos, um de cada vez, com uma pausa entre cada corte.</p><canvas width="540" height="680" role="img" aria-label="Carta de Alice com três rasgões sucessivos"></canvas><div class="claw-actions"><button type="button" data-play>▶ Reproduzir</button><button type="button" data-pick>Escolher esta</button></div><span class="claw-status" aria-live="polite"></span></div></section>
+</div>
+<style>
+#claw-choices .claw-stage { min-height: 470px; padding: 22px 16px 10px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; color:light-dark(#261c23,#f4e7e3); font:400 14px/1.5 system-ui,sans-serif; }
+#claw-choices .claw-stage h3 { font:500 22px/1.2 Georgia,serif; margin:0; }
+#claw-choices .claw-stage p { margin:0; max-width:480px; color:light-dark(#65545c,#c2aeb7); }
+#claw-choices canvas { display:block; width:250px; max-width:100%; height:auto; }
+#claw-choices .claw-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+#claw-choices .claw-actions button { font:500 13px/1.4 system-ui,sans-serif; padding:10px 16px; border-radius:8px; border:1px solid light-dark(#bca8ad,#6f4a56); background:light-dark(#f5ecec,#281821); color:light-dark(#452332,#f9dfe6); cursor:pointer; }
+#claw-choices .claw-actions button[data-play] { background:#7a1834; color:#fff0ee; border-color:#9b3750; }
+#claw-choices .claw-actions button:focus-visible { outline:3px solid #bc7386; outline-offset:3px; }
+#claw-choices .claw-status { min-height:21px; }
+@media(max-width:420px) { #claw-choices .claw-stage { min-height:490px; padding-inline:6px; } }
+</style>
+<script>
+(() => {
+ const root=document.getElementById('claw-choices');
+ const clamp=n=>Math.max(0,Math.min(1,n));
+ const ease=n=>1-Math.pow(1-clamp(n),3);
+ const names=['Golpe diagonal','Ataque cruzado','Arrasto lento','Salto da sombra','Três rasgões'];
+ const settings={speed:1};
+ let chosen=window.openai?.widgetState?.modelContent?.animation || null;
+ const views=[];
+ function select(name,save=false){
+  chosen=name;
+  views.forEach(v=>{v.pick.textContent=chosen===names[v.kind]?'✓ Escolhida':'Escolher esta';v.pick.setAttribute('aria-pressed',String(chosen===names[v.kind]));v.status.textContent=chosen===names[v.kind]?'Preferência: '+chosen:'';});
+  if(save&&window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{animation:chosen},privateContent:null}).catch(()=>{});
+ }
+ function path(ctx,coords,color,width){ctx.beginPath();ctx.moveTo(coords[0],coords[1]);ctx.bezierCurveTo(...coords.slice(2));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke();}
+ function claw(ctx,x,y,angle,scale,alpha=1,single=false){
+  ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);
+  const fur=ctx.createLinearGradient(-65,-130,60,45);fur.addColorStop(0,'#05060b');fur.addColorStop(.65,'#34303a');fur.addColorStop(1,'#101018');
+  ctx.fillStyle=fur;ctx.strokeStyle='#66525c';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(-54,-170);ctx.lineTo(55,-170);ctx.lineTo(62,-105);ctx.lineTo(77,-94);ctx.lineTo(66,-89);ctx.lineTo(79,-71);ctx.lineTo(67,-70);ctx.bezierCurveTo(92,-20,68,21,40,24);ctx.bezierCurveTo(12,38,-40,28,-60,7);ctx.lineTo(-76,-26);ctx.lineTo(-67,-23);ctx.lineTo(-82,-50);ctx.lineTo(-68,-46);ctx.lineTo(-77,-78);ctx.lineTo(-62,-70);ctx.closePath();ctx.fill();ctx.stroke();
+  const ids=single?[0]:[-1,0,1];
+  ids.forEach(i=>{ctx.save();ctx.translate(i*39,i===0?13:0);const nail=ctx.createLinearGradient(-10,0,14,84);nail.addColorStop(0,'#87717a');nail.addColorStop(.4,'#f3ddd0');nail.addColorStop(1,'#baa598');ctx.fillStyle=nail;ctx.beginPath();ctx.moveTo(-13,0);ctx.bezierCurveTo(14,-11,30,29,7,89);ctx.bezierCurveTo(12,47,-8,33,-13,0);ctx.fill();ctx.restore();});
+  ctx.restore();
+ }
+ function cut(ctx,pts,p,delay,t){
+  const q=clamp(p);if(!q)return;
+  ctx.save();ctx.beginPath();ctx.rect(0,0,540,pts[1]+(pts[7]-pts[1]+20)*q);ctx.clip();
+  path(ctx,pts,'#08070c',15);path(ctx,pts,'#8c142e',8);path(ctx,pts.map((n,i)=>i%2===0?n+2:n),'#d2354b',2);
+  ctx.restore();
+  const drip=ease((t-delay)/1.6);if(!drip)return;
+  const x=pts[6],y=pts[7]-8;
+  ctx.save();ctx.globalAlpha=drip;const g=ctx.createLinearGradient(x,y,x,y+95);g.addColorStop(0,'#7c102b');g.addColorStop(1,'#bd203f');ctx.strokeStyle=g;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-4,y+28*drip,x+5,y+65*drip,x+2,y+99*drip);ctx.stroke();ctx.fillStyle='#ad1d38';ctx.beginPath();ctx.ellipse(x+2,y+100*drip,4,7,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
+ function draw(v,t){
+  const c=v.ctx,k=v.kind;c.clearRect(0,0,540,680);c.save();
+  const impact=k===3?Math.max(0,1-(t-.65)/.6):0;
+  if(k===3&&t>.65&&t<1.25)c.translate(Math.sin(t*80)*impact*9,Math.cos(t*65)*impact*5);
+  c.beginPath();c.roundRect(54,20,432,630,23);c.clip();
+  const dark=clamp((t-.25)/1.8),g=c.createLinearGradient(55,20,480,650);g.addColorStop(0,t<0?'#29313e':`rgb(${45+Math.round(dark*50)},${30-Math.round(dark*15)},${43-Math.round(dark*10)})`);g.addColorStop(.65,'#17131e');g.addColorStop(1,'#080b12');c.fillStyle=g;c.fillRect(54,20,432,630);
+  c.strokeStyle='#9c6b6340';c.lineWidth=1;c.strokeRect(72,38,396,594);
+  c.fillStyle='#d7bba2';c.beginPath();c.arc(270,164,48,0,Math.PI*2);c.fill();c.fillStyle='#23202b';c.beginPath();c.arc(290,148,47,0,Math.PI*2);c.fill();
+  c.strokeStyle='#d7bba233';c.beginPath();c.arc(270,320,150,0,Math.PI*2);c.stroke();
+  c.fillStyle='#d1b9ad';c.textAlign='center';c.font='17px Georgia';c.fillText('A  A L D E I A  A D O R M E C E',270,80);
+  const basic=[165,225,192,300,183,365,163,415];
+  if(k===0){
+   for(let i=0;i<3;i++)cut(c,basic.map((n,j)=>j%2===0?n+i*66:n+i*7),ease((t-.32)/.42),.85+i*.12,t);
+   const p=clamp((t-.05)/.85);if(t>=0&&p<1)claw(c,85+ease(p)*365,145+ease(p)*370,-.55+p*.8,1,Math.min(1,p*7,(1-p)*7));
+  }
+  if(k===1){
+   for(let i=0;i<3;i++){
+    cut(c,[135+i*38,220+i*15,190+i*38,290,265+i*32,360,305+i*26,408],ease((t-.25)/.38),1.1+i*.08,t);
+    cut(c,[370-i*38,222+i*15,310-i*38,290,230-i*32,360,195-i*26,408],ease((t-.85)/.38),1.5+i*.08,t);
+   }
+   for(let j=0;j<2;j++){const p=clamp((t-.05-j*.6)/.72);if(t>=j*.6&&p<1)claw(c,j?460-ease(p)*350:80+ease(p)*350,180+ease(p)*325,j?.6-p*.8:-.6+p*.8,.95,Math.min(1,p*8,(1-p)*7));}
+  }
+  if(k===2){
+   for(let i=0;i<3;i++)cut(c,[185+i*77,215,170+i*77,300,190+i*67,365,175+i*72,425],clamp((t-.6)/1.8),1.9+i*.2,t);
+   const p=clamp((t-.1)/2.65);if(t>=0&&p<1)claw(c,270+Math.sin(t*8)*2,100+clamp((t-.45)/1.9)*260,-.06,1.5,Math.min(1,p*8,(1-p)*5));
+  }
+  if(k===3){
+   if(t>=0&&t<1.1){const shadow=c.createRadialGradient(270,300,5,270,300,80+clamp(t/.7)*200);shadow.addColorStop(0,'#000d');shadow.addColorStop(1,'#0000');c.fillStyle=shadow;c.fillRect(54,100,432,450);}
+   for(let i=0;i<3;i++)cut(c,basic.map((n,j)=>j%2===0?n+i*68:n),ease((t-.68)/.15),.9+i*.12,t);
+   const p=clamp((t-.1)/1.05);if(t>=0&&p<1)claw(c,270,145+p*220,.13, .15+Math.pow(p,1.2)*2.8,Math.min(1,p*5,(1-p)*4));
+  }
+  if(k===4){
+   for(let i=0;i<3;i++){const begin=.15+i*.54;cut(c,basic.map((n,j)=>j%2===0?n+i*70:n+(i===1?-20:0)),ease((t-begin-.1)/.22),begin+.42,t);const p=clamp((t-begin)/.46);if(t>=begin&&p<1)claw(c,160+i*70,130+ease(p)*285,-.12,1,Math.min(1,p*8,(1-p)*6),true);}
+  }
+  c.fillStyle='#f5e2d8';c.font='32px Georgia';c.fillText('Alice',270,554);c.font='16px system-ui';c.fillStyle='#d7a6a7';c.fillText(t<.2?'A noite guarda segredos':'ELIMINADA',270,586);
+  c.restore();c.strokeStyle=t<0?'#8d7466':'#92364b';c.lineWidth=2;c.beginPath();c.roundRect(54,20,432,630,23);c.stroke();
+ }
+ root.querySelectorAll('.claw-stage').forEach(stage=>{
+  const v={kind:Number(stage.dataset.kind),ctx:stage.querySelector('canvas').getContext('2d'),play:stage.querySelector('[data-play]'),pick:stage.querySelector('[data-pick]'),status:stage.querySelector('.claw-status'),frame:0};views.push(v);draw(v,-1);
+  v.play.addEventListener('click',()=>{
+   cancelAnimationFrame(v.frame);const start=performance.now();v.play.textContent='↻ Repetir';
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   if(reduce){draw(v,4);v.status.textContent='Estado final · movimento reduzido';return;}
+   function tick(now){const t=(now-start)/1000*settings.speed;draw(v,t);if(t<4.2)v.frame=requestAnimationFrame(tick);}
+   v.frame=requestAnimationFrame(tick);
+  });
+  v.pick.addEventListener('click',()=>select(names[v.kind],true));
+ });
+ select(chosen);
+ window.addEventListener('openai:set_globals',event=>{const name=event.detail?.globals?.widgetState?.modelContent?.animation;if(names.includes(name))select(name);});
+ if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:()=>{}});tweak.addSlider(settings,'speed',{label:'Ritmo da animação',min:.5,max:1.5,step:.1});}
+})();
+</script>
