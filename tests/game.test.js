@@ -155,7 +155,9 @@ test("Bruxa cura a própria morte e a poção só pode ser usada uma vez", () =>
   assert.equal(g.players[2].used.cura, true);
   g.phase = "night";
   g.queue = ["cura"];
-  assert.equal(stepDetails(g).enabled, false);
+  assert.equal(stepDetails(g).enabled, true);
+  assert.deepEqual(stepDetails(g).targets, []);
+  assert.equal(stepDetails(g).count, 0);
 });
 test("maldição do Alfa converte e conserva o poder", () => {
   const g = game([
@@ -413,7 +415,8 @@ test("Judas não partilha a vitória da alcateia", () => {
     "aldeao",
   ]);
   g.players.slice(2).forEach((p) => (p.alive = false));
-  assert.equal(winner(g), null);
+  assert.equal(winner(g).team, "lobos");
+  assert.ok(!winner(g).ids.includes(id(g, 0)));
   g.players[1].alive = false;
   assert.equal(winner(g).team, "judas");
 });

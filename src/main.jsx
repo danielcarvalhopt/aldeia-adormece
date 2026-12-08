@@ -1335,6 +1335,25 @@ function Narrator({ state, act, busy, onCard }) {
                     : "A Menina foi vista a espreitar"}
                 </button>
               )}
+            {step.id === "alcateia" &&
+              !state.pack?.locked &&
+              !state.pack?.consensus && (
+                <div className="hint">
+                  <div>
+                    <p>
+                      Se os Lobos não se decidem, o narrador pode encerrar a
+                      caçada sem ataque (livro, p. 33).
+                    </p>
+                    <button
+                      className="secondary"
+                      disabled={busy}
+                      onClick={() => act("closeUndecidedPack")}
+                    >
+                      Encerrar caçada sem decisão
+                    </button>
+                  </div>
+                </div>
+              )}
             <div className="step-footer">
               <span>
                 Após a confirmação, lê a frase de fecho do guião e continua.

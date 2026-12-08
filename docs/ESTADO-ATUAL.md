@@ -51,6 +51,14 @@ O [relatório da segunda partida e feedback dos agentes](feedback/segunda-partid
 
 [Relatório da terceira partida, decisões e feedback individual](feedback/terceira-partida-agentes.md). [Prévia de validação responsiva](previas/validacao.html), disponível no servidor de desenvolvimento. O desenho Canvas teve p95 entre 0,5 e 0,7 ms numa amostra local de 150 desenhos; não extrapolar para bateria/GPU de telemóvel.
 
+## Revisão das regras originais
+
+[Auditoria ao livro de regras](AUDITORIA-REGRAS.md), realizada em 8 de dezembro: sete diferenças corrigidas, 24 novos testes, **129 testes aprovados**, build e **duas integrações do ZIP aprovadas**. Inclui fim da alcateia com Judas, encerramento da caçada indecisa, ordem do Javali, Modelo removido pela maldição, resultado do Inquisidor, informação da Bruxa após gastar cura e revelação da Herdeira.
+
+Esta revisão integra o novo checkpoint de regras na mesma branch e no PR #1. Consultar o último commit e respetivo CI para distinguir a validação desta revisão dos checkpoints anteriores. Sem publicação no Azure. `AGENTS.md` regista a obrigação de preservar o livro nas próximas alterações.
+
+**Interpretações aprovadas e implementadas:** Inquisidor conta Lobos vivos (quatro ou mais: três alvos/dois acertos); Menina conserva origem do ataque para cura/conversão; Caçador e Herdeira têm disparos independentes; Bêbado vence sozinho, e zero sobreviventes não tem vencedores salvo vitória especial já determinada. Os quatro grupos pendentes estão fechados. As próximas melhorias podem ser avaliadas respeitando estas decisões e o livro; não foram implementadas nesta revisão.
+
 ## Próximas tarefas após o novo feedback
 
 1. Desenhar um registo opcional de declarações públicas, retratações e justificações: sete dos nove jogadores pediram histórico de debate. Atribuir autor e ronda; não inferir falas ou intenções a partir dos votos.

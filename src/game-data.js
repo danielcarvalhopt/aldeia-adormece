@@ -75,7 +75,7 @@ export const ROLES = [
     "inquisidor",
     "Inquisidor",
     "aldeia",
-    "Pode acusar uma vez: 1 alvo com 1 Lobo inicial; 2 alvos com 2–3 Lobos; 3 alvos com 4–5 Lobos. Tem de acertar em 1, 2 ou pelo menos 2, respetivamente. Se falhar, morre.",
+    "Pode acusar uma vez: Conta os Lobos vivos em jogo: 1 alvo com 1 Lobo; 2 alvos com 2–3; 3 alvos com 4 ou mais. Tem de acertar em 1, 2 ou pelo menos 2, respetivamente. Se falhar, morre.",
   ],
   [
     "javali",
@@ -353,7 +353,7 @@ export const STEP_SCRIPT = {
   cura: {
     say: [
       "A Bruxa acorda.",
-      "No teu telemóvel estão as vítimas que podes salvar. Se ainda tens a poção curativa, podes salvar uma delas ou guardar a poção.",
+      "No teu telemóvel estão as vítimas dos Lobos. Se ainda tens a poção curativa, podes salvar uma delas ou guardar a poção.",
     ],
     close: "A Bruxa mantém os olhos abertos.",
   },

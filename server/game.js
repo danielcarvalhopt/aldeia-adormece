@@ -38,6 +38,10 @@ function threatened(g, id, seen = new Set()) {
   return g.pending.includes(id) || !!(p?.lover && threatened(g, p.lover, seen));
 }
 const wolf = (p) => p?.team === "lobos";
+// Approved interpretation: count current, living wolves, not reserve cards or
+// victims whose death is already pending after the witch's turn.
+const inquisitorWolves = (g) =>
+  alive(g).filter((p) => wolf(p) && !threatened(g, p.id));
 const log = (g, text) =>
   g.log.unshift({ text, round: g.round, phase: g.phase });
 export function createGame(code, name) {
@@ -191,9 +195,10 @@ function available(g, s) {
     threatened(g, p.id)
   )
     return false;
-  if (p.used[s]) return false;
+  if (p.used[s] && s !== "cura") return false;
   if (s === "lobo-vermelho" && g.wolfDied) return false;
-  if (s === "inquisidor" && wolf(p)) return false;
+  if (s === "inquisidor" && (wolf(p) || !inquisitorWolves(g).length))
+    return false;
   return true;
 }
 export function stepDetails(g) {
@@ -223,9 +228,9 @@ export function stepDetails(g) {
   let count = ["cupido", "careto"].includes(s)
     ? 2
     : s === "inquisidor"
-      ? g.initialWolves === 1
+      ? inquisitorWolves(g).length === 1
         ? 1
-        : g.initialWolves <= 3
+        : inquisitorWolves(g).length <= 3
           ? 2
           : 3
       : 1;
@@ -234,8 +239,13 @@ export function stepDetails(g) {
     targets = targets.filter((p) => !wolf(p));
   if (s === "lobo-judas")
     targets = targets.filter((p) => wolf(p) && p.role !== "lobo-judas");
-  if (s === "cura")
+  if (s === "cura") {
     targets = targets.filter((p) => g.bites?.includes(p.id) && !wolf(p));
+    if (holder(g, "bruxa")?.used.cura) {
+      targets = [];
+      count = 0;
+    }
+  }
   if (s === "menino-selvagem")
     targets = targets.filter((p) => p.role !== "menino-selvagem");
   if (
@@ -362,7 +372,7 @@ export function winner(g) {
       team: "aldeia",
       ids: g.players.filter((p) => !wolf(p) && !p.lover).map((p) => p.id),
     };
-  if (!a.some((p) => !wolf(p)) && !a.some((p) => p.role === "lobo-judas"))
+  if (!a.some((p) => !wolf(p)))
     return {
       title: "A alcateia venceu.",
       team: "lobos",
@@ -377,7 +387,11 @@ function checkEnd(g) {
   if (!g.winner) g.winner = winner(g);
   if (g.winner) {
     for (const p of alive(g))
-      if (p.role === "menino-selvagem" && !g.winner.ids.includes(p.id))
+      if (
+        g.winner.team !== "bebado" &&
+        p.role === "menino-selvagem" &&
+        !g.winner.ids.includes(p.id)
+      )
         g.winner.ids.push(p.id);
     g.phase = "ended";
     log(g, g.winner.title);
@@ -409,6 +423,13 @@ function dawn(g) {
   g.votes = {};
   g.tie = null;
   g.runoff = false;
+  g.dawnAnnouncementsPending = true;
+  finishDawnAnnouncements(g);
+  checkEnd(g);
+}
+function finishDawnAnnouncements(g) {
+  if (!g.dawnAnnouncementsPending || g.queue.length) return;
+  g.dawnAnnouncementsPending = false;
   const boar = holder(g, "javali");
   if (boar) {
     const a = alive(g),
@@ -425,7 +446,6 @@ function dawn(g) {
     if (p.jailed) log(g, `${p.name} está preso: não fala nem vota hoje.`);
     if (p.immune) log(g, `${p.name} tem imunidade nesta votação.`);
   }
-  checkEnd(g);
 }
 export function advance(g, data = {}) {
   assert(
@@ -490,7 +510,9 @@ export function advance(g, data = {}) {
       targets: eventTargets,
       detail:
         s === "alcateia" && packState(g).target === "none"
-          ? "Consenso: não atacar."
+          ? g.pack?.closedUndecided
+            ? "Caçada encerrada sem decisão: não há ataque."
+            : "Consenso: não atacar."
           : s === "ladrao"
             ? `Escolheu ${role(g.reserve[data.reserve])?.name}.`
             : "",
@@ -544,6 +566,7 @@ export function advance(g, data = {}) {
     assert(victim, "Não há vítima para amaldiçoar.");
     victim.team = "lobos";
     victim.cursed = true;
+    if (victim.role === "menino-selvagem") delete victim.model;
     victim.notes.push(
       "Foste amaldiçoado pelo Lobo Alfa. És Lobo e conservas o teu poder.",
     );
@@ -597,10 +620,18 @@ export function advance(g, data = {}) {
   }
   if (s === "inquisidor" && ids.length) {
     p.used.inquisidor = true;
-    const hits = ids.filter((id) => wolf(find(g, id))).length;
+    const wolves = inquisitorWolves(g);
+    const hits = ids.filter((id) => wolves.some((q) => q.id === id)).length;
+    g.feedback =
+      hits >= (inquisitorWolves(g).length === 1 ? 1 : 2)
+        ? "Acertaste na acusação. A Aldeia vence ao amanhecer."
+        : "Falhaste a acusação. Foste eliminado.";
+    g.feedbackFor = p.name;
+    p.notes.push(g.feedback);
     p.power =
-      (p.power || 0) + (hits >= (g.initialWolves === 1 ? 1 : 2) ? 30 : -3);
-    if (hits >= (g.initialWolves === 1 ? 1 : 2))
+      (p.power || 0) +
+      (hits >= (inquisitorWolves(g).length === 1 ? 1 : 2) ? 30 : -3);
+    if (hits >= (inquisitorWolves(g).length === 1 ? 1 : 2))
       g.winner = {
         title: "O Inquisidor salvou a aldeia.",
         team: "aldeia",
@@ -641,6 +672,7 @@ export function advance(g, data = {}) {
       const h = holder(g, "herdeira"),
         v = find(g, g.verdict);
       assert(h && !wolf(h) && !h.lover, "A Herdeira não pode usar o poder.");
+      log(g, `${h.name} revelou ser a Herdeira e herdou a carta da vítima.`);
       h.role = v.role;
       h.team = v.team;
       h.used = { ...v.used };
@@ -663,7 +695,10 @@ export function advance(g, data = {}) {
   g.choices = null;
   g.queue.shift();
   if (!g.queue.length && g.phase === "night") dawn(g);
-  else checkEnd(g);
+  else {
+    finishDawnAnnouncements(g);
+    checkEnd(g);
+  }
 }
 export function vote(g, playerId, target) {
   assert(g.phase === "vote", "A votação ainda não está aberta.");
@@ -802,6 +837,22 @@ export function action(g, type, data = {}) {
         ? Date.now() + Math.min(15, Math.max(1, Number(data.minutes))) * 60000
         : null;
       break;
+    case "closeUndecidedPack": {
+      assert(
+        g.phase === "night" && g.queue[0] === "alcateia",
+        "A caçada não está aberta.",
+      );
+      const state = packState(g);
+      assert(
+        !state.locked && !state.consensus,
+        "A alcateia já tem uma decisão. Aguarda a confirmação.",
+      );
+      if (!g.pack || g.pack.round !== g.round) resetPack(g);
+      g.pack.locked = true;
+      g.pack.target = "none";
+      g.pack.closedUndecided = true;
+      break;
+    }
     case "manualPackVote":
     case "manualPackConfirm":
       assert(
@@ -1216,6 +1267,23 @@ function personalTurn(g, turn, p) {
     forceReserve:
       s === "ladrao" && g.reserve.every((id) => role(id).team === "lobos"),
     partner: s === "apaixonados" ? find(g, p.lover)?.name : undefined,
+    ...(s === "cura"
+      ? {
+          information: [
+            "Vítimas dos Lobos: " +
+              (alive(g)
+                .filter((q) => g.bites?.includes(q.id) && !wolf(q))
+                .map((q) => q.name)
+                .join(", ") || "nenhuma") +
+              ".",
+            ...(p.used.cura
+              ? [
+                  "A tua poção curativa já foi usada. Só podes consultar as vítimas.",
+                ]
+              : []),
+          ].join(" "),
+        }
+      : {}),
     submitted: !!turn.submissions[p.id],
     choice: turn.submissions[p.id] || null,
   };

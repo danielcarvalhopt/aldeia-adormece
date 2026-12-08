@@ -39,7 +39,7 @@ npm --ignore-scripts=false run package:azure
 bash scripts/test-azure-package.sh
 ```
 
-A última validação teve **88 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
+A última validação local teve **129 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
 
 O [CI](.github/workflows/ci.yml) corre em Linux nos pushes para `master` e nas pull requests. Compila, testa e produz o artefacto `azure-app` (`aldeia.zip`), retido durante 7 dias; **não publica automaticamente**.
 
@@ -93,7 +93,7 @@ A autorização usa tokens aleatórios distintos para o narrador e cada jogador.
 
 ## Materiais e créditos
 
-As cartas foram recortadas do cartaz fornecido (`AAA_cartaz_90x70.pdf`). As regras seguem `AAA_livro_regras.pdf`; o bloco e a música foram integrados a partir de `AAA_bloco_notas.pdf` e `AAA_banda_sonora.mp3`. Os originais do livro e do bloco estão disponíveis dentro da app.
+As cartas foram recortadas do cartaz fornecido (`AAA_cartaz_90x70.pdf`). As regras seguem `AAA_livro_regras.pdf`; o bloco e a música foram integrados a partir de `AAA_bloco_notas.pdf` e `AAA_banda_sonora.mp3`. Os originais do livro e do bloco estão disponíveis dentro da app. A [auditoria das regras](docs/AUDITORIA-REGRAS.md) documenta as correções verificadas e as interpretações aprovadas pelo utilizador; não pressupor conformidade integral de todas as combinações.
 
 Coordenação e grafismo: André do Estaminé. Banda sonora: João Neves. Os 23 ilustradores e os autores dos jogos de origem estão identificados em [CREDITOS.md](CREDITOS.md), na app e no fecho da apresentação. Esta implementação não altera a autoria dos materiais nem constitui uma edição oficial.
 
