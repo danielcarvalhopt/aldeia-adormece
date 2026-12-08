@@ -1,0 +1,2932 @@
+{
+  "code": "253793",
+  "name": "Terceira partida — temas e eliminações",
+  "phase": "ended",
+  "mode": "normal",
+  "specials": [
+    "vidente",
+    "bruxa",
+    "cacador"
+  ],
+  "deckCounts": {
+    "bruxa": 1,
+    "aldeao": 4,
+    "vidente": 1,
+    "cacador": 1,
+    "lobeco": 2
+  },
+  "round": 3,
+  "revision": 37,
+  "isHost": true,
+  "players": [
+    {
+      "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+      "name": "Alice",
+      "alive": false,
+      "jailed": false,
+      "immune": false,
+      "role": "bruxa",
+      "team": "aldeia",
+      "used": {
+        "cura": true
+      },
+      "death": {
+        "round": 2,
+        "phase": "night",
+        "role": "bruxa",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "alcateia",
+            "actors": [
+              {
+                "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+                "name": "Filipe",
+                "role": "lobeco"
+              },
+              {
+                "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+                "name": "Graça",
+                "role": "lobeco"
+              }
+            ],
+            "caught": false
+          }
+        ]
+      },
+      "powers": [
+        {
+          "id": "cura",
+          "label": "Poção curativa",
+          "status": "Usado",
+          "uses": 1,
+          "lastUse": {
+            "id": "346a2e0f-3522-46c1-b50f-5215a96f08f7",
+            "at": "2026-12-08T02:25:46.497Z",
+            "round": 1,
+            "phase": "night",
+            "kind": "cura",
+            "type": "power",
+            "actors": [
+              {
+                "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+                "name": "Alice",
+                "role": "bruxa",
+                "team": "aldeia"
+              }
+            ],
+            "targets": [
+              {
+                "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+                "name": "Clara",
+                "role": "aldeao",
+                "team": "aldeia"
+              }
+            ],
+            "detail": ""
+          }
+        },
+        {
+          "id": "veneno",
+          "label": "Poção venenosa",
+          "status": "Eliminado",
+          "uses": 0,
+          "lastUse": null
+        }
+      ],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+      "name": "Bruno",
+      "alive": false,
+      "jailed": false,
+      "immune": false,
+      "role": "aldeao",
+      "team": "aldeia",
+      "used": {},
+      "death": {
+        "round": 1,
+        "phase": "day",
+        "role": "aldeao",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "aldeia",
+            "actors": [
+              {
+                "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+                "name": "Alice",
+                "role": "bruxa"
+              },
+              {
+                "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+                "name": "Clara",
+                "role": "aldeao"
+              },
+              {
+                "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+                "name": "Diogo",
+                "role": "vidente"
+              },
+              {
+                "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+                "name": "Eva",
+                "role": "cacador"
+              },
+              {
+                "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+                "name": "Filipe",
+                "role": "lobeco"
+              },
+              {
+                "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+                "name": "Graça",
+                "role": "lobeco"
+              },
+              {
+                "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+                "name": "Hugo",
+                "role": "aldeao"
+              },
+              {
+                "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+                "name": "Inês",
+                "role": "aldeao"
+              }
+            ]
+          }
+        ]
+      },
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+      "name": "Clara",
+      "alive": true,
+      "jailed": false,
+      "immune": false,
+      "role": "aldeao",
+      "team": "aldeia",
+      "used": {},
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+      "name": "Diogo",
+      "alive": false,
+      "jailed": false,
+      "immune": false,
+      "role": "vidente",
+      "team": "aldeia",
+      "used": {},
+      "death": {
+        "round": 3,
+        "phase": "night",
+        "role": "vidente",
+        "team": "aldeia",
+        "causes": [
+          {
+            "kind": "alcateia",
+            "actors": [
+              {
+                "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+                "name": "Graça",
+                "role": "lobeco"
+              }
+            ],
+            "caught": false
+          }
+        ]
+      },
+      "powers": [
+        {
+          "id": "vidente",
+          "label": "Visão da Vidente",
+          "status": "Eliminado",
+          "uses": 2,
+          "lastUse": {
+            "id": "9d8280cc-3136-4db7-8b50-39c91819823b",
+            "at": "2026-12-08T02:30:06.306Z",
+            "round": 2,
+            "phase": "night",
+            "kind": "vidente",
+            "type": "power",
+            "actors": [
+              {
+                "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+                "name": "Diogo",
+                "role": "vidente",
+                "team": "aldeia"
+              }
+            ],
+            "targets": [
+              {
+                "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+                "name": "Filipe",
+                "role": "lobeco",
+                "team": "lobos"
+              }
+            ],
+            "detail": ""
+          }
+        }
+      ],
+      "pending": false,
+      "pendingCauses": [
+        {
+          "kind": "alcateia",
+          "actors": [
+            {
+              "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+              "name": "Graça",
+              "role": "lobeco"
+            }
+          ],
+          "caught": false
+        }
+      ],
+      "notes": [
+        "Clara é Aldeão.",
+        "Filipe é Lobo."
+      ]
+    },
+    {
+      "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+      "name": "Eva",
+      "alive": true,
+      "jailed": false,
+      "immune": false,
+      "role": "cacador",
+      "team": "aldeia",
+      "used": {},
+      "powers": [
+        {
+          "id": "cacador",
+          "label": "Disparo do Caçador",
+          "status": "Disponível",
+          "uses": 0,
+          "lastUse": null
+        }
+      ],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+      "name": "Filipe",
+      "alive": false,
+      "jailed": false,
+      "immune": false,
+      "role": "lobeco",
+      "team": "lobos",
+      "used": {},
+      "death": {
+        "round": 2,
+        "phase": "day",
+        "role": "lobeco",
+        "team": "lobos",
+        "causes": [
+          {
+            "kind": "aldeia",
+            "actors": [
+              {
+                "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+                "name": "Clara",
+                "role": "aldeao"
+              },
+              {
+                "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+                "name": "Diogo",
+                "role": "vidente"
+              },
+              {
+                "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+                "name": "Eva",
+                "role": "cacador"
+              },
+              {
+                "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+                "name": "Graça",
+                "role": "lobeco"
+              },
+              {
+                "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+                "name": "Hugo",
+                "role": "aldeao"
+              },
+              {
+                "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+                "name": "Inês",
+                "role": "aldeao"
+              }
+            ]
+          }
+        ]
+      },
+      "powers": [
+        {
+          "id": "alcateia",
+          "label": "Caçada da alcateia",
+          "status": "Eliminado",
+          "uses": 2,
+          "lastUse": {
+            "id": "6954864f-59c9-4d96-8d7c-1dd55ad1e672",
+            "at": "2026-12-08T02:29:22.308Z",
+            "round": 2,
+            "phase": "night",
+            "kind": "alcateia",
+            "type": "power",
+            "actors": [
+              {
+                "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+                "name": "Filipe",
+                "role": "lobeco",
+                "team": "lobos"
+              },
+              {
+                "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+                "name": "Graça",
+                "role": "lobeco",
+                "team": "lobos"
+              }
+            ],
+            "targets": [
+              {
+                "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+                "name": "Alice",
+                "role": "bruxa",
+                "team": "aldeia"
+              }
+            ],
+            "detail": ""
+          }
+        }
+      ],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+      "name": "Graça",
+      "alive": false,
+      "jailed": false,
+      "immune": false,
+      "role": "lobeco",
+      "team": "lobos",
+      "used": {},
+      "death": {
+        "round": 3,
+        "phase": "day",
+        "role": "lobeco",
+        "team": "lobos",
+        "causes": [
+          {
+            "kind": "aldeia",
+            "actors": [
+              {
+                "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+                "name": "Clara",
+                "role": "aldeao"
+              },
+              {
+                "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+                "name": "Eva",
+                "role": "cacador"
+              },
+              {
+                "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+                "name": "Inês",
+                "role": "aldeao"
+              }
+            ]
+          }
+        ]
+      },
+      "powers": [
+        {
+          "id": "alcateia",
+          "label": "Caçada da alcateia",
+          "status": "Eliminado",
+          "uses": 3,
+          "lastUse": {
+            "id": "77a9fe91-0294-48f2-90b6-574f74acee2e",
+            "at": "2026-12-08T02:32:13.619Z",
+            "round": 3,
+            "phase": "night",
+            "kind": "alcateia",
+            "type": "power",
+            "actors": [
+              {
+                "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+                "name": "Graça",
+                "role": "lobeco",
+                "team": "lobos"
+              }
+            ],
+            "targets": [
+              {
+                "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+                "name": "Diogo",
+                "role": "vidente",
+                "team": "aldeia"
+              }
+            ],
+            "detail": ""
+          }
+        }
+      ],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+      "name": "Hugo",
+      "alive": true,
+      "jailed": false,
+      "immune": false,
+      "role": "aldeao",
+      "team": "aldeia",
+      "used": {},
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    },
+    {
+      "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+      "name": "Inês",
+      "alive": true,
+      "jailed": false,
+      "immune": false,
+      "role": "aldeao",
+      "team": "aldeia",
+      "used": {},
+      "powers": [],
+      "pending": false,
+      "pendingCauses": [],
+      "notes": []
+    }
+  ],
+  "announcedDeaths": [
+    {
+      "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+      "name": "Diogo"
+    },
+    {
+      "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+      "name": "Graça"
+    }
+  ],
+  "badgeElection": null,
+  "pendingTieBreak": null,
+  "log": [
+    {
+      "text": "A aldeia está a salvo.",
+      "round": 3,
+      "phase": "ended"
+    },
+    {
+      "text": "Graça morreu.",
+      "round": 3,
+      "phase": "vote"
+    },
+    {
+      "text": "Diogo morreu.",
+      "round": 3,
+      "phase": "night"
+    },
+    {
+      "text": "A aldeia adormeceu.",
+      "round": 3,
+      "phase": "night"
+    },
+    {
+      "text": "Filipe morreu.",
+      "round": 2,
+      "phase": "vote"
+    },
+    {
+      "text": "Alice morreu.",
+      "round": 2,
+      "phase": "night"
+    },
+    {
+      "text": "A aldeia adormeceu.",
+      "round": 2,
+      "phase": "night"
+    },
+    {
+      "text": "Bruno morreu.",
+      "round": 1,
+      "phase": "vote"
+    },
+    {
+      "text": "A aldeia acordou sem vítimas.",
+      "round": 1,
+      "phase": "night"
+    },
+    {
+      "text": "A primeira noite chegou.",
+      "round": 1,
+      "phase": "night"
+    }
+  ],
+  "winner": {
+    "title": "A aldeia está a salvo.",
+    "team": "aldeia",
+    "ids": [
+      "595aff93-b429-4fce-9f38-5c4ecef4547d",
+      "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+      "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+      "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+      "c0389262-88a1-4c5b-8186-75a7308f70f5",
+      "6f9023dc-9843-443f-b5ff-a9309803a7db",
+      "3821a971-c820-4232-9196-ab47c3dd5924"
+    ]
+  },
+  "voted": true,
+  "tally": {},
+  "voteCount": 5,
+  "tie": null,
+  "runoff": false,
+  "step": null,
+  "events": [
+    {
+      "id": "6fd1f7b6-ca62-4e72-a412-65b06e456dc9",
+      "at": "2026-12-08T02:34:19.006Z",
+      "round": 3,
+      "phase": "vote",
+      "kind": "eliminacao",
+      "type": "death",
+      "actors": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        },
+        {
+          "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+          "name": "Eva",
+          "role": "cacador",
+          "team": "aldeia"
+        },
+        {
+          "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+          "name": "Inês",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "targets": [
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "aldeia"
+    },
+    {
+      "id": "dd47cd2a-4d1f-4e9d-8360-ba385fd3322c",
+      "at": "2026-12-08T02:32:13.728Z",
+      "round": 3,
+      "phase": "night",
+      "kind": "eliminacao",
+      "type": "death",
+      "actors": [
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "targets": [
+        {
+          "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "name": "Diogo",
+          "role": "vidente",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "alcateia"
+    },
+    {
+      "id": "77a9fe91-0294-48f2-90b6-574f74acee2e",
+      "at": "2026-12-08T02:32:13.619Z",
+      "round": 3,
+      "phase": "night",
+      "kind": "alcateia",
+      "type": "power",
+      "actors": [
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "targets": [
+        {
+          "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "name": "Diogo",
+          "role": "vidente",
+          "team": "aldeia"
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "id": "5a42a899-4397-4a52-a3b6-ba9f69ece21b",
+      "at": "2026-12-08T02:31:53.070Z",
+      "round": 2,
+      "phase": "vote",
+      "kind": "eliminacao",
+      "type": "death",
+      "actors": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        },
+        {
+          "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "name": "Diogo",
+          "role": "vidente",
+          "team": "aldeia"
+        },
+        {
+          "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+          "name": "Eva",
+          "role": "cacador",
+          "team": "aldeia"
+        },
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        },
+        {
+          "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+          "name": "Hugo",
+          "role": "aldeao",
+          "team": "aldeia"
+        },
+        {
+          "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+          "name": "Inês",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "aldeia"
+    },
+    {
+      "id": "05745c50-9e7a-4cb8-b51c-9fea0b9bf55c",
+      "at": "2026-12-08T02:30:06.306Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "eliminacao",
+      "type": "death",
+      "actors": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        },
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "targets": [
+        {
+          "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+          "name": "Alice",
+          "role": "bruxa",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "alcateia"
+    },
+    {
+      "id": "9d8280cc-3136-4db7-8b50-39c91819823b",
+      "at": "2026-12-08T02:30:06.306Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "vidente",
+      "type": "power",
+      "actors": [
+        {
+          "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "name": "Diogo",
+          "role": "vidente",
+          "team": "aldeia"
+        }
+      ],
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "id": "6954864f-59c9-4d96-8d7c-1dd55ad1e672",
+      "at": "2026-12-08T02:29:22.308Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "alcateia",
+      "type": "power",
+      "actors": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        },
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "targets": [
+        {
+          "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+          "name": "Alice",
+          "role": "bruxa",
+          "team": "aldeia"
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "id": "d50a4025-e6f4-470b-960c-802271b4e4bd",
+      "at": "2026-12-08T02:28:43.387Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "eliminacao",
+      "type": "death",
+      "actors": [
+        {
+          "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+          "name": "Alice",
+          "role": "bruxa",
+          "team": "aldeia"
+        },
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        },
+        {
+          "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "name": "Diogo",
+          "role": "vidente",
+          "team": "aldeia"
+        },
+        {
+          "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+          "name": "Eva",
+          "role": "cacador",
+          "team": "aldeia"
+        },
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        },
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        },
+        {
+          "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+          "name": "Hugo",
+          "role": "aldeao",
+          "team": "aldeia"
+        },
+        {
+          "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+          "name": "Inês",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "targets": [
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "aldeia"
+    },
+    {
+      "id": "660c78df-7f35-47a2-8773-ba09e0441f31",
+      "at": "2026-12-08T02:25:46.637Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "vidente",
+      "type": "power",
+      "actors": [
+        {
+          "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "name": "Diogo",
+          "role": "vidente",
+          "team": "aldeia"
+        }
+      ],
+      "targets": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "id": "346a2e0f-3522-46c1-b50f-5215a96f08f7",
+      "at": "2026-12-08T02:25:46.497Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "cura",
+      "type": "power",
+      "actors": [
+        {
+          "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+          "name": "Alice",
+          "role": "bruxa",
+          "team": "aldeia"
+        }
+      ],
+      "targets": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "id": "ab6c14fd-a51c-4625-a200-f720e3d28d9c",
+      "at": "2026-12-08T02:25:22.755Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "alcateia",
+      "type": "power",
+      "actors": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        },
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "targets": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": ""
+    }
+  ],
+  "decisionHistory": [
+    {
+      "id": "768467df-8c5c-40df-89c7-015103b7bccd",
+      "sequence": 1,
+      "at": "2026-12-08T02:24:35.945Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "create",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "76109d64-a786-4540-9e94-e85370b92556",
+      "sequence": 2,
+      "at": "2026-12-08T02:24:35.978Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "join",
+      "actor": {
+        "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+        "name": "Alice"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "676e86c2-9380-4762-ae12-dde47c39e873",
+      "sequence": 3,
+      "at": "2026-12-08T02:24:36.012Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "join",
+      "actor": {
+        "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+        "name": "Bruno"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "03057dfa-e215-46f0-9db3-152c2deed73a",
+      "sequence": 4,
+      "at": "2026-12-08T02:24:36.046Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "join",
+      "actor": {
+        "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+        "name": "Clara"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "c9c52b5e-5326-41ce-942b-910797a939bf",
+      "sequence": 5,
+      "at": "2026-12-08T02:24:36.080Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "join",
+      "actor": {
+        "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+        "name": "Diogo"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "3ff03840-2a67-45c1-9a61-cdc16ee211ba",
+      "sequence": 6,
+      "at": "2026-12-08T02:24:36.112Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "join",
+      "actor": {
+        "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+        "name": "Eva"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "677c65d9-c645-4db1-a981-705f7369db5a",
+      "sequence": 7,
+      "at": "2026-12-08T02:24:36.145Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "join",
+      "actor": {
+        "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+        "name": "Filipe"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "93de62fa-6258-4cdc-b398-3f172f1d04ed",
+      "sequence": 8,
+      "at": "2026-12-08T02:24:36.179Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "join",
+      "actor": {
+        "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+        "name": "Graça"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "5d4fb959-3fbc-4ac3-83a9-ecf5ec9fcc7b",
+      "sequence": 9,
+      "at": "2026-12-08T02:24:36.213Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "join",
+      "actor": {
+        "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+        "name": "Hugo"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "7fddb096-9559-43d2-b2cf-33754cfdf05a",
+      "sequence": 10,
+      "at": "2026-12-08T02:24:36.247Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "join",
+      "actor": {
+        "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+        "name": "Inês"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {}
+    },
+    {
+      "id": "757827c9-9157-4ee0-a454-8510eb39e767",
+      "sequence": 11,
+      "at": "2026-12-08T02:24:36.279Z",
+      "round": 0,
+      "phase": "lobby",
+      "kind": "host:configure",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "lobby",
+          "round": 0,
+          "step": null
+        },
+        "mode": "normal",
+        "specials": [
+          "vidente",
+          "bruxa",
+          "cacador"
+        ]
+      }
+    },
+    {
+      "id": "c8ad9df5-6c80-4568-a9c3-10bebe4e455f",
+      "sequence": 12,
+      "at": "2026-12-08T02:24:36.313Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "host:start",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [
+        {
+          "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+          "name": "Alice",
+          "role": "bruxa",
+          "team": "aldeia"
+        },
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        },
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        },
+        {
+          "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "name": "Diogo",
+          "role": "vidente",
+          "team": "aldeia"
+        },
+        {
+          "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+          "name": "Eva",
+          "role": "cacador",
+          "team": "aldeia"
+        },
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        },
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        },
+        {
+          "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+          "name": "Hugo",
+          "role": "aldeao",
+          "team": "aldeia"
+        },
+        {
+          "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+          "name": "Inês",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "lobby",
+          "round": 0,
+          "step": null
+        }
+      }
+    },
+    {
+      "id": "88041ef0-acea-4251-9dd1-b59ab975e8dc",
+      "sequence": 13,
+      "at": "2026-12-08T02:25:22.617Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "packVote",
+      "actor": {
+        "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+        "name": "Filipe",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "target": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+        "version": 1,
+        "locked": false,
+        "confirmations": []
+      }
+    },
+    {
+      "id": "a4b24b7b-2e9a-4d69-a35d-0ebc3c223af5",
+      "sequence": 14,
+      "at": "2026-12-08T02:25:22.652Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "packVote",
+      "actor": {
+        "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+        "name": "Graça",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "target": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+        "version": 2,
+        "locked": false,
+        "confirmations": []
+      }
+    },
+    {
+      "id": "49821548-efc9-4357-9767-4d41e04785d4",
+      "sequence": 15,
+      "at": "2026-12-08T02:25:22.687Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "packConfirm",
+      "actor": {
+        "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+        "name": "Filipe",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "target": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+        "version": 2,
+        "locked": false,
+        "confirmations": [
+          "96d4d0ce-748c-46e9-a8ce-297ecf7545b2"
+        ]
+      }
+    },
+    {
+      "id": "965081f1-4a0b-4c03-a77e-cba0ed83d472",
+      "sequence": 16,
+      "at": "2026-12-08T02:25:22.722Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "packConfirm",
+      "actor": {
+        "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+        "name": "Graça",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "target": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+        "version": 2,
+        "locked": true,
+        "confirmations": [
+          "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "8ac299a0-f2d8-43be-bb00-5addb37858e4"
+        ]
+      }
+    },
+    {
+      "id": "b57f5761-82b3-47d3-8a45-5a27440df9eb",
+      "sequence": 17,
+      "at": "2026-12-08T02:25:22.755Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 1,
+          "step": "alcateia"
+        }
+      }
+    },
+    {
+      "id": "14d15cd1-54c0-430f-806d-a69a8dd5845c",
+      "sequence": 18,
+      "at": "2026-12-08T02:25:46.463Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "powerChoice",
+      "actor": {
+        "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+        "name": "Alice",
+        "role": "bruxa",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "cura",
+      "data": {
+        "targets": [
+          "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a"
+        ],
+        "use": false,
+        "key": "648a3daf-9b3e-4d93-a95d-94feb2ae2000:1:night:cura",
+        "skipped": false
+      }
+    },
+    {
+      "id": "2ead5de8-5392-43ee-bc62-20be18b2cb9c",
+      "sequence": 19,
+      "at": "2026-12-08T02:25:46.497Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 1,
+          "step": "cura"
+        }
+      }
+    },
+    {
+      "id": "c96877ca-cc3d-4c58-b5c0-12a5c3651bb9",
+      "sequence": 20,
+      "at": "2026-12-08T02:25:46.531Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "powerChoice",
+      "actor": {
+        "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+        "name": "Alice",
+        "role": "bruxa",
+        "team": "aldeia"
+      },
+      "targets": [],
+      "detail": "veneno",
+      "data": {
+        "targets": [],
+        "use": false,
+        "key": "18f17e91-ec86-4ae3-99d7-fdfc7ff2e2c7:1:night:veneno",
+        "skipped": true
+      }
+    },
+    {
+      "id": "ea0ff5ec-a7d3-4ad8-b250-e3b77234de4e",
+      "sequence": 21,
+      "at": "2026-12-08T02:25:46.570Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 1,
+          "step": "veneno"
+        }
+      }
+    },
+    {
+      "id": "166d61da-01b4-4ae6-b193-55368b65679a",
+      "sequence": 22,
+      "at": "2026-12-08T02:25:46.604Z",
+      "round": 1,
+      "phase": "night",
+      "kind": "powerChoice",
+      "actor": {
+        "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+        "name": "Diogo",
+        "role": "vidente",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+          "name": "Clara",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "vidente",
+      "data": {
+        "targets": [
+          "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a"
+        ],
+        "use": false,
+        "key": "b0d7b3eb-3cad-4247-8b2f-d937a3ee0b79:1:night:vidente",
+        "skipped": false
+      }
+    },
+    {
+      "id": "d6e6d6b7-80ba-461d-aa18-0b35dc2a5372",
+      "sequence": 23,
+      "at": "2026-12-08T02:25:46.637Z",
+      "round": 1,
+      "phase": "day",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 1,
+          "step": "vidente"
+        }
+      }
+    },
+    {
+      "id": "c503e897-e300-4a41-a823-b9f1aa98a250",
+      "sequence": 24,
+      "at": "2026-12-08T02:28:43.059Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "host:openVote",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "day",
+          "round": 1,
+          "step": null
+        }
+      }
+    },
+    {
+      "id": "a30b4010-83bc-4f40-a049-859fa5114273",
+      "sequence": 25,
+      "at": "2026-12-08T02:28:43.094Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+        "name": "Alice",
+        "role": "bruxa",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "cae1a60e-17dc-4c2a-8051-6f73364c9e8d",
+      "sequence": 26,
+      "at": "2026-12-08T02:28:43.127Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+        "name": "Bruno",
+        "role": "aldeao",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "51d94c09-c093-4cb8-91fd-bce5f753e476",
+      "sequence": 27,
+      "at": "2026-12-08T02:28:43.160Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+        "name": "Clara",
+        "role": "aldeao",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "1d93962c-9029-4d6a-92a2-02668065cca7",
+      "sequence": 28,
+      "at": "2026-12-08T02:28:43.193Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+        "name": "Diogo",
+        "role": "vidente",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "11ae6b91-d489-4447-91c0-a7b4f02f90b6",
+      "sequence": 29,
+      "at": "2026-12-08T02:28:43.224Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+        "name": "Eva",
+        "role": "cacador",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "ec893675-d718-4f69-876a-aff5ac590947",
+      "sequence": 30,
+      "at": "2026-12-08T02:28:43.257Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+        "name": "Filipe",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "df0ec1da-a4ed-4ec7-a887-95b0817f6db3",
+      "sequence": 31,
+      "at": "2026-12-08T02:28:43.288Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+        "name": "Graça",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "c704d1b1-a58a-4aa3-8e15-0c333fbc6ba4",
+      "sequence": 32,
+      "at": "2026-12-08T02:28:43.321Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+        "name": "Hugo",
+        "role": "aldeao",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "fd269a10-e338-4669-aeb9-44876dcf6259",
+      "sequence": 33,
+      "at": "2026-12-08T02:28:43.352Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+        "name": "Inês",
+        "role": "aldeao",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "c72d7cf2-b666-4b3a-981e-e83878953dc8",
+      "sequence": 34,
+      "at": "2026-12-08T02:28:43.387Z",
+      "round": 1,
+      "phase": "vote",
+      "kind": "voteResult",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [
+        {
+          "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "name": "Bruno",
+          "role": "aldeao",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "tally": {
+          "4384daee-d866-4dfd-aa87-c4c25f488e9f": 8,
+          "96d4d0ce-748c-46e9-a8ce-297ecf7545b2": 1
+        },
+        "votes": {
+          "595aff93-b429-4fce-9f38-5c4ecef4547d": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "4384daee-d866-4dfd-aa87-c4c25f488e9f": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "db73e555-7e27-4a7a-a40b-737a7d8e0e41": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "c0389262-88a1-4c5b-8186-75a7308f70f5": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "96d4d0ce-748c-46e9-a8ce-297ecf7545b2": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "8ac299a0-f2d8-43be-bb00-5addb37858e4": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "6f9023dc-9843-443f-b5ff-a9309803a7db": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+          "3821a971-c820-4232-9196-ab47c3dd5924": "4384daee-d866-4dfd-aa87-c4c25f488e9f"
+        },
+        "runoff": false
+      }
+    },
+    {
+      "id": "aecf5a02-24d7-4d97-8e9f-6e7cb06e0d56",
+      "sequence": 35,
+      "at": "2026-12-08T02:28:43.387Z",
+      "round": 1,
+      "phase": "day",
+      "kind": "host:closeVote",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "vote",
+          "round": 1,
+          "step": null
+        }
+      }
+    },
+    {
+      "id": "2c2c35e4-c535-4ca8-a288-183f7b76db3f",
+      "sequence": 36,
+      "at": "2026-12-08T02:29:22.128Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "host:nextNight",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "day",
+          "round": 1,
+          "step": null
+        }
+      }
+    },
+    {
+      "id": "360a4c15-b0c3-4e90-937d-3bc26bb17b6e",
+      "sequence": 37,
+      "at": "2026-12-08T02:29:22.164Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "packVote",
+      "actor": {
+        "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+        "name": "Filipe",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+          "name": "Alice",
+          "role": "bruxa",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "target": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+        "version": 1,
+        "locked": false,
+        "confirmations": []
+      }
+    },
+    {
+      "id": "15ee29bc-13f2-4321-ad5e-be6bfd71c93a",
+      "sequence": 38,
+      "at": "2026-12-08T02:29:22.198Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "packVote",
+      "actor": {
+        "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+        "name": "Graça",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+          "name": "Alice",
+          "role": "bruxa",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "target": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+        "version": 2,
+        "locked": false,
+        "confirmations": []
+      }
+    },
+    {
+      "id": "acac7ed6-f090-4f87-ae02-1ad3ab9f8b39",
+      "sequence": 39,
+      "at": "2026-12-08T02:29:22.236Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "packConfirm",
+      "actor": {
+        "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+        "name": "Filipe",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+          "name": "Alice",
+          "role": "bruxa",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "target": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+        "version": 2,
+        "locked": false,
+        "confirmations": [
+          "96d4d0ce-748c-46e9-a8ce-297ecf7545b2"
+        ]
+      }
+    },
+    {
+      "id": "03a00ce2-76e9-46f2-8e42-ddf1060f2e23",
+      "sequence": 40,
+      "at": "2026-12-08T02:29:22.273Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "packConfirm",
+      "actor": {
+        "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+        "name": "Graça",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+          "name": "Alice",
+          "role": "bruxa",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "target": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+        "version": 2,
+        "locked": true,
+        "confirmations": [
+          "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "8ac299a0-f2d8-43be-bb00-5addb37858e4"
+        ]
+      }
+    },
+    {
+      "id": "c0c4d0b6-4625-46a1-b5f3-802deabba8d7",
+      "sequence": 41,
+      "at": "2026-12-08T02:29:22.308Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 2,
+          "step": "alcateia"
+        }
+      }
+    },
+    {
+      "id": "2e097a32-25d8-4b02-8acc-4bc57c556f31",
+      "sequence": 42,
+      "at": "2026-12-08T02:29:32.608Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 2,
+          "step": "cura"
+        }
+      }
+    },
+    {
+      "id": "8a7947cd-2d3c-4def-9fac-c4320960c4a6",
+      "sequence": 43,
+      "at": "2026-12-08T02:30:06.205Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "powerChoice",
+      "actor": {
+        "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+        "name": "Alice",
+        "role": "bruxa",
+        "team": "aldeia"
+      },
+      "targets": [],
+      "detail": "veneno",
+      "data": {
+        "targets": [],
+        "use": false,
+        "key": "f1babb19-97a5-475a-8dc9-c3c63a2010c2:2:night:veneno",
+        "skipped": true
+      }
+    },
+    {
+      "id": "79e7ebcb-16c6-4df9-a3af-c0236260c5fd",
+      "sequence": 44,
+      "at": "2026-12-08T02:30:06.239Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 2,
+          "step": "veneno"
+        }
+      }
+    },
+    {
+      "id": "9bd99d6a-234b-486a-9ccb-0b00706abe7a",
+      "sequence": 45,
+      "at": "2026-12-08T02:30:06.273Z",
+      "round": 2,
+      "phase": "night",
+      "kind": "powerChoice",
+      "actor": {
+        "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+        "name": "Diogo",
+        "role": "vidente",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "vidente",
+      "data": {
+        "targets": [
+          "96d4d0ce-748c-46e9-a8ce-297ecf7545b2"
+        ],
+        "use": false,
+        "key": "05220c44-0e50-4497-a284-31e1b2740653:2:night:vidente",
+        "skipped": false
+      }
+    },
+    {
+      "id": "19f4da0e-cb12-4bb0-a899-47e36f951cd0",
+      "sequence": 46,
+      "at": "2026-12-08T02:30:06.306Z",
+      "round": 2,
+      "phase": "day",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 2,
+          "step": "vidente"
+        }
+      }
+    },
+    {
+      "id": "f5e46cd4-489f-48e6-87d6-f4c1f555e9fa",
+      "sequence": 47,
+      "at": "2026-12-08T02:31:52.803Z",
+      "round": 2,
+      "phase": "vote",
+      "kind": "host:openVote",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "day",
+          "round": 2,
+          "step": null
+        }
+      }
+    },
+    {
+      "id": "963862f8-ec4b-43f2-bde4-5a4794b0e00b",
+      "sequence": 48,
+      "at": "2026-12-08T02:31:52.838Z",
+      "round": 2,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+        "name": "Clara",
+        "role": "aldeao",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "f2202fe7-7872-44d8-8ea3-f26a780cf1ea",
+      "sequence": 49,
+      "at": "2026-12-08T02:31:52.869Z",
+      "round": 2,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+        "name": "Diogo",
+        "role": "vidente",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "6c22f660-a6f5-444c-9171-dd2b87ff6022",
+      "sequence": 50,
+      "at": "2026-12-08T02:31:52.903Z",
+      "round": 2,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+        "name": "Eva",
+        "role": "cacador",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "c73eaf40-e305-4aa1-8f55-6e0a4664a314",
+      "sequence": 51,
+      "at": "2026-12-08T02:31:52.936Z",
+      "round": 2,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+        "name": "Filipe",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "name": "Diogo",
+          "role": "vidente",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "1034193e-34f6-410c-a1fd-675f1c35b1af",
+      "sequence": 52,
+      "at": "2026-12-08T02:31:52.967Z",
+      "round": 2,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+        "name": "Graça",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "bb58fc75-352a-492c-9817-b289b532f948",
+      "sequence": 53,
+      "at": "2026-12-08T02:31:52.999Z",
+      "round": 2,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+        "name": "Hugo",
+        "role": "aldeao",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "f325cb84-05a2-4305-a6dc-f381b27938d6",
+      "sequence": 54,
+      "at": "2026-12-08T02:31:53.031Z",
+      "round": 2,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+        "name": "Inês",
+        "role": "aldeao",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "716539b0-39a0-4d84-aa2d-e6b4a68c1992",
+      "sequence": 55,
+      "at": "2026-12-08T02:31:53.069Z",
+      "round": 2,
+      "phase": "vote",
+      "kind": "voteResult",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [
+        {
+          "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "name": "Filipe",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "tally": {
+          "96d4d0ce-748c-46e9-a8ce-297ecf7545b2": 6,
+          "db73e555-7e27-4a7a-a40b-737a7d8e0e41": 1
+        },
+        "votes": {
+          "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "db73e555-7e27-4a7a-a40b-737a7d8e0e41": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "c0389262-88a1-4c5b-8186-75a7308f70f5": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "96d4d0ce-748c-46e9-a8ce-297ecf7545b2": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "8ac299a0-f2d8-43be-bb00-5addb37858e4": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "6f9023dc-9843-443f-b5ff-a9309803a7db": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+          "3821a971-c820-4232-9196-ab47c3dd5924": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2"
+        },
+        "runoff": false
+      }
+    },
+    {
+      "id": "e2ad2d4d-e16b-486b-bcf3-6f81ad77a962",
+      "sequence": 56,
+      "at": "2026-12-08T02:31:53.070Z",
+      "round": 2,
+      "phase": "day",
+      "kind": "host:closeVote",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "vote",
+          "round": 2,
+          "step": null
+        }
+      }
+    },
+    {
+      "id": "a95bd82a-be9a-427a-8efd-e95e9ab1f467",
+      "sequence": 57,
+      "at": "2026-12-08T02:31:53.104Z",
+      "round": 3,
+      "phase": "night",
+      "kind": "host:nextNight",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "day",
+          "round": 2,
+          "step": null
+        }
+      }
+    },
+    {
+      "id": "2e362d3b-536b-49e1-aee5-93661c285f36",
+      "sequence": 58,
+      "at": "2026-12-08T02:32:13.550Z",
+      "round": 3,
+      "phase": "night",
+      "kind": "packVote",
+      "actor": {
+        "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+        "name": "Graça",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "name": "Diogo",
+          "role": "vidente",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "target": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+        "version": 1,
+        "locked": false,
+        "confirmations": []
+      }
+    },
+    {
+      "id": "460645d9-2211-4d7c-ac60-fef123a47d66",
+      "sequence": 59,
+      "at": "2026-12-08T02:32:13.584Z",
+      "round": 3,
+      "phase": "night",
+      "kind": "packConfirm",
+      "actor": {
+        "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+        "name": "Graça",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+          "name": "Diogo",
+          "role": "vidente",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "target": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+        "version": 1,
+        "locked": true,
+        "confirmations": [
+          "8ac299a0-f2d8-43be-bb00-5addb37858e4"
+        ]
+      }
+    },
+    {
+      "id": "08faf1cf-7dac-4639-a623-1892c70c6de3",
+      "sequence": 60,
+      "at": "2026-12-08T02:32:13.619Z",
+      "round": 3,
+      "phase": "night",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 3,
+          "step": "alcateia"
+        }
+      }
+    },
+    {
+      "id": "41162011-7031-4756-b886-e10e49a892d4",
+      "sequence": 61,
+      "at": "2026-12-08T02:32:13.656Z",
+      "round": 3,
+      "phase": "night",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 3,
+          "step": "cura"
+        }
+      }
+    },
+    {
+      "id": "cdb20104-0c7a-49eb-b78d-e62bf8845788",
+      "sequence": 62,
+      "at": "2026-12-08T02:32:13.689Z",
+      "round": 3,
+      "phase": "night",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 3,
+          "step": "veneno"
+        }
+      }
+    },
+    {
+      "id": "e3b2fc76-96bd-444b-ac4f-9e6fe6446fac",
+      "sequence": 63,
+      "at": "2026-12-08T02:32:13.728Z",
+      "round": 3,
+      "phase": "day",
+      "kind": "host:advance",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "night",
+          "round": 3,
+          "step": "vidente"
+        }
+      }
+    },
+    {
+      "id": "66355f4a-b75c-4e97-aa55-8947747a6acd",
+      "sequence": 64,
+      "at": "2026-12-08T02:34:18.802Z",
+      "round": 3,
+      "phase": "vote",
+      "kind": "host:openVote",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "day",
+          "round": 3,
+          "step": null
+        }
+      }
+    },
+    {
+      "id": "7dc07727-4729-42c0-aa9c-4453f092f32f",
+      "sequence": 65,
+      "at": "2026-12-08T02:34:18.835Z",
+      "round": 3,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+        "name": "Clara",
+        "role": "aldeao",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "d606ce72-2634-4b76-a819-0290bb3b8002",
+      "sequence": 66,
+      "at": "2026-12-08T02:34:18.868Z",
+      "round": 3,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+        "name": "Eva",
+        "role": "cacador",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "ea810eb5-d6d0-4c75-bcca-2bde4d4a3cf8",
+      "sequence": 67,
+      "at": "2026-12-08T02:34:18.901Z",
+      "round": 3,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+        "name": "Graça",
+        "role": "lobeco",
+        "team": "lobos"
+      },
+      "targets": [
+        {
+          "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+          "name": "Eva",
+          "role": "cacador",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "a90a56e3-08e2-45c4-ac0a-59e71959a6e2",
+      "sequence": 68,
+      "at": "2026-12-08T02:34:18.934Z",
+      "round": 3,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+        "name": "Hugo",
+        "role": "aldeao",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+          "name": "Eva",
+          "role": "cacador",
+          "team": "aldeia"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "7ca5fcc3-efc8-426f-bb78-9a5d40cf3e57",
+      "sequence": 69,
+      "at": "2026-12-08T02:34:18.967Z",
+      "round": 3,
+      "phase": "vote",
+      "kind": "vote",
+      "actor": {
+        "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+        "name": "Inês",
+        "role": "aldeao",
+        "team": "aldeia"
+      },
+      "targets": [
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "previous": null,
+        "weight": 1,
+        "runoff": false
+      }
+    },
+    {
+      "id": "65f025fa-9deb-480f-9233-a6e236a36394",
+      "sequence": 70,
+      "at": "2026-12-08T02:34:19.006Z",
+      "round": 3,
+      "phase": "vote",
+      "kind": "voteResult",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [
+        {
+          "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "name": "Graça",
+          "role": "lobeco",
+          "team": "lobos"
+        }
+      ],
+      "detail": "",
+      "data": {
+        "tally": {
+          "8ac299a0-f2d8-43be-bb00-5addb37858e4": 3,
+          "c0389262-88a1-4c5b-8186-75a7308f70f5": 2
+        },
+        "votes": {
+          "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "c0389262-88a1-4c5b-8186-75a7308f70f5": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+          "8ac299a0-f2d8-43be-bb00-5addb37858e4": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+          "6f9023dc-9843-443f-b5ff-a9309803a7db": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+          "3821a971-c820-4232-9196-ab47c3dd5924": "8ac299a0-f2d8-43be-bb00-5addb37858e4"
+        },
+        "runoff": false
+      }
+    },
+    {
+      "id": "450c9233-69ca-45fd-bb60-b9818769364c",
+      "sequence": 71,
+      "at": "2026-12-08T02:34:19.007Z",
+      "round": 3,
+      "phase": "ended",
+      "kind": "host:closeVote",
+      "actor": {
+        "name": "Narrador"
+      },
+      "targets": [],
+      "detail": "",
+      "data": {
+        "before": {
+          "phase": "vote",
+          "round": 3,
+          "step": null
+        }
+      }
+    }
+  ],
+  "historyComplete": true,
+  "historyStartedAt": "2026-12-08T02:24:35.945Z",
+  "nightPlan": [
+    {
+      "id": "alcateia",
+      "title": "A alcateia acorda."
+    },
+    {
+      "id": "cura",
+      "title": "A Bruxa acorda."
+    },
+    {
+      "id": "veneno",
+      "title": "A Bruxa prepara a sua poção."
+    },
+    {
+      "id": "vidente",
+      "title": "A Vidente acorda."
+    }
+  ],
+  "feedback": null,
+  "feedbackFor": null,
+  "votes": {
+    "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+    "c0389262-88a1-4c5b-8186-75a7308f70f5": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+    "8ac299a0-f2d8-43be-bb00-5addb37858e4": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+    "6f9023dc-9843-443f-b5ff-a9309803a7db": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+    "3821a971-c820-4232-9196-ab47c3dd5924": "8ac299a0-f2d8-43be-bb00-5addb37858e4"
+  },
+  "verdict": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+  "hostNote": "",
+  "privatePlayers": [
+    {
+      "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+      "notes": [],
+      "used": {
+        "cura": true
+      }
+    },
+    {
+      "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+      "notes": [],
+      "used": {}
+    },
+    {
+      "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+      "notes": [],
+      "used": {}
+    },
+    {
+      "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+      "notes": [
+        "Clara é Aldeão.",
+        "Filipe é Lobo."
+      ],
+      "used": {}
+    },
+    {
+      "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+      "notes": [],
+      "used": {}
+    },
+    {
+      "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+      "notes": [],
+      "used": {}
+    },
+    {
+      "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+      "notes": [],
+      "used": {}
+    },
+    {
+      "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+      "notes": [],
+      "used": {}
+    },
+    {
+      "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+      "notes": [],
+      "used": {}
+    }
+  ],
+  "endingDeaths": [
+    {
+      "name": "Diogo",
+      "causes": [
+        {
+          "kind": "alcateia",
+          "actors": [
+            {
+              "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+              "name": "Graça",
+              "role": "lobeco"
+            }
+          ],
+          "caught": false
+        }
+      ]
+    },
+    {
+      "name": "Graça",
+      "causes": [
+        {
+          "kind": "aldeia",
+          "actors": [
+            {
+              "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+              "name": "Clara",
+              "role": "aldeao"
+            },
+            {
+              "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+              "name": "Eva",
+              "role": "cacador"
+            },
+            {
+              "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+              "name": "Inês",
+              "role": "aldeao"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "id": "595aff93-b429-4fce-9f38-5c4ecef4547d",
+      "team": 2,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 2
+    },
+    {
+      "id": "4384daee-d866-4dfd-aa87-c4c25f488e9f",
+      "team": 2,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 2
+    },
+    {
+      "id": "7dc3d223-3e6c-4e77-977c-fba8d6bc6d4a",
+      "team": 2,
+      "survival": 1,
+      "power": 0,
+      "couple": 0,
+      "total": 3
+    },
+    {
+      "id": "db73e555-7e27-4a7a-a40b-737a7d8e0e41",
+      "team": 2,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 2
+    },
+    {
+      "id": "c0389262-88a1-4c5b-8186-75a7308f70f5",
+      "team": 2,
+      "survival": 1,
+      "power": 0,
+      "couple": 0,
+      "total": 3
+    },
+    {
+      "id": "96d4d0ce-748c-46e9-a8ce-297ecf7545b2",
+      "team": 0,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 0
+    },
+    {
+      "id": "8ac299a0-f2d8-43be-bb00-5addb37858e4",
+      "team": 0,
+      "survival": 0,
+      "power": 0,
+      "couple": 0,
+      "total": 0
+    },
+    {
+      "id": "6f9023dc-9843-443f-b5ff-a9309803a7db",
+      "team": 2,
+      "survival": 1,
+      "power": 0,
+      "couple": 0,
+      "total": 3
+    },
+    {
+      "id": "3821a971-c820-4232-9196-ab47c3dd5924",
+      "team": 2,
+      "survival": 1,
+      "power": 0,
+      "couple": 0,
+      "total": 3
+    }
+  ],
+  "inviteBase": "http://192.168.1.214:3018"
+}

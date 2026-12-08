@@ -106,7 +106,8 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
       <span className="eyebrow">É a tua vez</span>
       <h2>{action.title}</h2>
       <p>
-        {help[action.id] ||
+        {action.information ||
+          help[action.id] ||
           (action.kind === "ack"
             ? "Consulta a tua carta e confirma que compreendeste o teu papel."
             : `Escolhe ${action.count} ${action.count === 1 ? "pessoa" : "pessoas"}, ou passa se não quiseres usar o poder.`)}

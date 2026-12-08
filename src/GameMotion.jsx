@@ -1,46 +1,38 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Moon, Sun, Vote, Sparkles } from "lucide-react";
 
+import { phasePresentation } from "./phase-presentation.js";
+
 // Only public phase information belongs in this transient announcement.
 export function PhaseMoment({ state }) {
   const previous = useRef(null);
   const [moment, setMoment] = useState(null);
+  const presentation = phasePresentation(state);
+  const transition = state
+    ? `${state.code}:${state.round}:${presentation?.key || "lobby"}`
+    : null;
+  const latest = useRef(presentation);
+  latest.current = presentation;
   useEffect(() => {
-    const next = state ? `${state.code}:${state.phase}:${state.round}` : null;
     const before = previous.current;
-    previous.current = next;
-    if (!before || !next || before === next || state.phase === "lobby") return;
-    if (before.split(":")[0] !== state.code) return;
-    const info =
-      state.phase === "night"
-        ? {
-            title: "A aldeia adormece.",
-            detail: `Noite ${state.round} · Guardem os vossos segredos.`,
-            Icon: Moon,
-          }
-        : state.phase === "day"
-          ? {
-              title: "A aldeia acorda.",
-              detail: `Dia ${state.round} · Todos têm uma história.`,
-              Icon: Sun,
-            }
-          : state.phase === "vote"
-            ? {
-                title: "A aldeia decide.",
-                detail: "Cada voto pode mudar a história.",
-                Icon: Vote,
-              }
-            : state.phase === "ended"
-              ? {
-                  title: "Os segredos vêm à luz.",
-                  detail: "A história chegou ao fim.",
-                  Icon: Sparkles,
-                }
-              : null;
-    setMoment(info ? { ...info, id: next } : null);
+    previous.current = transition;
+    setMoment(null);
+    if (
+      !before ||
+      !transition ||
+      !latest.current ||
+      before.split(":")[0] !== transition.split(":")[0]
+    )
+      return;
+    const info = latest.current;
+    setMoment({
+      ...info,
+      id: transition,
+      Icon: { night: Moon, day: Sun, vote: Vote, end: Sparkles }[info.icon],
+    });
     const timer = setTimeout(() => setMoment(null), 2400);
     return () => clearTimeout(timer);
-  }, [state?.code, state?.phase, state?.round]);
+  }, [transition]);
   if (!moment) return null;
   const Icon = moment.Icon;
   return (

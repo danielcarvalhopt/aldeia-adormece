@@ -1,0 +1,131 @@
+<div id="visceral-claws" class="viz-dotted-background">
+ <div class="blood-stage" aria-label="Ataque cruzado surreal">
+  <div class="blood-heading"><span>ATAQUE CRUZADO</span><h3>Um rasgão na realidade.</h3></div>
+  <canvas width="780" height="850" role="img" aria-label="Dois golpes cruzados muito rápidos, com garras negras alongadas, rasgões irregulares e sangue a salpicar e escorrer da carta de Alice."></canvas>
+  <div class="blood-controls"><button type="button" data-play>Ver ataque</button><button type="button" data-slow>Câmara lenta</button></div>
+  <span class="blood-status" aria-live="polite">Dois golpes · 0,4 segundos</span>
+ </div>
+</div>
+<style>
+#visceral-claws .blood-stage{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 10px 16px;color:light-dark(#27161f,#f7e5e3);text-align:center;font:400 14px/1.5 system-ui,sans-serif}
+#visceral-claws .blood-heading span{font:500 11px/1.4 system-ui,sans-serif;letter-spacing:.22em;color:light-dark(#894352,#c38896)}
+#visceral-claws h3{margin:8px 0 0;font:400 25px/1.2 Georgia,serif}
+#visceral-claws canvas{width:390px;max-width:100%;height:auto;display:block}
+#visceral-claws .blood-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#visceral-claws button{border:1px solid light-dark(#c5a7ae,#68323f);border-radius:8px;padding:11px 18px;background:light-dark(#f4e7e9,#24121b);color:light-dark(#542636,#e4bbc5);font:500 13px/1.4 system-ui,sans-serif;cursor:pointer}
+#visceral-claws button[data-play]{background:#8e0b2b;color:#ffeded;border-color:#ad2445}
+#visceral-claws button:focus-visible{outline:3px solid #bf7891;outline-offset:3px}
+#visceral-claws .blood-status{min-height:21px;color:light-dark(#76525e,#bb919e);font:400 12px/1.5 system-ui,sans-serif}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('visceral-claws'),canvas=root.querySelector('canvas'),c=canvas.getContext('2d');
+ const play=root.querySelector('[data-play]'),slow=root.querySelector('[data-slow]'),status=root.querySelector('.blood-status');
+ const clamp=x=>Math.min(1,Math.max(0,x));const ease=x=>1-(1-clamp(x))**3;
+ let seed=81473;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+ const settings={blood:1.35};
+ const cuts=[];
+ for(let group=0;group<2;group++)for(let finger=0;finger<3;finger++){
+  const off=(finger-1)*43;
+  const a={x:group?574+off:182+off,y:206+Math.abs(off)*.22};
+  const b={x:group?238+off:558+off,y:565-Math.abs(off)*.1};
+  const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),normal={x:-dy/len,y:dx/len};
+  const rough=Array.from({length:45},()=>.55+rand()*.75);
+  cuts.push({group,finger,a,b,dx,dy,len,normal,rough,begin:group?.26:.07,width:15+rand()*8});
+ }
+ const splashes=Array.from({length:185},()=>{
+  const cut=cuts[Math.floor(rand()*cuts.length)],along=.12+rand()*.8,angle=rand()*Math.PI*2,speed=30+rand()*230;
+  return{cut,along,x:cut.a.x+cut.dx*along,y:cut.a.y+cut.dy*along,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-35,r:rand()<.15?5+rand()*12:1.1+rand()*4.4,lag:rand()*.1,shape:Array.from({length:12},()=>.45+rand()*.7),shade:Math.floor(rand()*4)};
+ });
+ const drips=Array.from({length:26},(_,i)=>{
+  const cut=cuts[i%6],along=.15+rand()*.76;
+  return{x:cut.a.x+cut.dx*along,y:cut.a.y+cut.dy*along,length:65+rand()*225,width:2+rand()*5,delay:.42+rand()*.7,bend:(rand()-.5)*17};
+ });
+ const grain=Array.from({length:1800},()=>({x:174+rand()*432,y:87+rand()*640,a:rand()*.13}));
+ function roundCard(){c.beginPath();c.roundRect(174,87,432,640,17);}
+ function streak(cut,p,color,mult=1){
+  if(p<=0)return;const steps=44;const end=Math.min(steps,Math.max(1,Math.ceil(p*steps)));c.beginPath();
+  for(let side=0;side<2;side++)for(let j=0;j<=end;j++){
+   const i=side?end-j:j,u=Math.min(p,i/steps),taper=Math.pow(Math.sin(Math.PI*u),.7);
+   const width=cut.width*mult*taper*cut.rough[i]*(side?-1:1);
+   const warp=Math.sin(u*9+cut.finger)*7;
+   const x=cut.a.x+cut.dx*u+cut.normal.x*(width+warp),y=cut.a.y+cut.dy*u+cut.normal.y*(width+warp);
+   if(side===0&&j===0)c.moveTo(x,y);else c.lineTo(x,y);
+  }c.closePath();c.fillStyle=color;c.fill();
+ }
+ function blade(x,y,angle,scale,alpha){
+  c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);c.globalAlpha=alpha;
+  // A barbed, armoured silhouette ending in three hooked obsidian talons.
+  const palm=c.createLinearGradient(-75,-230,60,20);
+  palm.addColorStop(0,'#05030a00');palm.addColorStop(.3,'#09060f');palm.addColorStop(.7,'#28121f');palm.addColorStop(1,'#08060c');
+  c.fillStyle=palm;c.beginPath();c.moveTo(-58,-270);c.lineTo(49,-246);c.lineTo(55,-174);c.lineTo(88,-198);c.lineTo(70,-139);c.lineTo(107,-153);c.lineTo(78,-96);c.lineTo(100,-104);c.lineTo(76,-40);c.bezierCurveTo(38,0,-33,6,-71,-38);c.lineTo(-94,-77);c.lineTo(-122,-128);c.lineTo(-82,-110);c.lineTo(-106,-174);c.lineTo(-67,-150);c.closePath();c.fill();
+  for(let i=0;i<3;i++){
+   c.save();c.translate((i-1)*51,i===1?18:-7);c.rotate((i-1)*-.1);
+   // Uneven ridged knuckles, with backward-facing spikes.
+   const armour=c.createLinearGradient(-26,-134,27,-23);
+   armour.addColorStop(0,'#111019');armour.addColorStop(.45,'#48323d');armour.addColorStop(.57,'#130c15');armour.addColorStop(.82,'#34202c');armour.addColorStop(1,'#0b0710');
+   c.fillStyle=armour;c.strokeStyle='#78424e';c.lineWidth=.8;
+   c.beginPath();c.moveTo(-21,-137);c.lineTo(5,-121);c.lineTo(22,-157);c.lineTo(28,-98);c.lineTo(40,-113);c.lineTo(32,-63);c.lineTo(42,-76);c.lineTo(30,-19);c.quadraticCurveTo(9,4,-24,-23);c.lineTo(-38,-62);c.lineTo(-25,-62);c.lineTo(-46,-106);c.lineTo(-27,-94);c.closePath();c.fill();c.stroke();
+   // The hook is broad at its root, chipped on its inner edge and needle-sharp at the tip.
+   const horn=c.createLinearGradient(-32,-32,39,130);
+   horn.addColorStop(0,'#220d19');horn.addColorStop(.28,'#09090f');horn.addColorStop(.53,'#55414c');horn.addColorStop(.62,'#b4a0a0');horn.addColorStop(.72,'#20131f');horn.addColorStop(.9,'#4b081e');horn.addColorStop(1,'#e52b4a');
+   c.fillStyle=horn;c.beginPath();c.moveTo(-25,-34);c.bezierCurveTo(29,-60,69,-1,48,66);c.bezierCurveTo(38,103,2,140,-38,167);c.bezierCurveTo(-13,130,7,102,9,72);c.lineTo(-3,80);c.lineTo(5,53);c.lineTo(-9,61);c.lineTo(-4,37);c.lineTo(-17,43);c.lineTo(-12,18);c.bezierCurveTo(-22,0,-39,-6,-25,-34);c.closePath();c.fill();
+   c.strokeStyle='#e1c1ba';c.lineWidth=1.25;c.beginPath();c.moveTo(7,-31);c.bezierCurveTo(59,-8,61,74,17,119);c.lineTo(-38,167);c.stroke();
+   c.strokeStyle='#760d2d';c.lineWidth=3;c.beginPath();c.moveTo(-12,-92);c.lineTo(2,-67);c.lineTo(-6,-48);c.lineTo(10,-25);c.lineTo(2,-7);c.lineTo(21,23);c.lineTo(14,48);c.stroke();
+   c.strokeStyle='#ec304b';c.lineWidth=.8;c.beginPath();c.moveTo(-12,-92);c.lineTo(2,-67);c.lineTo(-6,-48);c.lineTo(10,-25);c.stroke();
+   // Wet red staining at the cutting edge.
+   c.fillStyle='#a10a2bbd';c.beginPath();c.moveTo(36,88);c.bezierCurveTo(14,122,-9,148,-38,167);c.bezierCurveTo(-6,126,5,109,10,93);c.lineTo(19,105);c.lineTo(25,84);c.closePath();c.fill();
+   c.restore();
+  }
+  c.restore();
+ }
+ function splat(p,t){
+  const dt=t-p.cut.begin-.05-p.lag;if(dt<0)return;
+  const travel=ease(dt/.24),x=p.x+p.vx*travel,y=p.y+p.vy*travel+Math.max(0,dt-.22)*6;
+  const r=p.r*settings.blood*Math.min(1,dt*30);
+  const shades=['#860421','#a80a2c','#67091e','#bd1236'];
+  c.save();c.translate(x,y);c.rotate(Math.atan2(p.vy,p.vx));c.scale(1+Math.max(0,1-dt/.35)*1.8,1);
+  c.fillStyle=shades[p.shade];c.beginPath();
+  p.shape.forEach((v,i)=>{const a=i/12*Math.PI*2,px=Math.cos(a)*r*v,py=Math.sin(a)*r*v;i?c.lineTo(px,py):c.moveTo(px,py);});c.closePath();c.fill();
+  if(r>4){c.fillStyle='#ed536440';c.beginPath();c.ellipse(-r*.15,-r*.26,r*.28,r*.12,-.6,0,Math.PI*2);c.fill();}c.restore();
+ }
+ function draw(t){
+  c.clearRect(0,0,780,850);
+  const killed=clamp((t-.14)/.38),shock=(Math.exp(-Math.max(0,t-.16)*17)*(t>.16?1:0)+Math.exp(-Math.max(0,t-.34)*19)*(t>.34?1:0));
+  const glow=c.createRadialGradient(390,410,70,390,410,365);glow.addColorStop(0,`rgba(114,0,30,${killed*.22})`);glow.addColorStop(1,'#52001900');c.fillStyle=glow;c.fillRect(0,0,780,850);
+  c.save();c.translate(Math.sin(t*175)*shock*10,Math.cos(t*140)*shock*5);c.translate(390,407);c.rotate(Math.sin(t*90)*shock*.012);c.translate(-390,-407);
+  c.save();roundCard();c.clip();
+  const bg=c.createLinearGradient(180,87,600,720);bg.addColorStop(0,killed>.1?'#381020':'#1b2530');bg.addColorStop(.5,'#0c0d16');bg.addColorStop(1,'#04060b');c.fillStyle=bg;c.fillRect(174,87,432,640);
+  c.strokeStyle='#90726050';c.lineWidth=1;c.strokeRect(190,103,400,608);
+  const halo=c.createRadialGradient(390,235,3,390,235,165);halo.addColorStop(0,'#9e73782c');halo.addColorStop(1,'#9e737800');c.fillStyle=halo;c.fillRect(200,110,380,340);
+  c.fillStyle='#ad8c76';c.beginPath();c.arc(390,236,65,0,Math.PI*2);c.fill();c.fillStyle='#13131e';c.beginPath();c.arc(415,215,64,0,Math.PI*2);c.fill();
+  // Etched woodland; no character identity is exposed.
+  c.strokeStyle='#72778224';for(let j=0;j<19;j++){const x=180+j*25,h=80+(j*47%170);c.lineWidth=1+(j%3);c.beginPath();c.moveTo(x,625);c.lineTo(x-7,625-h);for(let k=0;k<5;k++){const y=610-k*h/6;c.moveTo(x-3,y);c.lineTo(x-18-(k%2)*8,y-28);c.moveTo(x-3,y-10);c.lineTo(x+13,y-40);}c.stroke();}
+  grain.forEach(p=>{c.fillStyle=`rgba(205,174,154,${p.a})`;c.fillRect(p.x,p.y,1,1);});
+  c.textAlign='center';c.fillStyle='#c4a58e';c.font='15px Georgia';c.fillText('A  A L D E I A  A D O R M E C E',390,145);
+  cuts.forEach(cut=>{const p=clamp((t-cut.begin)/.16);streak(cut,p,'#520519',1.8);streak(cut,p,'#c0183d',1.13);streak(cut,p,'#030309',.72);});
+  c.restore();
+  // Blood flies outside the card, then runs down from the open tears.
+  splashes.forEach(p=>splat(p,t));
+  drips.forEach(p=>{const d=clamp((t-p.delay)/1.1);if(!d)return;const length=p.length*ease(d),y=Math.min(785,p.y+length);const g=c.createLinearGradient(p.x,p.y,p.x,y);g.addColorStop(0,'#5c081c');g.addColorStop(.5,'#a80b2c');g.addColorStop(1,'#d42343');c.strokeStyle=g;c.lineWidth=p.width*settings.blood;c.lineCap='round';c.beginPath();c.moveTo(p.x,p.y);c.bezierCurveTo(p.x+p.bend,p.y+length*.3,p.x-p.bend,p.y+length*.7,p.x+p.bend*.2,y);c.stroke();c.fillStyle='#980a2a';c.beginPath();c.ellipse(p.x+p.bend*.2,y,p.width*.7*settings.blood,p.width*1.3,0,0,Math.PI*2);c.fill();c.strokeStyle='#f4727928';c.lineWidth=1;c.beginPath();c.moveTo(p.x-1,p.y+8);c.lineTo(p.x-1,y-8);c.stroke();});
+  roundCard();c.strokeStyle=killed?'#780b2e':'#8c6b605e';c.lineWidth=1.7;c.stroke();
+  for(let g=0;g<2;g++){
+   const begin=g?.26:.07,p=clamp((t-begin)/.19);if(t>=begin&&p<1){
+    const x=g?650-p*520:130+p*520,y=130+p*490,angle=g?.85:-.85;
+    for(let trail=3;trail>=0;trail--){const q=Math.max(0,p-trail*.06);blade(g?650-q*520:130+q*520,130+q*490,angle,1.4,trail?.1:Math.min(1,p*12,(1-p)*12));}
+   }
+  }
+  // Lettering stays legible as the card is drenched.
+  const titleBg=c.createLinearGradient(0,586,0,725);titleBg.addColorStop(0,'#07091100');titleBg.addColorStop(.5,'#070911df');titleBg.addColorStop(1,'#070911ef');c.fillStyle=titleBg;c.fillRect(184,586,412,132);
+  c.textAlign='center';c.fillStyle='#eedbd4';c.font='35px Georgia';c.fillText('Alice',390,651);c.font='15px system-ui';c.fillStyle=killed?'#d76b80':'#9c8e91';c.fillText(killed?'E L I M I N A D A':'A NOITE GUARDA SEGREDOS',390,682);
+  c.restore();
+ }
+ let frame=0,last=-1;
+ function run(speed){cancelAnimationFrame(frame);play.textContent='Repetir ataque';status.textContent=speed===1?'Dois golpes · 0,4 segundos':'Câmara lenta · 25% da velocidade';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(2.5);status.textContent='Estado final · movimento reduzido';return;}
+  const start=performance.now();function step(now){last=(now-start)/1000*speed;draw(last);if(last<2.5)frame=requestAnimationFrame(step);}frame=requestAnimationFrame(step);
+ }
+ play.addEventListener('click',()=>run(1));slow.addEventListener('click',()=>run(.25));draw(-1);
+ if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:()=>draw(last)});tweak.addSlider(settings,'blood',{label:'Quantidade de sangue',min:.7,max:2,step:.05});}
+})();
+</script>
