@@ -2,7 +2,7 @@
 
 Concluída em 10 de dezembro de 2026: **vitória da aldeia após cinco noites e cinco votações**, com 15 sobreviventes. Participaram 25 agentes independentes e um narrador em 26 sessões de navegador, com viewport mobile de 390 × 844.
 
-Foram registados **101 votos diurnos**, 15 confirmações da alcateia e 217 decisões aceites pela aplicação. O resultado final foi verificado nas 26 sessões. As correções estão no código local; **não foram publicadas no Azure nesta validação**.
+Foram registados **101 votos diurnos**, 15 confirmações da alcateia e 217 decisões aceites pela aplicação. O resultado final foi verificado nas 26 sessões. As correções foram posteriormente **publicadas no Azure em 10 de dezembro de 2026**, na versão `e9ee8e0`. Ver [deployment e verificações públicas](DEPLOYMENT.md).
 
 ## Método e limites
 

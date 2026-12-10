@@ -102,15 +102,15 @@ Coordenação e grafismo: André do Estaminé. Banda sonora: João Neves. Os 23 
 
 A app está publicada no Azure App Service Linux, partilhando o plano B1 existente `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Usa Node 24, HTTPS/WSS, **uma instância e um processo Node**, com dados privados persistentes em `/home/aldeia-data`.
 
-Estado verificado em **7 de dezembro de 2026**:
+Estado verificado em **10 de dezembro de 2026**:
 
 | Componente | Versão publicada |
 | --- | --- |
-| Servidor e interface | `f3f95c16340ccf4924d52f595f5b20cde965e1f5` |
+| Servidor e interface | `e9ee8e063ac603316f4ab2f70a6541e47141c419` |
 
-Publicação integral validada pelo [CI: 88 testes e duas integrações sobre o ZIP](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47834725208). Depois do arranque, `/health` respondeu 200, HTML/JS/CSS coincidiram por SHA-256 com o artefacto e uma partida pública de oito jogadores concluiu eleição, desempate e exportação. Antes de publicar, dez agentes autónomos terminaram uma partida de quatro noites. [Resultados e limites da validação](docs/BADGE-HISTORY-QA.md).
+Publicação integral validada pelo [CI: 91 testes e duas integrações sobre o ZIP](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/48453510598). Depois do arranque, `/health` respondeu 200, HTML/JS/CSS coincidiram por SHA-256 com o artefacto e uma partida pública de oito jogadores concluiu eleição, desempate e exportação. Antes de publicar, [25 agentes terminaram uma partida de cinco noites pela interface mobile](docs/UI-25-AGENTS-QA.md).
 
-Esta atualização inclui alterações no servidor e no protocolo: quem já tinha a app aberta deve recarregar a página. O teste Safari/XCTest com teclado pertence à revisão anterior; não foi repetido nesta publicação.
+Esta atualização inclui alterações no servidor e na interface: quem já tinha a app aberta deve recarregar a página. O estado das salas continua em `/home/aldeia-data`. A repetição Safari com teclado ficou inconclusiva por ausência do teclado de software no simulador; não é contabilizada como teste aprovado. [Verificação Safari/iOS e limites](docs/MOBILE-QA.md).
 
 O [guia de deployment](docs/DEPLOYMENT.md) inclui o diagrama, configuração, preparação do pacote, comandos de publicação e recuperação:
 

@@ -1,28 +1,31 @@
 # Deployment no Azure — A Aldeia Adormece
 
-Decisão: usar a subscrição Azure existente e partilhar o plano Linux B1 `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Branch principal: `master`. Publicada em 7 de dezembro de 2026: https://aldeia-adormece-dc.azurewebsites.net.
+Usa a subscrição Azure existente e partilha o plano Linux B1 `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Branch principal: `master`. App: https://aldeia-adormece-dc.azurewebsites.net.
 
-## Estado publicado — 7 de dezembro de 2026
+## Estado publicado — 10 de dezembro de 2026
 
 | Componente | Versão | Validação |
 | --- | --- | --- |
-| Servidor e interface | `f3f95c16340ccf4924d52f595f5b20cde965e1f5` | [CI: 88 testes e duas integrações contra o ZIP](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47834725208) |
+| Servidor e interface | `e9ee8e063ac603316f4ab2f70a6541e47141c419` | [CI: 91 testes e duas integrações contra o ZIP](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/48453510598) |
 
-Deployment integral Azure `ab4cab44-c884-49df-ad3e-0e2809a98daa`, concluído com `status: 4` e `complete: true`. SHA-256 do ZIP:
-`b0b006c4756623aa2401fc2b838039e8f7aed138b6f6b91cb1e55a7ab8e1792f`.
+Deployment integral Azure `c90279e6-7f63-466c-8c3d-7aa5f2c27ed2`, concluído com `status: 4` e `complete: true` em **10 de dezembro, às 02:21:20 UTC**. SHA-256 do ZIP validado:
+`a62309619b889e1437fb51e5bf6ee335857fad3c9057a95a24a0f0642d2f5167`.
 
-Foi parada apenas esta app, instalado o ZIP validado e retomado o serviço. A sondagem de aquecimento do contentor demorou cerca de 44 segundos; o Azure confirmou o arranque às 14:03:24 UTC. As três outras apps do grupo mantiveram o estado `Running` nas verificações antes e depois. O runtime Azure reportou Node 24.22.3; o CI usa 24.21.0.
+Foi parada apenas esta app, instalado o ZIP do CI e retomado o serviço. A sondagem de aquecimento do contentor demorou cerca de 52 segundos e passou às **02:23:35 UTC**. As três outras apps do grupo mantiveram o estado `Running` nas verificações antes e depois. O runtime Azure reportou Node 24.22.3; o CI usa 24.21.0.
 
 Validação depois da publicação:
 
 - `/health`: HTTP 200, `{"ok":true}`.
 - HTML, JavaScript e CSS públicos idênticos por SHA-256 aos ficheiros do artefacto.
-- Sala pública **310966**, narrador e oito clientes WSS: partida completa, eleição digital, desempate privado, resultado final e histórico completo; histórico do narrador ausente nas projeções dos jogadores.
-- [Partida autónoma de dez agentes, testes de persistência e revisão da interface](BADGE-HISTORY-QA.md).
+- Sala descartável **908384**, narrador e oito clientes WSS: partida completa, eleição digital, desempate privado, resultado final e exportação com 58 decisões. Histórico privado do narrador ausente nas projeções dos jogadores. Confirmada limpeza do temporizador ao abrir a votação.
+- Antes da publicação, [25 agentes completaram uma partida pela interface mobile](UI-25-AGENTS-QA.md): cinco noites, 101 votos diurnos e 217 decisões, com validação das correções e recuperação das 26 sessões.
+- Safari/iPhone: a repetição pós-deployment não validou o teclado de software. O simulador mostrou apenas a barra de acessórios e falhou a pré-condição de teclado visível, mesmo após reinício. Não é registada como aprovação; [evidência e limites](MOBILE-QA.md#tentativa-pós-deployment--10-de-dezembro-de-2026).
 
-A alteração de protocolo exige recarregar os clientes já abertos. Salas anteriores continuam recuperáveis, com indicação de histórico parcial. O estado mantém-se fora de `wwwroot`, em `/home/aldeia-data`.
+Esta versão corrige avisos e confirmações mobile, leitura das eliminações, seleção dos votos, temporizador entre fases e explicação do objetivo dos Apaixonados no resultado. Inclui alterações no servidor e interface: **recarregar as páginas já abertas**. Os dados mantêm-se fora de `wwwroot`, em `/home/aldeia-data`.
 
-A revisão anterior Safari/XCTest com teclado validou a interface `547e9e2` localmente e no Azure; não foi repetida nesta publicação. [Percursos e limites](MOBILE-QA.md). O servidor anterior era `a185ce4`; ambos foram substituídos pelo deployment integral acima. Commits posteriores só de documentação não alteram a versão em execução.
+Evidência local do deployment em `output/deploy/ci-48453510598/`: ZIP, resultado Azure, logs de arranque, comparação de hashes e resultado WSS. Logs Azure não são publicados no Git, pois podem conter informação operacional privada. Commits posteriores só de documentação não alteram a versão em execução.
+
+Versão anterior para recuperação: `f3f95c16340ccf4924d52f595f5b20cde965e1f5`, deployment `ab4cab44-c884-49df-ad3e-0e2809a98daa`, [CI 47834725208](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/47834725208), ZIP SHA-256 `b0b006c4756623aa2401fc2b838039e8f7aed138b6f6b91cb1e55a7ab8e1792f` (7 de dezembro).
 
 Backups externos, limpeza automática de salas e capacidade sob carga prolongada continuam por configurar/validar.
 
@@ -84,7 +87,7 @@ Com GitHub CLI autenticado no repositório, descarregar o artefacto do run
 pretendido (o exemplo é o deployment integral atualmente publicado):
 
 ```sh
-CI_RUN=47834725208
+CI_RUN=48453510598
 CI_DIR="output/deploy/ci-$CI_RUN"
 gh run view "$CI_RUN" --json headSha,status,conclusion
 gh run download "$CI_RUN" --name azure-app --dir "$CI_DIR"

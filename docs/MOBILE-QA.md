@@ -74,3 +74,14 @@ validados acima da barra de acessórios do teclado. Evidência local desta sess�
 `tmp/safari-xctest-20261207-120145/results.xcresult` e capturas exportadas em
 `output/safari-qa/public-*.png`. Não foi testado um iPhone físico nem orientação
 horizontal nesta revisão.
+
+
+## Tentativa pós-deployment — 10 de dezembro de 2026
+
+A versão `e9ee8e063ac603316f4ab2f70a6541e47141c419` foi publicada e verificada no Azure, com 91 testes Node e duas integrações do ZIP no CI, hashes públicos iguais ao artefacto e uma partida pública completa por WSS. Ver [deployment](DEPLOYMENT.md).
+
+A repetição do XCTest no iPhone 17e / iOS 27.2 contra a URL Azure **não foi aprovada**. Nas duas tentativas, a asserção de teclado visível em `SafariTests.swift:15` falhou: o teclado reportado começava em y=888, fora da altura 844 do ecrã. A captura mostrava o formulário de criação e a barra de acessórios do Safari, sem o teclado completo. Desativar a preferência de teclado físico e reiniciar o simulador não resolveu a condição. Não foram enfraquecidas as asserções nem alterado o código publicado para contornar o teste.
+
+Evidência local: `tmp/safari-xctest-20261210-022430/results.xcresult`, `tmp/safari-xctest-20261210-022623/results.xcresult` e `tmp/safari-azure-keyboard-check.png`. A preferência temporária foi removida e o simulador de teste foi encerrado.
+
+Assim, **os formulários com teclado aberto da versão atual não têm uma nova certificação XCTest/Safari**. A última execução completa aprovada continua a ser a de 7 de dezembro descrita acima. A partida mobile de 25 agentes validou a interface em viewport mobile, não um iPhone físico nem o teclado virtual. Antes de declarar esta cobertura atualizada, repetir o comando com o teclado de software efetivamente visível no simulador.
