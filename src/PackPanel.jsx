@@ -70,28 +70,8 @@ export default function PackPanel({ state, send, act, busy }) {
       </ul>
       {!state.isHost && (
         <>
-          <h3>O teu voto</h3>
-          <div className="pack-targets">
-            {[
-              ...pack.targets,
-              { id: "none", name: "Não atacar nesta noite" },
-            ].map((p) => (
-              <button
-                key={p.id}
-                aria-pressed={pack.votes[me] === p.id}
-                className={pack.votes[me] === p.id ? "selected" : ""}
-                disabled={busy || pack.locked}
-                onClick={() =>
-                  send({ type: "packVote", round: pack.round, target: p.id })
-                }
-              >
-                <span>{p.name}</span>
-                {pack.votes[me] === p.id && <Check size={17} />}
-              </button>
-            ))}
-          </div>
           <button
-            className="primary full"
+            className="primary full pack-confirm"
             disabled={
               busy ||
               !pack.consensus ||
@@ -113,6 +93,26 @@ export default function PackPanel({ state, send, act, busy }) {
                 ? "Confirmado · à espera dos outros"
                 : "Confirmar o alvo da alcateia"}
           </button>
+          <h3>O teu voto</h3>
+          <div className="pack-targets">
+            {[
+              ...pack.targets,
+              { id: "none", name: "Não atacar nesta noite" },
+            ].map((p) => (
+              <button
+                key={p.id}
+                aria-pressed={pack.votes[me] === p.id}
+                className={pack.votes[me] === p.id ? "selected" : ""}
+                disabled={busy || pack.locked}
+                onClick={() =>
+                  send({ type: "packVote", round: pack.round, target: p.id })
+                }
+              >
+                <span>{p.name}</span>
+                {pack.votes[me] === p.id && <Check size={17} />}
+              </button>
+            ))}
+          </div>
           {!pack.locked && (
             <p className="small muted pack-rule">
               Se alguém mudar de alvo, todas as confirmações são anuladas. Os

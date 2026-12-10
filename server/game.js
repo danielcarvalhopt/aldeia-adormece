@@ -397,6 +397,7 @@ function announce(g) {
   convertWild(g);
 }
 function dawn(g) {
+  g.timerEnd = null;
   g.deaths = [...(g.earlyDeaths || [])];
   g.earlyDeaths = [];
   for (const id of g.pending) dead(g, id, true);
@@ -891,6 +892,7 @@ export function action(g, type, data = {}) {
         "A votação não está disponível.",
       );
       g.phase = "vote";
+      g.timerEnd = null;
       g.votes = {};
       break;
     case "closeVote":
@@ -902,6 +904,7 @@ export function action(g, type, data = {}) {
         "Conclui a votação e as ações pendentes.",
       );
       g.phase = "night";
+      g.timerEnd = null;
       g.round++;
       g.voted = false;
       g.deathContext = "night";
@@ -1017,7 +1020,12 @@ export function view(g, token) {
       jailed: g.phase !== "night" && q.jailed,
       immune: g.phase !== "night" && q.immune,
       ...(host || publicDead(q) || g.phase === "ended"
-        ? { role: q.role, team: q.team, alive: q.alive }
+        ? {
+            role: q.role,
+            team: q.team,
+            alive: q.alive,
+            ...(g.phase === "ended" ? { lover: q.lover } : {}),
+          }
         : {}),
       ...(host
         ? {

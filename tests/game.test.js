@@ -688,3 +688,42 @@ test("a Menina apanhada mantém a origem do ataque e pode ser curada da alcateia
   advance(g);
   assert.equal(g.players[2].alive, true);
 });
+
+test("o temporizador de debate não passa para a votação nem para o dia seguinte", () => {
+  const g = game(["lobeco", "lobeco", ...Array(6).fill("aldeao")]);
+  g.queue = [];
+  g.phase = "day";
+  action(g, "timer", { minutes: 3 });
+  assert.ok(g.timerEnd > Date.now());
+  action(g, "openVote");
+  assert.equal(g.timerEnd, null);
+  action(g, "closeVote");
+  action(g, "timer", { minutes: 1 });
+  action(g, "nextNight");
+  assert.equal(g.timerEnd, null);
+  // An older persisted room may still contain the previous day's timer.
+  g.timerEnd = Date.now() - 60000;
+  while (g.phase === "night") advance(g);
+  assert.equal(g.phase, "day");
+  assert.equal(view(g, g.players[2].token).timerEnd, null);
+  action(g, "timer", { minutes: 3 });
+  assert.ok(g.timerEnd > Date.now(), "a new debate can start its own timer");
+});
+
+test("o vínculo dos Apaixonados só é público depois do fim da partida", () => {
+  const g = game();
+  g.players[2].lover = id(g, 3);
+  g.players[3].lover = id(g, 2);
+  g.players[2].alive = false;
+  g.players[2].revealed = true;
+  g.phase = "day";
+  const observer = g.players[4].token;
+  for (const index of [2, 3]) {
+    assert.equal("lover" in view(g, observer).players[index], false);
+  }
+  g.phase = "ended";
+  g.winner = { team: "aldeia", title: "A aldeia está a salvo.", ids: [] };
+  const result = view(g, observer);
+  assert.equal(result.players[2].lover, id(g, 3));
+  assert.equal(result.players[3].lover, id(g, 2));
+});

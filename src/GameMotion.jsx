@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Moon, Sun, Vote, Sparkles } from "lucide-react";
+import { dayAnnouncement } from "./phase-announcement.js";
 
 // Only public phase information belongs in this transient announcement.
 export function PhaseMoment({ state }) {
@@ -20,8 +21,7 @@ export function PhaseMoment({ state }) {
           }
         : state.phase === "day"
           ? {
-              title: "A aldeia acorda.",
-              detail: `Dia ${state.round} · Todos têm uma história.`,
+              ...dayAnnouncement(state),
               Icon: Sun,
             }
           : state.phase === "vote"

@@ -99,7 +99,9 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
                 .join(" e ")
             : action.kind === "ack"
               ? "Compreendi"
-              : "Não usar o poder";
+              : action.id === "cura" || action.id === "veneno"
+                ? "Guardar a poção"
+                : "Não usar o poder";
   return (
     <section ref={panel} className="power-action" aria-label="A tua ação">
       <Icon size={28} />
@@ -138,6 +140,20 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
               <div className="selection-count">
                 {targets.length} de {action.count} selecionados
               </div>
+              {!action.mandatory && !review && (
+                <button
+                  className="secondary full"
+                  disabled={busy}
+                  onClick={() => {
+                    setTargets([]);
+                    setReview(true);
+                  }}
+                >
+                  {action.id === "cura" || action.id === "veneno"
+                    ? "Guardar a poção"
+                    : "Não usar o poder"}
+                </button>
+              )}
               <div className="pack-targets">
                 {action.targets.map((p) => (
                   <button

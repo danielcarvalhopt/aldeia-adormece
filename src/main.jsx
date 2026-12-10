@@ -239,7 +239,6 @@ function App() {
       className={`app ${state ? "in-room" : ""}`}
       data-phase={state?.phase || "welcome"}
     >
-      <PhaseMoment state={state} />
       <header className="site-header">
         <a
           className="brand"
@@ -351,6 +350,7 @@ function App() {
               <Copy size={16} />
             </button>
           </div>
+          <PhaseMoment state={state} />
           <div className="room-tabs">
             <button
               className={tab === "game" ? "active" : ""}
@@ -1525,6 +1525,7 @@ function Player({ state, send, onCard, busy }) {
       (!!state.badgeElection?.canVote ||
         (state.phase === "vote" && !state.pendingTieBreak) ||
         !!state.pack));
+  const eventsFirst = activeAction || !me.alive;
   const personalCard = (
     <section className="player-card-area">
       <div className="phase-label">
@@ -1623,8 +1624,8 @@ function Player({ state, send, onCard, busy }) {
     </section>
   );
   return (
-    <div className={`player-layout ${activeAction ? "has-action" : ""}`}>
-      {!activeAction && personalCard}
+    <div className={`player-layout ${eventsFirst ? "has-action" : ""}`}>
+      {!eventsFirst && personalCard}
       <section className="player-events panel">
         {state.badgeElection && me.alive ? (
           <BadgeElection state={state} send={send} busy={busy} />
@@ -1709,6 +1710,9 @@ function Player({ state, send, onCard, busy }) {
                             ? "selected"
                             : ""
                         }
+                        aria-pressed={
+                          target === p.id || (!target && me.vote === p.id)
+                        }
                         onClick={() => setTarget(p.id)}
                       >
                         <span>{p.name}</span>
@@ -1785,7 +1789,7 @@ function Player({ state, send, onCard, busy }) {
           </span>
         </div>
       </section>
-      {activeAction && personalCard}
+      {eventsFirst && personalCard}
     </div>
   );
 }
@@ -1858,6 +1862,7 @@ function Village({ state, act }) {
                   : p.alive
                     ? "Identidade secreta"
                     : "Eliminado"}
+                {!p.alive && p.role ? " · Eliminado" : ""}
                 {p.jailed ? " · Preso" : ""}
                 {p.immune ? " · Imune" : ""}
               </small>
@@ -2022,6 +2027,7 @@ function Notes({ state, act }) {
 }
 function End({ state, act, onCard }) {
   const [confirm, setConfirm] = useState(false);
+  const lovers = state.players.filter((p) => p.lover);
   return (
     <section className="ending">
       <div className="ending-emblem">
@@ -2036,6 +2042,20 @@ function End({ state, act, onCard }) {
       <span className="eyebrow">A história chegou ao fim</span>
       <h2>{state.winner?.title}</h2>
       <p>Os segredos já podem sair à luz.</p>
+      {lovers.length > 0 && (
+        <div className="hint" role="note">
+          <Heart size={20} />
+          <div>
+            <strong>Objetivo dos Apaixonados</strong>
+            <br />
+            {lovers.map((p) => p.name).join(" e ")} formaram o casal. Só vencem
+            quando são os dois últimos sobreviventes.
+            {state.winner?.team === "casal"
+              ? " Nesta partida, o casal venceu."
+              : " Nesta partida, o casal não venceu, mesmo que tenha sobrevivido."}
+          </div>
+        </div>
+      )}
       <div className="end-roster">
         {state.players.map((p) => (
           <button key={p.id} onClick={() => onCard(role(p.role))}>
