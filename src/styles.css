@@ -4677,7 +4677,7 @@ summary:focus-visible {
   .elixir.poured::before {
     animation: empty-flask 520ms ease-in;
   }
-  .seer-eye {
+  .power-action > .seer-eye {
     animation: open-eye 450ms ease-out;
   }
   .end-roster button {
