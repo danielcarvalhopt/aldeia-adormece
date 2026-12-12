@@ -4631,8 +4631,12 @@ summary:focus-visible {
     display: none;
   }
   .narrative-panel:has(.vote-meter) .vote-title {
-    font-size: 17px;
-    margin: 6px 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
   }
   .narrative-panel:has(.vote-meter) .narrator-script {
     margin: 0 0 8px;

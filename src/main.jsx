@@ -1732,7 +1732,6 @@ function Player({ state, send, onCard, busy }) {
               <p>Estás preso. Hoje não podes falar nem votar.</p>
             ) : (
               <>
-                {state.runoff && <Runoff state={state} />}
                 <p>
                   {state.runoff
                     ? "Há um empate. Vota novamente entre os suspeitos."
