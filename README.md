@@ -9,6 +9,7 @@ Webapp em português, pensada para jogar presencialmente com um narrador e 8–2
 - [Deployment Azure: estado atual, arquitetura, publicação e recuperação](docs/DEPLOYMENT.md)
 - [Revisão mobile e testes Safari iOS com teclado](docs/MOBILE-QA.md)
 - [Insígnia, histórico e validação com agentes](docs/BADGE-HISTORY-QA.md)
+- [15 partidas com 8, 18 e 25 agentes e validação da Bruxa](docs/UI-15-GAMES-QA.md)
 - [Partida mobile completa com 25 agentes](docs/UI-25-AGENTS-QA.md)
 
 ## Executar localmente
@@ -40,7 +41,7 @@ npm --ignore-scripts=false run package:azure
 bash scripts/test-azure-package.sh
 ```
 
-A última validação local teve **91 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
+A última validação local teve **94 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
 
 O [CI](.github/workflows/ci.yml) corre em Linux nos pushes para `master` e nas pull requests. Compila, testa e produz o artefacto `azure-app` (`aldeia.zip`), retido durante 7 dias; **não publica automaticamente**.
 
@@ -61,7 +62,8 @@ A revisão mobile cobriu narrador e jogadores em Chromium e, separadamente, Safa
 - Mesa privada permanente do narrador: personagens, vivos/eliminados, causas e responsáveis pelas mortes, poderes disponíveis/usados e histórico por noite.
 - Poderes privados com seleção, revisão e confirmação no dispositivo do jogador. Inclui os dois apaixonados do Cupido, disparo do Caçador mesmo depois de eliminado, sucessão da Insígnia, reservas do Ladrão, poções, investigação, conversões e herança. O narrador aguarda as respostas e conclui a etapa; não pode substituir escolhas de jogadores online.
 - Resultados da Vidente/Raposa e letra do Médium entregues em informações secretas. A pessoa eliminada pela aldeia no dia anterior envia a letra pela app.
-- Debate, temporizador, votação, eleição digital da Insígnia, desempate pelo portador, segunda votação quando não há Insígnia, imunidade e prisão.
+- Debate, temporizador, votação em duas colunas, eleição digital da Insígnia, imunidade e prisão. O narrador vê os dois mais votados, pode abrir a contagem completa e saltar para o botão de fecho sem encerrar a votação.
+- Na votação da aldeia, o portador da Insígnia escolhe entre os empatados. Sem Insígnia, todos os eleitores, incluindo os empatados, voltam a votar apenas entre os mais votados. Se o empate persistir, ninguém é eliminado nessa votação (livro de regras, p. 28).
 - Histórico privado de decisões aceites, incluindo mudanças de voto, confirmações da alcateia e poderes guardados. O narrador pode descarregar o JSON completo no fim, antes de começar outra partida. Salas anteriores à atualização são identificadas como histórico parcial; a conversa presencial não faz parte deste registo.
 - Bloco privado do narrador, com rascunho preservado no dispositivo e gravação explícita na sala; histórico, observações da Vidente/Raposa, relações e poderes utilizados.
 - Banda sonora original, ativada por gesto, com volume. Áudio comprimido para cerca de 28 MB e servido com HTTP Range em produção. Não é descarregado antes de o utilizador o pedir.
@@ -109,12 +111,12 @@ Estado verificado em **12 de dezembro de 2026**.
 
 | Componente | Versão publicada |
 | --- | --- |
-| Interface | `c29b7136d416ce52d16652768e46116f287c7fd2` |
+| Interface | `302e1fee3857335e96c6e61d3e5c0671ba569d9b` |
 | Servidor | `e9ee8e063ac603316f4ab2f70a6541e47141c419` |
 
-A atualização da interface foi feita sem reiniciar o servidor. **Recarregar a página** para receber os novos ficheiros. O [CI da versão](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49024330417) passou 91 testes e duas integrações contra o ZIP. Confirmámos os SHA-256 públicos do HTML, do JavaScript e do CSS, a resposta de saúde e uma partida pública completa com oito jogadores.
+A atualização da interface foi feita sem reiniciar o servidor. **Recarregar a página** para receber os novos ficheiros. O [CI da versão](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49027030379) passou 94 testes e duas integrações contra o ZIP. Confirmámos os SHA-256 públicos do HTML, do JavaScript e do CSS, a resposta de saúde e uma partida pública completa com oito jogadores.
 
-O [ensaio de votação com 20 agentes](docs/UI-MOTION-QA.md) descreve as duas partidas, os cinco estilos de decisão e os testes de interface. O [procedimento Safari](docs/MOBILE-QA.md#teclado-de-software-no-device-hub) explica como ativar o teclado no simulador.
+A [série de 15 partidas](docs/UI-15-GAMES-QA.md) detalha os resultados por dimensão e a correção da automação da Bruxa. O [ensaio de votação com 20 agentes](docs/UI-MOTION-QA.md) descreve as duas partidas, os cinco estilos de decisão e os testes de interface. O [procedimento Safari](docs/MOBILE-QA.md#teclado-de-software-no-device-hub) explica como ativar o teclado no simulador.
 
 O [guia de deployment](docs/DEPLOYMENT.md) inclui o diagrama, configuração, preparação do pacote, comandos de publicação e recuperação:
 

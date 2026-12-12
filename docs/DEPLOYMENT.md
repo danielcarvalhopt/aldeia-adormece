@@ -6,8 +6,24 @@ Usa a subscrição Azure existente e partilha o plano Linux B1 `asp-socios-arcum
 
 | Componente | Commit em produção | Validação |
 | --- | --- | --- |
-| Interface | `c29b7136d416ce52d16652768e46116f287c7fd2` | [CI 49024330417](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49024330417) |
+| Interface | `302e1fee3857335e96c6e61d3e5c0671ba569d9b` | [CI 49027030379](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49027030379) |
 | Servidor | `e9ee8e063ac603316f4ab2f70a6541e47141c419` | [CI 48453510598](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/48453510598) |
+
+A publicação estática manteve o servidor e o plano em execução. Os 94 testes e as duas integrações contra o ZIP passaram no CI. O diretório `dist` coincidiu com o das [15 partidas locais](UI-15-GAMES-QA.md). O pacote `output/deploy/ci-49027030379/aldeia.zip` tem SHA-256 `b0655be9fddcc63ae46336eee28c152ac7c42dd641d862a07335cccc2b9a2c1d`.
+
+| Ficheiro | Operação Azure | SHA-256 público e do CI |
+| --- | --- | --- |
+| `assets/index-HAOwY4C6.js` | `5de5518d-806e-408a-82ab-929974110de4` | `2f682d7464bdea65d059152ecd5e8d9b99a9456f729882502ee5ba23867fbf5d` |
+| `assets/index-DZ-GzpzA.css` | `05dcc4d3-bcaa-4538-b5f8-3be9dbab91dd` | `3fda9214ffc2b19289d75eb196710a129eab0b777fac5827127f1abcd384ccd1` |
+| `index.html` | `b79f417c-30c6-46ff-8ce3-9e134050c0f0` | `1af7550c48b8cfbdbc62d49228abfa88c31a69c72e2b6bd16cf5633cb4a96de7` |
+
+As três operações terminaram com `status: 4` e `complete: true`. O HTML foi enviado por último às 21:18:59 UTC. A raiz e os dois recursos públicos coincidiram com o CI. O endpoint `/health` respondeu HTTP 200. A partida pública WSS de oito jogadores terminou com 75 decisões e exportação final. O [teste Safari com teclado](MOBILE-QA.md#interface-302e1fe-no-azure) passou em 39,116 s.
+
+Para reverter só a interface, confirmar que os dois recursos da versão `c29b713` continuam acessíveis com os valores da tabela seguinte e repor o HTML do CI 49024330417 sem reiniciar. Recarregar a página após a alteração.
+
+## Histórico da interface c29b713 de 12 de dezembro de 2026
+
+Versão anterior [CI 49024330417](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49024330417).
 
 A publicação foi estática, sem reinício e sem alteração do servidor, protocolo, armazenamento ou plano. Os 91 testes Node e as duas integrações do ZIP passaram em Linux. O diretório `dist` do CI era idêntico ao da versão candidata local. Ver [testes e decisões dos 20 agentes](UI-MOTION-QA.md).
 
@@ -108,7 +124,7 @@ Com GitHub CLI autenticado no repositório, descarregar o artefacto do run
 pretendido (o exemplo usa a versão mais recente da interface):
 
 ```sh
-CI_RUN=49024330417
+CI_RUN=49027030379
 CI_DIR="output/deploy/ci-$CI_RUN"
 gh run view "$CI_RUN" --json headSha,status,conclusion
 gh run download "$CI_RUN" --name azure-app --dir "$CI_DIR"

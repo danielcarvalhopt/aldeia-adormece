@@ -95,3 +95,7 @@ Cada execução produziu 12 capturas do Safari. As pastas locais são `tmp/safar
 ## Interface c29b713 no Azure
 
 Depois das [cinco melhorias visuais e duas partidas com votos divididos](UI-MOTION-QA.md), o mesmo teste de Safari passou na versão candidata local em 34,373 s e na versão publicada em 36,102 s. A execução pública gerou 12 capturas em `tmp/safari-xctest-20261212-204951/screenshots/`. Verificámos visualmente o teclado de texto nas notas do narrador e o teclado numérico na entrada do jogador. As animações das partidas foram validadas em Chromium mobile.
+
+## Interface 302e1fe no Azure
+
+Em 12 de dezembro de 2026, depois da publicação, o XCTest passou em 39,116 s no Safari do iPhone 17e simulado. Verificou o teclado na criação da sala, a escrita e persistência das notas, a entrada por código e nome, a pesquisa de cartas, o detalhe da Vidente e o regresso à navegação. O teste produz 12 capturas. As [15 partidas completas](UI-15-GAMES-QA.md) decorreram separadamente em Chromium mobile local.

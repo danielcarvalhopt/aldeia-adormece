@@ -31,7 +31,7 @@ O ensaio usou 21 sessões de Chromium com toque em 320 × 568, 375 × 667, 390 �
 
 Na primeira partida, oito pessoas receberam votos no dia 1. Hélder recebeu sete e Gabi seis. No dia 8, Tomás e Ana empataram com dois votos cada e o desempate terminou em 3–2. Na décima noite, Sofia escolheu Olga, o Caçador. Olga levou consigo Sofia, o último Lobo. Não houve sobreviventes.
 
-Na segunda partida, o dia 6 terminou com empate entre Sofia e Pedro, primeiro 3–3 e depois 4–4. A partida prosseguiu sem eliminação pela aldeia nessa votação. A alcateia venceu na nona noite com Elsa, Pedro e Sofia vivos.
+Na segunda partida, o dia 6 terminou com empate entre Sofia e Pedro, primeiro 3–3 e depois 4–4. A mesa não tinha Insígnia. No primeiro escrutínio, Vera recebeu os dois votos restantes. No segundo, só Sofia e Pedro podiam ser escolhidos. O empate persistiu e a aldeia não eliminou ninguém, como prevê a página 28 do livro de regras. Com Insígnia, o portador teria decidido logo no primeiro empate. [Testes para os dois casos](../tests/game.test.js#L294). A alcateia venceu na nona noite com Elsa, Pedro e Sofia vivos.
 
 Os dois históricos terminaram com `complete: true`. Em ambas as partidas, o registo de animações captou as transições, os destaques da alcateia, o fio e o selo. P06 tinha movimento reduzido e não registou nenhuma destas animações. As capturas e os ficheiros `history.json` e `motion.json` ficaram localmente em `output/diverse/` e `output/repeat20/`.
 
