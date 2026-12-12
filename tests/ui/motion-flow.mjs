@@ -22,7 +22,7 @@ try {
       hasTouch: true,
       isMobile: true,
     });
-    p.setDefaultTimeout(6000);
+    p.setDefaultTimeout(base.startsWith("https:") ? 30000 : 6000);
     pages.push(p);
     await p.goto(base);
     await tap(p, n ? "Entrar na aldeia" : "Quero narrar");
@@ -116,53 +116,126 @@ try {
   await advance();
   const witch = players[roles.indexOf("Bruxa")];
   const names = pages.map((_, i) => "Pessoa " + i);
-  for (const kind of ["heal", "poison"]) {
-    const save = button(witch, "Guardar a poção");
-    await save.waitFor();
-    const options = (
-      await witch.locator(".power-action .pack-targets button").allInnerTexts()
-    ).map((s) => names.indexOf(s.trim()));
-    assert(options.length && options.every((n) => n > 0));
-    const action = witchAction({
-      me: pages.indexOf(witch),
-      kind,
-      round: 1,
-      options,
-    });
-    assert.equal(action.type, "save");
-    await save.tap();
-    checkPotion(
-      action,
-      names,
-      options,
-      await witch.locator(".confirm-target").innerText(),
-    );
+  if (process.env.QA_USE_POTIONS === "1") {
+    await target(witch, victim);
+    await tap(witch, "Rever a minha escolha");
     await witch
       .getByRole("button", { name: /^Confirmar escolha definitiva/ })
       .tap();
-    checkPotion(
-      action,
-      names,
-      options,
-      await witch.locator(".confirmed-choice").innerText(),
-    );
-    await host.getByText("Poção guardada", { exact: true }).waitFor();
+    await witch.locator(".elixir.poured").waitFor();
     await advance();
+    await witch.locator(".cure-note").waitFor();
+    assert((await witch.locator(".cure-note").innerText()).includes(victim));
+    assert.equal(
+      await witch
+        .locator(".pack-targets")
+        .getByRole("button", { name: victim, exact: true })
+        .count(),
+      0,
+    );
+    assert.equal(await hunter.locator(".cure-note").count(), 0);
+    await target(witch, people[2]);
+    await tap(witch, "Rever a minha escolha");
+    await witch
+      .getByRole("button", { name: /^Confirmar escolha definitiva/ })
+      .tap();
+    await witch.locator(".elixir.poured").waitFor();
+    await advance();
+    await button(host, "Abrir votação").waitFor();
+    assert.match(await host.locator(".table-shortcut").innerText(), /7 vivos/);
+    await tap(host, "Abrir votação");
+    await hunter.locator(".day-candidates").waitFor();
+    assert.equal(await hunter.locator(".day-candidates button").count(), 7);
+    console.log("Witch real UI OK", code);
+  } else {
+    for (const kind of ["heal", "poison"]) {
+      const save = button(witch, "Guardar a poção");
+      await save.waitFor();
+      const options = (
+        await witch
+          .locator(".power-action .pack-targets button")
+          .allInnerTexts()
+      ).map((s) => names.indexOf(s.trim()));
+      assert(options.length && options.every((n) => n > 0));
+      const action = witchAction({
+        me: pages.indexOf(witch),
+        kind,
+        round: 1,
+        options,
+      });
+      assert.equal(action.type, "save");
+      await save.tap();
+      checkPotion(
+        action,
+        names,
+        options,
+        await witch.locator(".confirm-target").innerText(),
+      );
+      await witch
+        .getByRole("button", { name: /^Confirmar escolha definitiva/ })
+        .tap();
+      checkPotion(
+        action,
+        names,
+        options,
+        await witch.locator(".confirmed-choice").innerText(),
+      );
+      await host.getByText("Poção guardada", { exact: true }).waitFor();
+      await advance();
+    }
+    await hunter.locator(".power-action").waitFor();
+    await target(hunter, people[2]);
+    await tap(hunter, "Rever a minha escolha");
+    assert.equal(await hunter.locator(".hunter-seal").count(), 0);
+    assert.equal(
+      await hunter.locator(".confirm-target").innerText(),
+      people[2],
+    );
+    await hunter
+      .getByRole("button", { name: /^Confirmar escolha definitiva/ })
+      .tap();
+    const seal = hunter.locator(".hunter-seal");
+    assert.equal(await animation(seal), "mark-receipt");
+    await hunter.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(await animation(seal), "none");
+    assert(await seal.isVisible());
+    await advance();
+    await tap(host, "Abrir votação");
+    const alive = players.filter(
+      (p) => p !== hunter && names[pages.indexOf(p)] !== people[2],
+    );
+    assert.equal(alive.length, 6);
+    await host.locator(".vote-wait").waitFor();
+    assert.equal(await host.locator(".compact-table").isVisible(), false);
+    assert.equal(await host.locator(".vote-meter").getAttribute("max"), "6");
+    // Split 3–3, then repeat. Nobody can carry a pending vote across ballots.
+    for (const runoff of [false, true]) {
+      for (const [i, p] of alive.entries()) {
+        const name = names[pages.indexOf(alive[1 - (i % 2)])];
+        const choices = p.locator(".day-candidates");
+        await choices.waitFor();
+        if (runoff) {
+          await p.locator(".runoff-call").waitFor();
+          assert.equal(await choices.locator("button").count(), 2);
+          assert(await button(p, "Confirmar voto").isDisabled());
+        }
+        await choices.getByRole("button", { name, exact: true }).tap();
+        await tap(p, "Confirmar voto");
+      }
+      await host.locator(".vote-wait").waitFor({ state: "detached" });
+      await tap(host, "Encerrar votação");
+      if (!runoff) {
+        await host.locator(".runoff-call").waitFor();
+        assert.equal(
+          await animation(host.locator(".runoff-call svg")),
+          "weigh",
+        );
+      }
+    }
+    await button(host, "Adormecer a aldeia").waitFor();
+    assert.match(await host.locator(".table-shortcut").innerText(), /6 vivos/);
+    console.log("Mobile motion OK", code);
   }
-  await hunter.locator(".power-action").waitFor();
-  await target(hunter, people[2]);
-  await tap(hunter, "Rever a minha escolha");
-  assert.equal(await hunter.locator(".hunter-seal").count(), 0);
-  assert.equal(await hunter.locator(".confirm-target").innerText(), people[2]);
-  await hunter
-    .getByRole("button", { name: /^Confirmar escolha definitiva/ })
-    .tap();
-  const seal = hunter.locator(".hunter-seal");
-  assert.equal(await animation(seal), "mark-receipt");
-  await hunter.emulateMedia({ reducedMotion: "reduce" });
-  assert.equal(await animation(seal), "none");
-  assert(await seal.isVisible());
-  console.log("Mobile motion OK", code);
 } finally {
   await browser.close();
 }

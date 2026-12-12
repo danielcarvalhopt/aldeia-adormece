@@ -4,6 +4,25 @@ Usa a subscrição Azure existente e partilha o plano Linux B1 `asp-socios-arcum
 
 ## Estado publicado — 12 de dezembro de 2026
 
+A interface e o servidor correspondem ao commit `9c621e10863676fa120c770b9f71259f23268f26`. O [CI 49029306905](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49029306905) passou os 96 testes e as duas integrações do pacote. A publicação integral incluiu a regra das poções. Não houve migração do armazenamento. O ZIP do CI coincidiu com os diretórios locais `server` e `dist` usados nas [15 partidas](UI-WITCH-QA.md).
+
+Antes da paragem verificámos a data de modificação de `rooms.json` sem ler o conteúdo. Não houve escrita nos dez minutos anteriores. É um indicador de atividade e não uma contagem de sessões. Parámos e voltámos a arrancar apenas a app. O plano partilhado manteve-se em execução.
+
+- Operação Azure `e69bde26-5508-4486-bbf3-53355066be7a`, terminada em 2026-12-12T21:41:13 UTC com `status: 4` e `complete: true`.
+- Artefacto local `output/deploy/ci-49029306905/aldeia.zip`, SHA-256 `8c3e7631ae15b53960845360a7ab9b886b0b7abb7e89d1d2636160462d9af0c5`.
+
+| Ficheiro | SHA-256 do CI e da resposta pública |
+| --- | --- |
+| `index.html` | `fe4d9f0fa08307f7ac033ecb2d6036a3c89b201ac6d50ff112707f102564f145` |
+| `assets/index-BtEElzyX.js` | `9b4f84f9bedfaa13c5f3dfa7c280678dee16d9252e28d455d4f6542a08bf4d4e` |
+| `assets/index-3hUOx7C1.css` | `27e9fd67749c735046e1cb3594735beb27915fd57ea45a33cbdc757f019748ce` |
+
+Durante o arranque, `/health` devolveu inicialmente HTTP 503 e houve pedidos sem resposta dentro do prazo. O Azure confirmou o arranque às 21:43:02 UTC, após cerca de 61 s de verificação do contentor. Dois pedidos de saúde confirmaram HTTP 200 após o arranque. Uma partida pública por WSS com oito jogadores chegou ao fim com 75 decisões e exportação do histórico. Dois ensaios adicionais pela interface confirmaram as duas poções com alvos distintos e o empate repetido. O [Safari com teclado](MOBILE-QA.md#versão-9c621e1-no-azure) passou em 38,903 s.
+
+Para reverter esta versão, usar o ZIP integral do CI 49027030379 com o SHA-256 da secção seguinte. Seguir o procedimento de paragem, publicação e arranque descrito abaixo. Repor apenas o HTML não reverte a regra do servidor.
+
+## Histórico da interface 302e1fe de 12 de dezembro de 2026
+
 | Componente | Commit em produção | Validação |
 | --- | --- | --- |
 | Interface | `302e1fee3857335e96c6e61d3e5c0671ba569d9b` | [CI 49027030379](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49027030379) |
@@ -124,7 +143,7 @@ Com GitHub CLI autenticado no repositório, descarregar o artefacto do run
 pretendido (o exemplo usa a versão mais recente da interface):
 
 ```sh
-CI_RUN=49027030379
+CI_RUN=49029306905
 CI_DIR="output/deploy/ci-$CI_RUN"
 gh run view "$CI_RUN" --json headSha,status,conclusion
 gh run download "$CI_RUN" --name azure-app --dir "$CI_DIR"

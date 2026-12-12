@@ -99,3 +99,7 @@ Depois das [cinco melhorias visuais e duas partidas com votos divididos](UI-MOTI
 ## Interface 302e1fe no Azure
 
 Em 12 de dezembro de 2026, depois da publicação, o XCTest passou em 39,116 s no Safari do iPhone 17e simulado. Verificou o teclado na criação da sala, a escrita e persistência das notas, a entrada por código e nome, a pesquisa de cartas, o detalhe da Vidente e o regresso à navegação. O teste produz 12 capturas. As [15 partidas completas](UI-15-GAMES-QA.md) decorreram separadamente em Chromium mobile local.
+
+## Versão 9c621e1 no Azure
+
+Em 12 de dezembro de 2026, o Safari no iPhone 17e simulado (iOS 27.2) concluiu o XCTest em 38,903 s. O percurso incluiu teclado na criação, notas do narrador, código, nome, pesquisa, detalhe e regresso à navegação. Os ensaios da Bruxa e do desempate correram em Chromium mobile. Ver [resultados da campanha](UI-WITCH-QA.md).
