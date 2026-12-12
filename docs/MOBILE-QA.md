@@ -84,4 +84,14 @@ A repetição do XCTest no iPhone 17e / iOS 27.2 contra a URL Azure **não foi a
 
 Evidência local: `tmp/safari-xctest-20261210-022430/results.xcresult`, `tmp/safari-xctest-20261210-022623/results.xcresult` e `tmp/safari-azure-keyboard-check.png`. A preferência temporária foi removida e o simulador de teste foi encerrado.
 
-Assim, **os formulários com teclado aberto da versão atual não têm uma nova certificação XCTest/Safari**. A última execução completa aprovada continua a ser a de 7 de dezembro descrita acima. A partida mobile de 25 agentes validou a interface em viewport mobile, não um iPhone físico nem o teclado virtual. Antes de declarar esta cobertura atualizada, repetir o comando com o teclado de software efetivamente visível no simulador.
+## Teclado de software no Device Hub
+
+Em 12 de dezembro de 2026 reproduzimos a falha no iPhone 17e com iOS 27.2. Para recuperar o teclado, abrir o dispositivo no Device Hub, tocar num campo editável do Safari e, se só aparecer a barra de acessórios, usar **Device → Keyboard → Toggle Software Keyboard**. Confirmar que as teclas estão visíveis antes de repetir o comando acima. A opção funciona como interruptor. Não a usar se o teclado já estiver aberto.
+
+O XCTest passou duas vezes contra o Azure (41,026 s e 36,359 s). O segundo ensaio substituiu a pausa fixa por uma espera de até seis segundos até que o teclado ocupe mais de 100 pontos de altura dentro do ecrã. O teste guarda a captura também quando a espera expira. O limiar é específico deste ensaio em retrato.
+
+Cada execução produziu 12 capturas do Safari. As pastas locais são `tmp/safari-xctest-20261212-203100` e `tmp/safari-xctest-20261212-203259`. Ver [cenários e limites](UI-20-AGENTS-QA.md). O ensaio cobre formulários, navegação e consulta de cartas no simulador. A partida multijogador usou Chromium em janelas móveis.
+
+## Interface c29b713 no Azure
+
+Depois das [cinco melhorias visuais e duas partidas com votos divididos](UI-MOTION-QA.md), o mesmo teste de Safari passou na versão candidata local em 34,373 s e na versão publicada em 36,102 s. A execução pública gerou 12 capturas em `tmp/safari-xctest-20261212-204951/screenshots/`. Verificámos visualmente o teclado de texto nas notas do narrador e o teclado numérico na entrada do jogador. As animações das partidas foram validadas em Chromium mobile.

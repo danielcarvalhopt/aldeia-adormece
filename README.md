@@ -48,6 +48,9 @@ A revisão mobile cobriu narrador e jogadores em Chromium e, separadamente, Safa
 
 ## Experiência
 
+- A fase ocupa uma linha fixa no cabeçalho. A votação distingue a seleção pendente do voto confirmado e mantém o resumo junto do botão.
+- O Cupido vê a ligação entre os dois nomes na revisão. A alcateia acompanha a linha alterada e as confirmações em falta. O Caçador recebe um selo depois de confirmar. Os estados são legíveis também com movimento reduzido.
+
 - Entrada por código ou convite; nomes únicos; 8–25 jogadores, sem contar o narrador.
 - Modos iniciante, normal e avançado, com escolha de personagens e validações de composição.
 - Carta com rotação 3D, reflexo e inclinação, transições de fase, confirmações animadas e respeito por movimento reduzido.
@@ -102,15 +105,16 @@ Coordenação e grafismo: André do Estaminé. Banda sonora: João Neves. Os 23 
 
 A app está publicada no Azure App Service Linux, partilhando o plano B1 existente `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Usa Node 24, HTTPS/WSS, **uma instância e um processo Node**, com dados privados persistentes em `/home/aldeia-data`.
 
-Estado verificado em **10 de dezembro de 2026**:
+Estado verificado em **12 de dezembro de 2026**.
 
 | Componente | Versão publicada |
 | --- | --- |
-| Servidor e interface | `e9ee8e063ac603316f4ab2f70a6541e47141c419` |
+| Interface | `c29b7136d416ce52d16652768e46116f287c7fd2` |
+| Servidor | `e9ee8e063ac603316f4ab2f70a6541e47141c419` |
 
-Publicação integral validada pelo [CI: 91 testes e duas integrações sobre o ZIP](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/48453510598). Depois do arranque, `/health` respondeu 200, HTML/JS/CSS coincidiram por SHA-256 com o artefacto e uma partida pública de oito jogadores concluiu eleição, desempate e exportação. Antes de publicar, [25 agentes terminaram uma partida de cinco noites pela interface mobile](docs/UI-25-AGENTS-QA.md).
+A atualização da interface foi feita sem reiniciar o servidor. **Recarregar a página** para receber os novos ficheiros. O [CI da versão](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49024330417) passou 91 testes e duas integrações contra o ZIP. Confirmámos os SHA-256 públicos do HTML, do JavaScript e do CSS, a resposta de saúde e uma partida pública completa com oito jogadores.
 
-Esta atualização inclui alterações no servidor e na interface: quem já tinha a app aberta deve recarregar a página. O estado das salas continua em `/home/aldeia-data`. A repetição Safari com teclado ficou inconclusiva por ausência do teclado de software no simulador; não é contabilizada como teste aprovado. [Verificação Safari/iOS e limites](docs/MOBILE-QA.md).
+O [ensaio de votação com 20 agentes](docs/UI-MOTION-QA.md) descreve as duas partidas, os cinco estilos de decisão e os testes de interface. O [procedimento Safari](docs/MOBILE-QA.md#teclado-de-software-no-device-hub) explica como ativar o teclado no simulador.
 
 O [guia de deployment](docs/DEPLOYMENT.md) inclui o diagrama, configuração, preparação do pacote, comandos de publicação e recuperação:
 

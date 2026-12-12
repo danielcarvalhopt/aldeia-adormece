@@ -2,7 +2,28 @@
 
 Usa a subscrição Azure existente e partilha o plano Linux B1 `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Branch principal: `master`. App: https://aldeia-adormece-dc.azurewebsites.net.
 
-## Estado publicado — 10 de dezembro de 2026
+## Estado publicado — 12 de dezembro de 2026
+
+| Componente | Commit em produção | Validação |
+| --- | --- | --- |
+| Interface | `c29b7136d416ce52d16652768e46116f287c7fd2` | [CI 49024330417](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49024330417) |
+| Servidor | `e9ee8e063ac603316f4ab2f70a6541e47141c419` | [CI 48453510598](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/48453510598) |
+
+A publicação foi estática, sem reinício e sem alteração do servidor, protocolo, armazenamento ou plano. Os 91 testes Node e as duas integrações do ZIP passaram em Linux. O diretório `dist` do CI era idêntico ao da versão candidata local. Ver [testes e decisões dos 20 agentes](UI-MOTION-QA.md).
+
+| Ficheiro | Operação Azure | SHA-256 público e do CI |
+| --- | --- | --- |
+| `assets/index-VNKHOOLZ.js` | `89a81a96-2f77-46a8-9223-c39d3f291bb6` | `f314cf814b102ac1b2c143a139d40f301a15814692bc5c05993725befa7fd494` |
+| `assets/index-DXPleBWV.css` | `66064be3-855e-4a1e-8a8c-fa1418586226` | `605fc865e93b197582c86f69d4e339e34f03e6632c1082a34b9f96286510c1b9` |
+| `index.html` | `fbb870bd-a871-4ea9-97c9-abb90ed76abd` | `1577f055edb119c6a130c4157397e4bb714e581c49a241d53b819ce951f0a543` |
+
+As três operações terminaram com `status: 4` e `complete: true`. O HTML foi publicado por último às 20:49:45 UTC. O ZIP de origem está em `output/deploy/ci-49024330417/aldeia.zip`, com SHA-256 `d5be178d0e66cc009ccf96e3d01abf27002ab7bf001cf177d921a650efced3c6`. A mesma pasta contém as respostas de publicação, os ficheiros públicos e o resultado WSS.
+
+Depois da publicação, `/health` respondeu HTTP 200. A sala descartável 612714 terminou uma partida WSS de oito jogadores com 75 decisões, incluindo eleição, desempate, privacidade das projeções e exportação final. O [XCTest em Safari](MOBILE-QA.md#interface-c29b713-no-azure) passou em 36,102 s com o teclado aberto nos dois perfis. Recarregar a página para usar a nova interface.
+
+Para reverter só esta alteração, verificar os recursos da versão anterior e repor o HTML do CI 48453510598. O SHA-256 do HTML anterior é `3816bb5cce226b544f8842dc5ecba6c382823010498a7ace957d56629751b032`.
+
+## Histórico da publicação integral de 10 de dezembro de 2026
 
 | Componente | Versão | Validação |
 | --- | --- | --- |
@@ -19,7 +40,7 @@ Validação depois da publicação:
 - HTML, JavaScript e CSS públicos idênticos por SHA-256 aos ficheiros do artefacto.
 - Sala descartável **908384**, narrador e oito clientes WSS: partida completa, eleição digital, desempate privado, resultado final e exportação com 58 decisões. Histórico privado do narrador ausente nas projeções dos jogadores. Confirmada limpeza do temporizador ao abrir a votação.
 - Antes da publicação, [25 agentes completaram uma partida pela interface mobile](UI-25-AGENTS-QA.md): cinco noites, 101 votos diurnos e 217 decisões, com validação das correções e recuperação das 26 sessões.
-- Safari/iPhone: a repetição pós-deployment não validou o teclado de software. O simulador mostrou apenas a barra de acessórios e falhou a pré-condição de teclado visível, mesmo após reinício. Não é registada como aprovação; [evidência e limites](MOBILE-QA.md#tentativa-pós-deployment--10-de-dezembro-de-2026).
+- Em 12 de dezembro de 2026, o Safari no simulador iPhone 17e passou duas execuções do XCTest sobre a app publicada. A ativação do teclado de software resolveu o bloqueio de 10 de dezembro. Ver [procedimento e limites](MOBILE-QA.md#teclado-de-software-no-device-hub) e [ensaio com 20 jogadores](UI-20-AGENTS-QA.md). As correções desse ensaio entraram na atualização de 12 de dezembro.
 
 Esta versão corrige avisos e confirmações mobile, leitura das eliminações, seleção dos votos, temporizador entre fases e explicação do objetivo dos Apaixonados no resultado. Inclui alterações no servidor e interface: **recarregar as páginas já abertas**. Os dados mantêm-se fora de `wwwroot`, em `/home/aldeia-data`.
 
@@ -84,10 +105,10 @@ referem-se apenas à app `aldeia-adormece-dc`, no grupo `rg-socios-arcum`.
 ### Obter o pacote validado
 
 Com GitHub CLI autenticado no repositório, descarregar o artefacto do run
-pretendido (o exemplo é o deployment integral atualmente publicado):
+pretendido (o exemplo usa a versão mais recente da interface):
 
 ```sh
-CI_RUN=48453510598
+CI_RUN=49024330417
 CI_DIR="output/deploy/ci-$CI_RUN"
 gh run view "$CI_RUN" --json headSha,status,conclusion
 gh run download "$CI_RUN" --name azure-app --dir "$CI_DIR"
