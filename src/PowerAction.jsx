@@ -1,5 +1,13 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Check, Shield, Heart, Flame, Feather } from "lucide-react";
+import {
+  Check,
+  Shield,
+  Heart,
+  Flame,
+  Feather,
+  FlaskConical,
+  Eye,
+} from "lucide-react";
 import { role } from "./game-data";
 const help = {
   cupido: "Escolhe duas pessoas para se apaixonarem. Podes ser uma delas.",
@@ -105,7 +113,18 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
                 : "Não usar o poder";
   return (
     <section ref={panel} className="power-action" aria-label="A tua ação">
-      <Icon size={28} />
+      {["cura", "veneno"].includes(action.id) ? (
+        <span
+          aria-hidden="true"
+          className={`elixir ${action.id} ${action.submitted && selectedTargets.length ? "poured" : ""}`}
+        >
+          <FlaskConical size={34} />
+        </span>
+      ) : action.id === "vidente" ? (
+        <Eye className="seer-eye" size={28} />
+      ) : (
+        <Icon size={28} />
+      )}
       {action.submitted ? (
         <h2>A aguardar o narrador</h2>
       ) : (
@@ -113,13 +132,29 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
           {" "}
           <span className="eyebrow">É a tua vez</span>
           <h2>{action.title}</h2>
-          <p>
-            {help[action.id] ||
-              (action.kind === "ack"
-                ? "Consulta a tua carta e confirma que compreendeste o teu papel."
-                : `Escolhe ${action.count} ${action.count === 1 ? "pessoa" : "pessoas"}, ou passa se não quiseres usar o poder.`)}
-          </p>
+          {!(action.id === "veneno" && action.healedName) && (
+            <p>
+              {help[action.id] ||
+                (action.kind === "ack"
+                  ? "Consulta a tua carta e confirma que compreendeste o teu papel."
+                  : `Escolhe ${action.count} ${action.count === 1 ? "pessoa" : "pessoas"}, ou passa se não quiseres usar o poder.`)}
+            </p>
+          )}
         </>
+      )}
+      {action.id === "veneno" && (
+        <p className="cure-note">
+          {action.healedName ? (
+            <>
+              Curaste <strong>{action.healedName}</strong> esta noite. Escolhe
+              outra pessoa ou guarda o veneno.
+            </>
+          ) : action.cureUsed ? (
+            "Cura usada numa noite anterior."
+          ) : (
+            "Ainda tens a poção curativa."
+          )}
+        </p>
       )}
       {action.partner && (
         <div className="lover-reveal">

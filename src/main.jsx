@@ -6,6 +6,7 @@ import { readNoteDraft, writeNoteDraft } from "./note-draft.js";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  Scale,
   Moon,
   Sun,
   ArrowRight,
@@ -391,20 +392,22 @@ function App() {
             </button>
           )}
           <div className="room-content">
-            {state.isHost && state.phase !== "lobby" && (
-              <button
-                className="table-shortcut"
-                onClick={() => setTab("village")}
-              >
-                <Users size={16} />
-                <span>Estado completo da mesa</span>
-                <strong>
-                  {state.players.filter((p) => p.alive).length} vivos ·{" "}
-                  {state.players.filter((p) => !p.alive).length} eliminados
-                </strong>
-                <ChevronRight size={15} />
-              </button>
-            )}
+            {state.isHost &&
+              tab === "game" &&
+              !["lobby", "ended"].includes(state.phase) && (
+                <button
+                  className="table-shortcut"
+                  onClick={() => setTab("village")}
+                >
+                  <Users size={16} />
+                  <span>Estado completo da mesa</span>
+                  <strong>
+                    {state.players.filter((p) => p.alive).length} vivos ·{" "}
+                    {state.players.filter((p) => !p.alive).length} eliminados
+                  </strong>
+                  <ChevronRight size={15} />
+                </button>
+              )}
             {tab === "cards" ? (
               <Catalogue state={state} onCard={setDetail} />
             ) : tab === "notes" && state.isHost ? (
@@ -1137,6 +1140,22 @@ function Catalogue({ state, onCard }) {
     </section>
   );
 }
+function Runoff({ state }) {
+  return (
+    <div className="runoff-call" role="status">
+      <Scale size={23} aria-hidden="true" />
+      <div>
+        <strong>Desempate</strong>
+        <span>
+          {state.players
+            .filter((p) => state.tie?.includes(p.id))
+            .map((p) => p.name)
+            .join(" · ")}
+        </span>
+      </div>
+    </div>
+  );
+}
 function Narrator({ state, act, busy, onCard }) {
   const [targets, setTargets] = useState([]),
     [reserve, setReserve] = useState(null),
@@ -1324,6 +1343,7 @@ function Narrator({ state, act, busy, onCard }) {
           </>
         ) : state.phase === "vote" ? (
           <>
+            {state.runoff && <Runoff state={state} />}
             <h2 className="vote-title">
               {state.runoff ? "Vamos desempatar." : "A aldeia vota."}
             </h2>
@@ -1333,6 +1353,23 @@ function Narrator({ state, act, busy, onCard }) {
             <p className="vote-progress" role="status">
               {state.voteCount} de {eligibleVoters} jogadores votaram.
             </p>
+            <progress
+              className="vote-meter"
+              aria-label="Votos recebidos"
+              value={state.voteCount}
+              max={eligibleVoters || 1}
+            />
+            {state.voteCount < eligibleVoters && (
+              <details className="vote-wait">
+                <summary>Quem falta votar?</summary>
+                <p>
+                  {state.players
+                    .filter((p) => p.alive && !p.jailed && !state.votes[p.id])
+                    .map((p) => p.name)
+                    .join(" · ")}
+                </p>
+              </details>
+            )}
             <VoteResults key={String(state.runoff)} state={state} />
             {state.players.some((p) => p.offline && p.alive) && (
               <details className="manual-votes">
@@ -1496,8 +1533,12 @@ function Player({ state, send, onCard, busy }) {
     document.addEventListener("visibilitychange", hide);
     return () => document.removeEventListener("visibilitychange", hide);
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     setTarget("");
+    if (state.phase === "vote" && state.runoff)
+      document
+        .querySelector(".runoff-call")
+        ?.scrollIntoView({ block: "start", behavior: "instant" });
   }, [state.phase, state.round, state.runoff]);
   const me = state.me,
     r = role(me.role);
@@ -1685,17 +1726,22 @@ function Player({ state, send, onCard, busy }) {
           </>
         ) : state.phase === "vote" ? (
           <>
+            {state.runoff && <Runoff state={state} />}
             <h2 className="vote-title">De quem desconfias?</h2>
             {me.jailed ? (
               <p>Estás preso. Hoje não podes falar nem votar.</p>
             ) : (
               <>
+                {state.runoff && <Runoff state={state} />}
                 <p>
                   {state.runoff
                     ? "Há um empate. Vota novamente entre os suspeitos."
                     : "Podes mudar o voto até ao fecho."}
                 </p>
-                <div className="vote-options day-candidates">
+                <div
+                  key={String(state.runoff)}
+                  className="vote-options day-candidates"
+                >
                   {state.players
                     .filter(
                       (p) =>
@@ -1733,7 +1779,7 @@ function Player({ state, send, onCard, busy }) {
                       <p>Seleciona uma pessoa.</p>
                     ) : pendingVote ? (
                       <p>
-                        Por confirmar — {nameOf(target)}.
+                        Por confirmar — <strong>{nameOf(target)}</strong>.
                         {me.vote && (
                           <> Continua a contar o voto em {nameOf(me.vote)}.</>
                         )}
@@ -2103,8 +2149,12 @@ function End({ state, act, onCard }) {
         </div>
       )}
       <div className="end-roster">
-        {state.players.map((p) => (
-          <button key={p.id} onClick={() => onCard(role(p.role))}>
+        {state.players.map((p, i) => (
+          <button
+            style={{ "--reveal-delay": Math.min(i, 12) * 45 + "ms" }}
+            key={p.id}
+            onClick={() => onCard(role(p.role))}
+          >
             <img src={img(p.role)} alt="" />
             <strong>{p.name}</strong>
             <span>{role(p.role)?.name}</span>

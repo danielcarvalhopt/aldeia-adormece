@@ -196,6 +196,12 @@ function available(g, s) {
   if (s === "inquisidor" && wolf(p)) return false;
   return true;
 }
+// Livro, pp. 11 e 23. As duas poções podem ser usadas na mesma noite,
+// mas o veneno é para «outro jogador». O registo persiste após reconexão.
+function healedTonight(g) {
+  return g.events?.find((e) => e.round === g.round && e.kind === "cura")
+    ?.targets[0];
+}
 export function stepDetails(g) {
   const s = g.queue[0];
   if (!s) return null;
@@ -236,6 +242,10 @@ export function stepDetails(g) {
     targets = targets.filter((p) => wolf(p) && p.role !== "lobo-judas");
   if (s === "cura")
     targets = targets.filter((p) => g.bites?.includes(p.id) && !wolf(p));
+  if (s === "veneno") {
+    const healed = healedTonight(g);
+    if (healed) targets = targets.filter((p) => p.id !== healed.id);
+  }
   if (s === "menino-selvagem")
     targets = targets.filter((p) => p.role !== "menino-selvagem");
   if (
@@ -1190,6 +1200,9 @@ function personalTurn(g, turn, p) {
   const s = turn.step.id;
   return {
     key: turn.key,
+    ...(s === "veneno"
+      ? { healedName: healedTonight(g)?.name, cureUsed: !!p.used.cura }
+      : {}),
     id: s,
     title: turn.step.title,
     kind:

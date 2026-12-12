@@ -4557,3 +4557,164 @@ summary:focus-visible {
     margin-bottom: 9px;
   }
 }
+
+/* Private turn cues and mobile ballots */
+.runoff-call,
+.cure-note {
+  background: #10232f;
+  border: 1px solid #bc996a80;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  color: #f4dfbb;
+}
+.runoff-call {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  scroll-margin-top: 6px;
+}
+.runoff-call svg {
+  flex: none;
+  color: #f8bc74;
+}
+.runoff-call span {
+  display: block;
+  font-size: 14px;
+}
+.vote-meter {
+  display: block;
+  width: 100%;
+  height: 6px;
+  accent-color: #dfa565;
+  margin: 4px 0 10px;
+}
+.vote-wait {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.vote-wait summary {
+  padding: 10px 0;
+  cursor: pointer;
+  color: #f3c68b;
+}
+.elixir {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  color: #86e2bd;
+}
+.elixir.veneno {
+  color: #dc9de8;
+}
+.elixir::before {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  width: 19px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+  transform-origin: bottom;
+}
+.elixir.poured::before {
+  transform: scaleY(0);
+}
+@media (max-width: 800px) {
+  .game-grid .compact-table,
+  .game-grid .host-tip {
+    display: none;
+  }
+  .game-grid > aside:not(:has(.technical-win)) {
+    display: none;
+  }
+  .narrative-panel:has(.vote-meter) .vote-title {
+    font-size: 17px;
+    margin: 6px 0;
+  }
+  .narrative-panel:has(.vote-meter) .narrator-script {
+    margin: 0 0 8px;
+    padding: 12px;
+  }
+  .narrative-panel .vote-progress {
+    margin: 8px 0 4px;
+  }
+  .narrative-panel .vote-leaders {
+    margin: 8px 0;
+  }
+  .ballot-confirmation {
+    bottom: 14px;
+    box-shadow:
+      0 16px #0e202e,
+      0 -5px 14px #08172566;
+  }
+  .ballot-confirmation .vote-feedback {
+    overflow-wrap: anywhere;
+  }
+  .ballot-confirmation .vote-feedback strong {
+    color: #ffd39a;
+  }
+  .day-candidates button {
+    scroll-margin-bottom: 165px;
+  }
+  .app.in-room .room-content:has(.ballot-confirmation) .player-layout {
+    padding-bottom: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .runoff-call svg {
+    animation: weigh 660ms ease-out;
+  }
+  .elixir.poured {
+    animation: tilt-flask 620ms ease-in-out;
+  }
+  .elixir.poured::before {
+    animation: empty-flask 520ms ease-in;
+  }
+  .seer-eye {
+    animation: open-eye 450ms ease-out;
+  }
+  .end-roster button {
+    animation: deal-final 350ms ease-out var(--reveal-delay) backwards;
+  }
+}
+@keyframes weigh {
+  0% {
+    transform: rotate(-25deg);
+  }
+  45% {
+    transform: rotate(15deg);
+  }
+  75% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes tilt-flask {
+  45%,
+  65% {
+    transform: rotate(110deg);
+  }
+}
+@keyframes empty-flask {
+  0%,
+  35% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+@keyframes open-eye {
+  from {
+    transform: scaleY(0.08);
+    opacity: 0.2;
+  }
+}
+@keyframes deal-final {
+  from {
+    opacity: 0;
+    transform: translateY(8px) rotateX(-20deg);
+  }
+}

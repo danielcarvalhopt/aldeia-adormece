@@ -262,3 +262,34 @@ test("narrador só pode preencher escolhas de participantes sem telemóvel", () 
   action(g, "advance");
   assert.equal(g.players[3].lover, g.players[4].id);
 });
+
+for (const victim of [2, 3]) {
+  test(`Bruxa não pode envenenar quem curou esta noite (alvo ${victim})`, () => {
+    let g = game("bruxa", "cura");
+    const witch = g.players[2].id,
+      id = g.players[victim].id;
+    g.queue = ["cura", "veneno"];
+    g.pending = g.bites = [id];
+    g.pendingCauses = { [id]: [{ kind: "alcateia", actors: [] }] };
+    submitPower(g, witch, { key: my(g).key, targets: [id] });
+    action(g, "advance");
+    g = JSON.parse(JSON.stringify(g));
+    const turn = my(g);
+    assert.equal(turn.healedName, g.players[victim].name);
+    assert(!turn.targets.some((t) => t.id === id));
+    assert.equal(my(g, 4), null);
+    assert.throws(
+      () => submitPower(g, witch, { key: turn.key, targets: [id] }),
+      /inválida/,
+    );
+    assert.throws(() => advance(g, { targets: [id] }), /inválida/);
+    const later = structuredClone(g);
+    later.round++;
+    assert(my(later).targets.some((t) => t.id === id));
+    assert.equal(my(later).healedName, undefined);
+    submitPower(g, witch, { key: turn.key, targets: [g.players[4].id] });
+    action(g, "advance");
+    assert(g.players[victim].alive);
+    assert(!g.players[4].alive);
+  });
+}

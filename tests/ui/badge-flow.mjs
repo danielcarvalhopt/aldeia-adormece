@@ -160,7 +160,7 @@ try {
   );
   assert(
     boundsSummary.y + boundsSummary.height <=
-      (await pp.locator(".room-tabs").boundingBox()).y,
+      (await pp.locator(".room-tabs").boundingBox()).y - 12,
   );
   assert((await summary.innerText()).includes(await last.innerText()));
   await pp.setViewportSize({ width: 390, height: 844 });
