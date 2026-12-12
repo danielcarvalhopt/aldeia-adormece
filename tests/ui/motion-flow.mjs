@@ -1,5 +1,6 @@
 // Disposable local room. All actions use the same controls as the players.
 import { chromium } from "playwright-core";
+import { witchAction, checkPotion } from "./witch.mjs";
 import assert from "node:assert/strict";
 const base = process.env.BASE_URL || "http://127.0.0.1:3018";
 const browser = await chromium.launch({
@@ -41,7 +42,7 @@ try {
   await host.locator(".special-picker summary").click();
   for (const label of await host.locator(".special-picker label").all()) {
     const input = label.locator("input");
-    const wanted = ["Cupido", "Caçador"].includes(
+    const wanted = ["Cupido", "Caçador", "Bruxa"].includes(
       (await label.innerText()).trim(),
     );
     if ((await input.isChecked()) !== wanted) {
@@ -64,7 +65,7 @@ try {
   const roles = await Promise.all(
     players.map(async (p) => {
       await tap(p, "Revelar a minha carta");
-      const name = await p.locator(".my-role h2").innerText();
+      const name = await p.locator(".card-tools h2").innerText();
       await tap(p, "Ocultar a minha carta");
       return name;
     }),
@@ -86,7 +87,16 @@ try {
   await tap(cupid, "Voltar à escolha");
   assert.equal(await cupid.locator(".cupid-thread").count(), 0);
   await tap(cupid, "Rever a minha escolha");
-  await tap(cupid, "Confirmar escolha definitiva");
+  assert.equal(
+    await cupid.locator(".confirm-target").innerText(),
+    people.slice(0, 2).join(" e "),
+  );
+  await cupid
+    .getByRole("button", { name: /^Confirmar escolha definitiva/ })
+    .tap();
+  await cupid.getByText("A aguardar o narrador").waitFor();
+  assert.equal(await cupid.getByText("É a tua vez").count(), 0);
+  assert.equal(await cupid.locator(".power-action > p").count(), 0);
   await advance();
   for (const name of people.slice(0, 2))
     await tap(pages[Number(name.split(" ")[1])], "Compreendi");
@@ -104,11 +114,49 @@ try {
   assert.match(await host.locator(".consensus-status").innerText(), /Falta/);
   for (const wolf of wolves) await tap(wolf, "Confirmar o alvo da alcateia");
   await advance();
+  const witch = players[roles.indexOf("Bruxa")];
+  const names = pages.map((_, i) => "Pessoa " + i);
+  for (const kind of ["heal", "poison"]) {
+    const save = button(witch, "Guardar a poção");
+    await save.waitFor();
+    const options = (
+      await witch.locator(".power-action .pack-targets button").allInnerTexts()
+    ).map((s) => names.indexOf(s.trim()));
+    assert(options.length && options.every((n) => n > 0));
+    const action = witchAction({
+      me: pages.indexOf(witch),
+      kind,
+      round: 1,
+      options,
+    });
+    assert.equal(action.type, "save");
+    await save.tap();
+    checkPotion(
+      action,
+      names,
+      options,
+      await witch.locator(".confirm-target").innerText(),
+    );
+    await witch
+      .getByRole("button", { name: /^Confirmar escolha definitiva/ })
+      .tap();
+    checkPotion(
+      action,
+      names,
+      options,
+      await witch.locator(".confirmed-choice").innerText(),
+    );
+    await host.getByText("Poção guardada", { exact: true }).waitFor();
+    await advance();
+  }
   await hunter.locator(".power-action").waitFor();
   await target(hunter, people[2]);
   await tap(hunter, "Rever a minha escolha");
   assert.equal(await hunter.locator(".hunter-seal").count(), 0);
-  await tap(hunter, "Confirmar escolha definitiva");
+  assert.equal(await hunter.locator(".confirm-target").innerText(), people[2]);
+  await hunter
+    .getByRole("button", { name: /^Confirmar escolha definitiva/ })
+    .tap();
   const seal = hunter.locator(".hunter-seal");
   assert.equal(await animation(seal), "mark-receipt");
   await hunter.emulateMedia({ reducedMotion: "reduce" });

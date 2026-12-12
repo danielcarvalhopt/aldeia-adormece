@@ -106,14 +106,21 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
   return (
     <section ref={panel} className="power-action" aria-label="A tua ação">
       <Icon size={28} />
-      <span className="eyebrow">É a tua vez</span>
-      <h2>{action.title}</h2>
-      <p>
-        {help[action.id] ||
-          (action.kind === "ack"
-            ? "Consulta a tua carta e confirma que compreendeste o teu papel."
-            : `Escolhe ${action.count} ${action.count === 1 ? "pessoa" : "pessoas"}, ou passa se não quiseres usar o poder.`)}
-      </p>
+      {action.submitted ? (
+        <h2>A aguardar o narrador</h2>
+      ) : (
+        <>
+          {" "}
+          <span className="eyebrow">É a tua vez</span>
+          <h2>{action.title}</h2>
+          <p>
+            {help[action.id] ||
+              (action.kind === "ack"
+                ? "Consulta a tua carta e confirma que compreendeste o teu papel."
+                : `Escolhe ${action.count} ${action.count === 1 ? "pessoa" : "pessoas"}, ou passa se não quiseres usar o poder.`)}
+          </p>
+        </>
+      )}
       {action.partner && (
         <div className="lover-reveal">
           <Heart size={24} />
@@ -134,10 +141,6 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
           <div>
             <strong>Escolha confirmada.</strong>
             <p className="confirmed-choice">{summary}</p>
-            <p>
-              Aguarda que o narrador conclua o chamamento. A tua escolha ficou
-              guardada.
-            </p>
           </div>
         </div>
       ) : (
@@ -265,11 +268,16 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
               }
             >
               <Check size={18} />
-              {review
-                ? "Confirmar escolha definitiva"
-                : action.kind === "ack"
-                  ? "Compreendi"
-                  : "Rever a minha escolha"}
+              {review ? (
+                <span>
+                  Confirmar escolha definitiva
+                  <small className="confirm-target">{summary}</small>
+                </span>
+              ) : action.kind === "ack" ? (
+                "Compreendi"
+              ) : (
+                "Rever a minha escolha"
+              )}
             </button>
           </div>
         </>
@@ -301,7 +309,9 @@ export function PowerMonitor({ turn, state, act, busy }) {
                   ? `Carta: ${role(state.step.reserve[p.choice.reserve]).name}`
                   : p.choice.use
                     ? "Usar o poder"
-                    : "Confirmou / passou")}
+                    : ["cura", "veneno"].includes(state.step.id)
+                      ? "Poção guardada"
+                      : "Confirmou / passou")}
             </p>
           )}
           {p.offline && !p.submitted && (

@@ -1,3 +1,4 @@
+import { voteSummary } from "./vote-summary";
 import BadgeElection from "./BadgeElection.jsx";
 import { DecisionHistory, ExportHistory } from "./DecisionHistory.jsx";
 import { observeKeyboardViewport } from "./keyboard-viewport.js";
@@ -1159,20 +1160,9 @@ function Narrator({ state, act, busy, onCard }) {
             ? [...prev, id]
             : prev,
     );
-  const progress =
-    state.phase === "night"
-      ? "A noite guarda os segredos."
-      : state.phase === "vote"
-        ? "A aldeia escolhe o seu destino."
-        : "O silêncio deu lugar à suspeita.";
   return (
     <div className="game-grid">
       <section className="panel narrative-panel">
-        <div className="phase-label">
-          {state.phase === "night" ? <Moon size={18} /> : <Sun size={18} />}{" "}
-          {state.phase === "night" ? "Noite" : "Dia"} {state.round}
-          <span>{progress}</span>
-        </div>
         {state.feedback && (
           <div className="secret-feedback">
             <EyeOff size={18} />
@@ -1220,15 +1210,7 @@ function Narrator({ state, act, busy, onCard }) {
                 act={act}
                 busy={busy}
               />
-            ) : !step.enabled ? (
-              <div className="hint">
-                <Moon size={20} />
-                <span>
-                  Esta personagem não pode usar o poder. Faz o chamamento na
-                  mesma, para não revelar informação à aldeia.
-                </span>
-              </div>
-            ) : (
+            ) : !step.enabled ? null : (
               <>
                 {step.id === "alcateia" ? (
                   <PackPanel state={state} act={act} busy={busy} />
@@ -1310,9 +1292,9 @@ function Narrator({ state, act, busy, onCard }) {
                 </button>
               )}
             <div className="step-footer">
-              <span>
-                Após a confirmação, lê a frase de fecho do guião e continua.
-              </span>
+              {step.enabled && (
+                <span>Após a confirmação, lê a frase de fecho e continua.</span>
+              )}
               <button
                 className="primary"
                 disabled={
@@ -1342,18 +1324,16 @@ function Narrator({ state, act, busy, onCard }) {
           </>
         ) : state.phase === "vote" ? (
           <>
-            <div className="narration-heading">
-              <Vote size={36} />
-              <h2>{state.runoff ? "Vamos desempatar." : "A aldeia vota."}</h2>
-              <p>
-                Os jogadores votam nos seus telemóveis. O voto da Insígnia vale
-                por dois.
-              </p>
-            </div>
+            <h2 className="vote-title">
+              {state.runoff ? "Vamos desempatar." : "A aldeia vota."}
+            </h2>
+            {state.badge && (
+              <p className="muted small">O voto da Insígnia vale por dois.</p>
+            )}
             <p className="vote-progress" role="status">
               {state.voteCount} de {eligibleVoters} jogadores votaram.
             </p>
-            <VoteResults state={state} />
+            <VoteResults key={String(state.runoff)} state={state} />
             {state.players.some((p) => p.offline && p.alive) && (
               <details className="manual-votes">
                 <summary>Registar votos dos jogadores sem telemóvel</summary>
@@ -1398,6 +1378,7 @@ function Narrator({ state, act, busy, onCard }) {
             <button
               className="primary full"
               disabled={busy}
+              id="close-vote"
               onClick={() => act("closeVote")}
             >
               Encerrar votação <ArrowRight size={18} />
@@ -1529,18 +1510,35 @@ function Player({ state, send, onCard, busy }) {
   const eventsFirst = activeAction || !me.alive;
   const pendingVote = target && target !== me.vote;
   const nameOf = (id) => state.players.find((p) => p.id === id)?.name;
+  const privateInbox = me.notes.length > 0 && (
+    <details
+      ref={inbox}
+      className="private-inbox"
+      key={`${me.id}:${me.notes.length}`}
+    >
+      <summary>
+        <EyeOff size={16} /> Informações secretas · {me.notes.length}
+      </summary>
+      {me.notes.map((note, i) => (
+        <p key={i}>{note}</p>
+      ))}
+    </details>
+  );
   const personalCard = (
     <section className="player-card-area">
-      <div className="phase-label">
-        {state.phase === "night" ? <Moon size={17} /> : <Sun size={17} />}{" "}
-        {state.phase === "night" ? "Noite" : "Dia"} {state.round}
-        <span>
-          {revealed
-            ? "Carta visível"
-            : me.alive
-              ? "Carta oculta"
-              : "A tua história fica na aldeia."}
-        </span>
+      <div className="card-tools">
+        <div>
+          {revealed && <h2>{r.name}</h2>}
+          <span>{revealed ? "Carta visível" : "Carta oculta"}</span>
+        </div>
+        <button
+          className="text-button"
+          onClick={() => onCard(r)}
+          aria-label="O que faz a minha carta?"
+        >
+          <BookOpen size={16} />
+          Poder
+        </button>
       </div>
       <button
         className={`secret-card ${revealed ? "revealed" : ""} ${instantHide ? "privacy-reset" : ""}`}
@@ -1565,6 +1563,7 @@ function Player({ state, send, onCard, busy }) {
         <div className="card-rotor">
           <div className="card-face card-front" aria-hidden={!revealed}>
             <img
+              className={r.id === "aldeao" ? "villager-art" : undefined}
               src={r.image}
               alt={revealed ? `A tua carta: ${r.name}` : ""}
               draggable="false"
@@ -1594,14 +1593,8 @@ function Player({ state, send, onCard, busy }) {
           ? "Toca na carta para voltar a escondê-la."
           : "Confirma que ninguém está a espreitar."}
       </p>
-      {!revealed && (
-        <button className="text-button own-role-help" onClick={() => onCard(r)}>
-          <BookOpen size={16} /> O que faz a minha carta?
-        </button>
-      )}
       {revealed && (
         <div className="my-role">
-          <h2>{r.name}</h2>
           <span className={`team-tag ${me.team}`}>
             {me.team === "lobos" ? "Jogas pela alcateia" : "Jogas pela aldeia"}
           </span>
@@ -1611,9 +1604,6 @@ function Player({ state, send, onCard, busy }) {
               Foste convertido em Lobo. Conservas o poder da tua personagem.
             </div>
           )}
-          <button className="secondary full" onClick={() => onCard(r)}>
-            <BookOpen size={17} /> O que faz a minha carta?
-          </button>
           {me.lover && (
             <p className="private-note">
               <Heart size={16} /> Estás apaixonado por {me.lover}.
@@ -1638,6 +1628,7 @@ function Player({ state, send, onCard, busy }) {
     <div className={`player-layout ${eventsFirst ? "has-action" : ""}`}>
       {!eventsFirst && personalCard}
       <section className="player-events panel">
+        {state.phase === "vote" && privateInbox}
         {state.badgeElection && me.alive ? (
           <BadgeElection state={state} send={send} busy={busy} />
         ) : state.myAction ? (
@@ -1694,8 +1685,7 @@ function Player({ state, send, onCard, busy }) {
           </>
         ) : state.phase === "vote" ? (
           <>
-            <Vote className="large-icon" size={32} />
-            <h2>Em quem desconfias?</h2>
+            <h2 className="vote-title">De quem desconfias?</h2>
             {me.jailed ? (
               <p>Estás preso. Hoje não podes falar nem votar.</p>
             ) : (
@@ -1703,7 +1693,7 @@ function Player({ state, send, onCard, busy }) {
                 <p>
                   {state.runoff
                     ? "Há um empate. Vota novamente entre os suspeitos."
-                    : "Escolhe quem deve ser eliminado. Podes mudar o voto até o narrador encerrar."}
+                    : "Podes mudar o voto até ao fecho."}
                 </p>
                 <div className="vote-options day-candidates">
                   {state.players
@@ -1791,20 +1781,7 @@ function Player({ state, send, onCard, busy }) {
             <BookOpen size={16} /> Consultar a minha carta
           </button>
         )}
-        {me.notes.length > 0 && (
-          <details
-            ref={inbox}
-            className="private-inbox"
-            key={`${me.id}:${me.notes.length}`}
-          >
-            <summary>
-              <EyeOff size={16} /> Informações secretas · {me.notes.length}
-            </summary>
-            {me.notes.map((note, i) => (
-              <p key={i}>{note}</p>
-            ))}
-          </details>
-        )}
+        {state.phase !== "vote" && privateInbox}
         {state.phase !== "night" && (
           <div className="player-news">
             {state.log.slice(0, 5).map((l, i) => (
@@ -1825,26 +1802,64 @@ function Player({ state, send, onCard, busy }) {
   );
 }
 function VoteResults({ state }) {
+  const { candidates, top, tied } = voteSummary(
+    state.players,
+    state.tally,
+    state.tie,
+  );
   const max = Math.max(1, ...Object.values(state.tally));
   return (
-    <div className="vote-results">
-      {state.players
-        .filter(
-          (p) =>
-            p.alive && !p.immune && (!state.tie || state.tie.includes(p.id)),
-        )
-        .map((p) => (
+    <>
+      <div className="vote-leaders" aria-live="polite">
+        <strong>
+          {!top.length
+            ? "Ainda sem votos"
+            : tied
+              ? "Empate na liderança · " + tied + " pessoas"
+              : "Mais votados"}
+        </strong>
+        {top.map((p) => (
           <div key={p.id}>
             <span>{p.name}</span>
-            <div className="vote-bar">
-              <i
-                style={{ width: `${((state.tally[p.id] || 0) / max) * 100}%` }}
-              />
-            </div>
-            <strong>{state.tally[p.id] || 0}</strong>
+            <b>{state.tally[p.id]}</b>
           </div>
         ))}
-    </div>
+        {tied > 2 && (
+          <small>
+            Mais {tied - 2} em igualdade. Consulta a contagem completa.
+          </small>
+        )}
+      </div>
+      <details className="vote-breakdown">
+        <summary>Contagem completa · {candidates.length}</summary>
+        <button
+          type="button"
+          className="text-button"
+          onClick={() => {
+            const button = document.getElementById("close-vote");
+            button.focus({ preventScroll: true });
+            button.scrollIntoView({ block: "center" });
+          }}
+        >
+          Ir para o fecho <ArrowRight size={16} />
+        </button>
+        <div className="vote-results">
+          {candidates.map((p) => (
+            <div key={p.id}>
+              <span>{p.name}</span>
+              <div className="vote-bar">
+                <i
+                  style={{
+                    width: `${((state.tally[p.id] || 0) / max) * 100}%`,
+                  }}
+                />
+              </div>
+              <strong>{state.tally[p.id] || 0}</strong>
+            </div>
+          ))}
+        </div>
+      </details>
+    </>
   );
 }
 function Timer({ end }) {

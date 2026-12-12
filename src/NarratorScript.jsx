@@ -64,23 +64,30 @@ export default function NarratorScript({ state }) {
       {say.map((line, i) => (
         <blockquote key={i}>{line}</blockquote>
       ))}
-      {step && (
-        <div className="script-private">
-          <EyeOff size={15} />
+      {step && !step.enabled && (
+        <div className="script-private inactive-call">
+          <EyeOff size={16} />
           <p>
-            <strong>Só para ti:</strong> {step.description}
-            {!step.enabled
-              ? " Faz o chamamento sem revelar que o poder está indisponível."
-              : ""}
+            <strong>Poder indisponível · Só para ti</strong>
+            <br />
+            Faz o chamamento habitual. Não há escolhas a aguardar.
           </p>
         </div>
+      )}
+      {step?.enabled && (
+        <details className="script-help">
+          <summary>Instruções privadas</summary>
+          <p>{step.description}</p>
+        </details>
       )}
       {close && (
         <div className="script-close">
           <span>
-            {step.id === "alcateia"
-              ? "Depois de todos bloquearem o voto"
-              : "Depois de receberes a confirmação e concluíres a etapa"}
+            {!step.enabled
+              ? "Lê após uma breve pausa"
+              : step.id === "alcateia"
+                ? "Depois de todos bloquearem o voto"
+                : "Depois de receberes a confirmação e concluíres a etapa"}
           </span>
           <blockquote>{close}</blockquote>
         </div>

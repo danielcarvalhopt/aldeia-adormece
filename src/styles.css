@@ -3684,7 +3684,7 @@ summary:focus-visible {
   background: linear-gradient(
     115deg,
     transparent 20%,
-    #fff5 45%,
+    #fff2 45%,
     transparent 65%
   );
   background-size: 250% 100%;
@@ -3749,7 +3749,7 @@ summary:focus-visible {
   animation: seal-in 300ms var(--motion-spring);
 }
 .pack-update {
-  animation: pack-flash 150ms ease-out;
+  animation: pack-flash 440ms ease-out;
 }
 @keyframes pack-flash {
   from {
@@ -4391,5 +4391,169 @@ summary:focus-visible {
   }
   .app.in-room .room-content:has(.ballot-confirmation) .player-layout {
     padding-bottom: 28px;
+  }
+}
+.card-tools,
+.vote-leaders > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card-tools {
+  margin-bottom: 10px;
+}
+.card-tools h2 {
+  font-size: 20px;
+  margin: 0;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.card-tools span {
+  font-size: 12px;
+  color: #c2d0db;
+}
+.card-tools button {
+  flex: none;
+  margin: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #c99f6f66;
+  border-radius: 8px;
+}
+.secret-card {
+  scroll-margin-top: 58px;
+}
+.card-front img.villager-art {
+  filter: brightness(0.91) contrast(1.09);
+}
+.power-confirmation .primary {
+  height: auto;
+  min-height: 50px;
+  padding: 12px 9px;
+}
+.power-confirmation .primary span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.confirm-target {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 3px;
+  font-size: 13px;
+}
+.script-help,
+.vote-breakdown {
+  font-size: 13px;
+  color: #cfdae1;
+}
+.script-help summary,
+.vote-breakdown summary,
+.private-inbox summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 1.4;
+  padding: 12px 0;
+  color: #e3ba8e;
+}
+.script-help p {
+  margin: 0 0 12px;
+}
+.inactive-call {
+  color: #edd3af;
+}
+.narrative-panel > .narrator-script:first-child {
+  margin-top: 0;
+}
+.narrative-panel .vote-title,
+.player-events .vote-title {
+  font-size: 23px;
+  margin: 4px 0 8px;
+}
+.vote-leaders {
+  background: #102230;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.vote-leaders strong,
+.vote-leaders b {
+  color: #edc89e;
+}
+.vote-breakdown {
+  margin: 4px 0 10px;
+}
+.player-events > .private-inbox:first-child {
+  margin: 0 0 12px;
+  padding: 0 10px;
+}
+.player-events > .private-inbox:first-child p {
+  padding-bottom: 10px;
+}
+.vote-title + p {
+  margin-top: 0;
+}
+.day-candidates button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.day-candidates button svg {
+  flex: none;
+}
+@media (max-width: 700px) {
+  .narrator-script {
+    padding: 14px;
+    margin: 10px 0 16px;
+  }
+  .narrator-script blockquote {
+    font-size: 17px;
+    line-height: 1.42;
+    margin: 9px 0;
+  }
+  .narrator-script .script-intro {
+    font-size: 15px;
+    padding-bottom: 10px;
+  }
+  .script-close {
+    padding-top: 8px;
+  }
+  .script-label {
+    margin-bottom: 8px;
+  }
+  .day-candidates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin: 14px 0;
+  }
+  .day-candidates button {
+    padding: 8px;
+    gap: 3px;
+    font-size: 13px;
+  }
+  .day-candidates button.selected {
+    background: #3a3430;
+  }
+  .player-events:has(.day-candidates) {
+    padding: 14px 12px;
+  }
+  .ballot-confirmation {
+    padding: 8px;
+  }
+  .ballot-confirmation .primary {
+    min-height: 44px;
+  }
+}
+@media (max-height: 620px) and (max-width: 700px) {
+  .card-tools {
+    margin-bottom: 6px;
+  }
+  .secret-card {
+    width: clamp(125px, calc((100svh - 365px) / 1.5), 166px);
+    margin-bottom: 9px;
   }
 }
