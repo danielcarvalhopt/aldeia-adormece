@@ -1,0 +1,7067 @@
+{
+  "seed": "aldeia-20261212",
+  "series": {
+    "fifth": {
+      "games": [
+        {
+          "table": 1,
+          "winner": "aldeia",
+          "stats": {
+            "rounds": 6,
+            "ballots": 6,
+            "votes": 115,
+            "high": 2,
+            "leaders": 72,
+            "distinct": 32,
+            "eliminations": 6,
+            "wolfOut": 3,
+            "villageVotes": 97,
+            "hits": 41,
+            "packVotes": 18,
+            "sacrifices": 7,
+            "runoffs": 0,
+            "persistent": 0,
+            "visions": 5,
+            "found": 3,
+            "canAct": 2,
+            "used": 2,
+            "heal": 1,
+            "poison": 0,
+            "poisonWolf": 0,
+            "shots": 1,
+            "shotWolf": 1,
+            "overlap": 0,
+            "loverVotes": 0,
+            "loverAttacks": 0,
+            "defences": 37,
+            "changed": 53,
+            "finalChange": 61,
+            "trueClaims": 2,
+            "trueOut": 2,
+            "falseClaims": 1,
+            "falseOut": 0,
+            "replies": 10,
+            "conflict": 10,
+            "reply": 0,
+            "record": 0,
+            "speakerAlive": 1,
+            "wolvesAlive": 4,
+            "wolvesEnd": 0,
+            "villages": 1,
+            "claimedDay1": 0,
+            "speakerLost": 1
+          },
+          "ballots": [
+            {
+              "day": 1,
+              "runoff": false,
+              "tally": [
+                [
+                  18,
+                  21
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ]
+              ],
+              "out": 18,
+              "claims": [
+                [
+                  12,
+                  18,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  11,
+                  18
+                ],
+                [
+                  19,
+                  18
+                ],
+                [
+                  13,
+                  18
+                ],
+                [
+                  2,
+                  18
+                ]
+              ],
+              "bluff": {
+                "me": 2,
+                "candidate": 17,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 2,
+              "runoff": false,
+              "tally": [
+                [
+                  5,
+                  15
+                ],
+                [
+                  16,
+                  4
+                ],
+                [
+                  13,
+                  2
+                ],
+                [
+                  17,
+                  1
+                ],
+                [
+                  23,
+                  1
+                ]
+              ],
+              "out": 5,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 2,
+                "candidate": 5,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 8,
+                "counter": false
+              }
+            },
+            {
+              "day": 3,
+              "runoff": false,
+              "tally": [
+                [
+                  7,
+                  11
+                ],
+                [
+                  14,
+                  5
+                ],
+                [
+                  19,
+                  2
+                ],
+                [
+                  17,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ]
+              ],
+              "out": 7,
+              "claims": [],
+              "packOnPack": [
+                [
+                  2,
+                  19
+                ]
+              ],
+              "bluff": {
+                "me": 2,
+                "candidate": 14,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 3,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 4,
+              "runoff": false,
+              "tally": [
+                [
+                  19,
+                  16
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ]
+              ],
+              "out": 19,
+              "claims": [
+                [
+                  12,
+                  19,
+                  true
+                ],
+                [
+                  11,
+                  17,
+                  false
+                ]
+              ],
+              "packOnPack": [
+                [
+                  11,
+                  19
+                ],
+                [
+                  13,
+                  19
+                ]
+              ],
+              "bluff": {
+                "me": 11,
+                "candidate": 17,
+                "reason": "counter",
+                "claim": true,
+                "pressure": 6,
+                "self": 0,
+                "support": 0,
+                "counter": true
+              }
+            },
+            {
+              "day": 5,
+              "runoff": false,
+              "tally": [
+                [
+                  23,
+                  5
+                ],
+                [
+                  8,
+                  3
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  20,
+                  1
+                ],
+                [
+                  22,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": 23,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 11,
+                "claim": false,
+                "reason": "absent"
+              }
+            },
+            {
+              "day": 6,
+              "runoff": false,
+              "tally": [
+                [
+                  13,
+                  4
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  21,
+                  2
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  22,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ]
+              ],
+              "out": 13,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 13,
+                "candidate": 4,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 0,
+                "counter": false
+              }
+            }
+          ],
+          "powers": [
+            [
+              1,
+              "cupido",
+              7
+            ],
+            [
+              1,
+              "cura",
+              12
+            ],
+            [
+              1,
+              "vidente",
+              18
+            ],
+            [
+              2,
+              "vidente",
+              25
+            ],
+            [
+              3,
+              "vidente",
+              14
+            ],
+            [
+              4,
+              "vidente",
+              19
+            ],
+            [
+              5,
+              "vidente",
+              11
+            ],
+            [
+              5,
+              "cacador",
+              11
+            ]
+          ],
+          "losses": [
+            [
+              3,
+              2,
+              [
+                "desgosto"
+              ]
+            ],
+            [
+              2,
+              5,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              7,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              5,
+              11,
+              [
+                "cacador"
+              ]
+            ],
+            [
+              5,
+              9,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              12,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              3,
+              16,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              4,
+              14,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              13,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              1,
+              18,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              4,
+              19,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              5,
+              23,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              2,
+              25,
+              [
+                "alcateia"
+              ]
+            ]
+          ]
+        },
+        {
+          "table": 2,
+          "winner": "aldeia",
+          "stats": {
+            "rounds": 10,
+            "ballots": 10,
+            "votes": 151,
+            "high": 5,
+            "leaders": 107,
+            "distinct": 44,
+            "eliminations": 10,
+            "wolfOut": 5,
+            "villageVotes": 124,
+            "hits": 60,
+            "packVotes": 27,
+            "sacrifices": 10,
+            "runoffs": 0,
+            "persistent": 0,
+            "visions": 10,
+            "found": 3,
+            "canAct": 2,
+            "used": 2,
+            "heal": 1,
+            "poison": 1,
+            "poisonWolf": 0,
+            "shots": 1,
+            "shotWolf": 0,
+            "overlap": 1,
+            "loverVotes": 0,
+            "loverAttacks": 0,
+            "defences": 61,
+            "changed": 70,
+            "finalChange": 77,
+            "trueClaims": 2,
+            "trueOut": 2,
+            "falseClaims": 2,
+            "falseOut": 2,
+            "replies": 2,
+            "conflict": 0,
+            "reply": 2,
+            "record": 0,
+            "speakerAlive": 0,
+            "wolvesAlive": 4,
+            "wolvesEnd": 0,
+            "villages": 1,
+            "claimedDay1": 0,
+            "speakerLost": 2
+          },
+          "ballots": [
+            {
+              "day": 1,
+              "runoff": false,
+              "tally": [
+                [
+                  5,
+                  22
+                ],
+                [
+                  20,
+                  1
+                ],
+                [
+                  14,
+                  1
+                ],
+                [
+                  18,
+                  1
+                ]
+              ],
+              "out": 5,
+              "claims": [
+                [
+                  22,
+                  5,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  13,
+                  5
+                ],
+                [
+                  11,
+                  5
+                ],
+                [
+                  20,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "bluff": {
+                "me": 5,
+                "candidate": 25,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 2,
+              "runoff": false,
+              "tally": [
+                [
+                  17,
+                  10
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  12,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  18,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ]
+              ],
+              "out": 17,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 6,
+                "candidate": 15,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 3,
+              "runoff": false,
+              "tally": [
+                [
+                  6,
+                  15
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  23,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  25,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ]
+              ],
+              "out": 6,
+              "claims": [],
+              "packOnPack": [
+                [
+                  11,
+                  6
+                ],
+                [
+                  13,
+                  6
+                ],
+                [
+                  20,
+                  6
+                ]
+              ],
+              "bluff": {
+                "me": 6,
+                "candidate": 16,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 4,
+              "runoff": false,
+              "tally": [
+                [
+                  25,
+                  17
+                ],
+                [
+                  11,
+                  1
+                ]
+              ],
+              "out": 25,
+              "claims": [
+                [
+                  11,
+                  25,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 11,
+                "candidate": 25,
+                "reason": "self",
+                "claim": true,
+                "pressure": 5,
+                "self": 5,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 5,
+              "runoff": false,
+              "tally": [
+                [
+                  11,
+                  15
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "out": 11,
+              "claims": [
+                [
+                  22,
+                  11,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  13,
+                  11
+                ],
+                [
+                  20,
+                  11
+                ]
+              ],
+              "bluff": {
+                "me": 11,
+                "candidate": 4,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 10,
+                "self": 10,
+                "support": 0,
+                "counter": true
+              }
+            },
+            {
+              "day": 6,
+              "runoff": false,
+              "tally": [
+                [
+                  19,
+                  6
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  23,
+                  1
+                ]
+              ],
+              "out": 19,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 13,
+                "candidate": 19,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 7,
+              "runoff": false,
+              "tally": [
+                [
+                  15,
+                  5
+                ],
+                [
+                  14,
+                  3
+                ],
+                [
+                  16,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ],
+                [
+                  23,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ]
+              ],
+              "out": 15,
+              "claims": [
+                [
+                  13,
+                  15,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 13,
+                "candidate": 15,
+                "reason": "self",
+                "claim": true,
+                "pressure": 2,
+                "self": 2,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 8,
+              "runoff": false,
+              "tally": [
+                [
+                  13,
+                  9
+                ],
+                [
+                  14,
+                  1
+                ]
+              ],
+              "out": 13,
+              "claims": [],
+              "packOnPack": [
+                [
+                  20,
+                  13
+                ]
+              ],
+              "bluff": {
+                "me": 13,
+                "candidate": 14,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 9,
+              "runoff": false,
+              "tally": [
+                [
+                  23,
+                  5
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  22,
+                  1
+                ],
+                [
+                  20,
+                  1
+                ]
+              ],
+              "out": 23,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 20,
+                "candidate": 23,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 5,
+                "counter": false
+              }
+            },
+            {
+              "day": 10,
+              "runoff": false,
+              "tally": [
+                [
+                  20,
+                  3
+                ],
+                [
+                  18,
+                  1
+                ],
+                [
+                  24,
+                  1
+                ]
+              ],
+              "out": 20,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 20,
+                "candidate": 18,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            }
+          ],
+          "powers": [
+            [
+              1,
+              "cupido",
+              8
+            ],
+            [
+              1,
+              "cura",
+              23
+            ],
+            [
+              1,
+              "vidente",
+              5
+            ],
+            [
+              2,
+              "vidente",
+              7
+            ],
+            [
+              3,
+              "veneno",
+              2
+            ],
+            [
+              3,
+              "vidente",
+              2
+            ],
+            [
+              4,
+              "vidente",
+              16
+            ],
+            [
+              5,
+              "vidente",
+              11
+            ],
+            [
+              6,
+              "vidente",
+              19
+            ],
+            [
+              7,
+              "vidente",
+              3
+            ],
+            [
+              8,
+              "vidente",
+              12
+            ],
+            [
+              9,
+              "vidente",
+              24
+            ],
+            [
+              10,
+              "vidente",
+              20
+            ],
+            [
+              10,
+              "cacador",
+              22
+            ]
+          ],
+          "losses": [
+            [
+              5,
+              1,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              7,
+              3,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              3,
+              2,
+              [
+                "alcateia",
+                "veneno"
+              ]
+            ],
+            [
+              6,
+              4,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              3,
+              6,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              2,
+              7,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              3,
+              8,
+              [
+                "desgosto"
+              ]
+            ],
+            [
+              1,
+              5,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              5,
+              11,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              8,
+              12,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              4,
+              9,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              7,
+              15,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              8,
+              13,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              9,
+              14,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              10,
+              20,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              6,
+              19,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              2,
+              17,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              9,
+              23,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              10,
+              21,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              10,
+              22,
+              [
+                "cacador"
+              ]
+            ],
+            [
+              4,
+              25,
+              [
+                "aldeia"
+              ]
+            ]
+          ]
+        },
+        {
+          "table": 3,
+          "winner": "lobos",
+          "stats": {
+            "rounds": 12,
+            "ballots": 13,
+            "votes": 180,
+            "high": 2,
+            "leaders": 87,
+            "distinct": 75,
+            "eliminations": 11,
+            "wolfOut": 4,
+            "villageVotes": 132,
+            "hits": 45,
+            "packVotes": 48,
+            "sacrifices": 10,
+            "runoffs": 2,
+            "persistent": 0,
+            "visions": 6,
+            "found": 1,
+            "canAct": 1,
+            "used": 1,
+            "heal": 1,
+            "poison": 0,
+            "poisonWolf": 0,
+            "shots": 1,
+            "shotWolf": 0,
+            "overlap": 0,
+            "loverVotes": 0,
+            "loverAttacks": 0,
+            "defences": 71,
+            "changed": 80,
+            "finalChange": 98,
+            "trueClaims": 1,
+            "trueOut": 1,
+            "falseClaims": 0,
+            "falseOut": 0,
+            "replies": 2,
+            "conflict": 0,
+            "reply": 2,
+            "record": 0,
+            "speakerAlive": 0,
+            "wolvesAlive": 4,
+            "wolvesEnd": 1,
+            "villages": 0,
+            "claimedDay1": 0,
+            "speakerLost": 0
+          },
+          "ballots": [
+            {
+              "day": 1,
+              "runoff": false,
+              "tally": [
+                [
+                  18,
+                  9
+                ],
+                [
+                  12,
+                  3
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  11,
+                  2
+                ],
+                [
+                  25,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  19,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "out": 18,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 1,
+                "candidate": 4,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 2,
+              "runoff": false,
+              "tally": [
+                [
+                  1,
+                  20
+                ],
+                [
+                  19,
+                  1
+                ],
+                [
+                  14,
+                  1
+                ],
+                [
+                  17,
+                  1
+                ]
+              ],
+              "out": 1,
+              "claims": [
+                [
+                  25,
+                  1,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  20,
+                  1
+                ]
+              ],
+              "bluff": {
+                "me": 1,
+                "candidate": 19,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 3,
+              "runoff": false,
+              "tally": [
+                [
+                  4,
+                  17
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  19,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "out": 4,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 3,
+                "candidate": 4,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 9,
+                "counter": false
+              }
+            },
+            {
+              "day": 4,
+              "runoff": false,
+              "tally": [
+                [
+                  15,
+                  3
+                ],
+                [
+                  9,
+                  3
+                ],
+                [
+                  8,
+                  3
+                ],
+                [
+                  14,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "out": null,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 3,
+                "candidate": 11,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 4,
+                "counter": false
+              }
+            },
+            {
+              "day": 4,
+              "runoff": true,
+              "tally": [
+                [
+                  8,
+                  7
+                ],
+                [
+                  9,
+                  6
+                ],
+                [
+                  15,
+                  5
+                ]
+              ],
+              "out": 8,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 3,
+                "candidate": 8,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 10,
+                "counter": false
+              }
+            },
+            {
+              "day": 5,
+              "runoff": false,
+              "tally": [
+                [
+                  11,
+                  4
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  23,
+                  2
+                ],
+                [
+                  22,
+                  2
+                ],
+                [
+                  24,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  19,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  20,
+                  1
+                ]
+              ],
+              "out": 11,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 3,
+                "candidate": 11,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 2,
+                "counter": false
+              }
+            },
+            {
+              "day": 6,
+              "runoff": false,
+              "tally": [
+                [
+                  19,
+                  5
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  20,
+                  1
+                ]
+              ],
+              "out": 19,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 3,
+                "candidate": 23,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 7,
+              "runoff": false,
+              "tally": [
+                [
+                  6,
+                  3
+                ],
+                [
+                  9,
+                  3
+                ],
+                [
+                  24,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  20,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  23,
+                  1
+                ]
+              ],
+              "out": null,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 3,
+                "candidate": 2,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 7,
+              "runoff": true,
+              "tally": [
+                [
+                  9,
+                  6
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "out": 9,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 3,
+                "candidate": 6,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 3,
+                "counter": false
+              }
+            },
+            {
+              "day": 8,
+              "runoff": false,
+              "tally": [
+                [
+                  20,
+                  5
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  14,
+                  1
+                ]
+              ],
+              "out": 20,
+              "claims": [],
+              "packOnPack": [
+                [
+                  21,
+                  20
+                ],
+                [
+                  3,
+                  20
+                ],
+                [
+                  7,
+                  20
+                ]
+              ],
+              "bluff": {
+                "me": 3,
+                "candidate": 10,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 9,
+              "runoff": false,
+              "tally": [
+                [
+                  7,
+                  3
+                ],
+                [
+                  23,
+                  2
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "out": 7,
+              "claims": [],
+              "packOnPack": [
+                [
+                  21,
+                  7
+                ],
+                [
+                  3,
+                  7
+                ]
+              ],
+              "bluff": {
+                "me": 3,
+                "candidate": 23,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 2,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 10,
+              "runoff": false,
+              "tally": [
+                [
+                  3,
+                  3
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ]
+              ],
+              "out": 3,
+              "claims": [],
+              "packOnPack": [
+                [
+                  21,
+                  3
+                ]
+              ],
+              "bluff": {
+                "me": 3,
+                "candidate": 10,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 11,
+              "runoff": false,
+              "tally": [
+                [
+                  23,
+                  2
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": 23,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 21,
+                "candidate": 23,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 0,
+                "counter": false
+              }
+            }
+          ],
+          "powers": [
+            [
+              1,
+              "cupido",
+              16
+            ],
+            [
+              1,
+              "cura",
+              2
+            ],
+            [
+              1,
+              "vidente",
+              8
+            ],
+            [
+              2,
+              "vidente",
+              1
+            ],
+            [
+              3,
+              "vidente",
+              17
+            ],
+            [
+              4,
+              "vidente",
+              22
+            ],
+            [
+              5,
+              "vidente",
+              9
+            ],
+            [
+              6,
+              "vidente",
+              5
+            ],
+            [
+              6,
+              "cacador",
+              22
+            ]
+          ],
+          "losses": [
+            [
+              9,
+              2,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              2,
+              1,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              4,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              10,
+              3,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              8,
+              6,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              4,
+              8,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              9,
+              7,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              6,
+              5,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              2,
+              12,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              5,
+              11,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              7,
+              9,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              11,
+              10,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              12,
+              14,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              3,
+              16,
+              [
+                "desgosto"
+              ]
+            ],
+            [
+              4,
+              13,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              5,
+              15,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              3,
+              17,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              19,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              8,
+              20,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              1,
+              18,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              11,
+              23,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              10,
+              24,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              22,
+              [
+                "cacador"
+              ]
+            ],
+            [
+              7,
+              25,
+              [
+                "alcateia"
+              ]
+            ]
+          ]
+        },
+        {
+          "table": 4,
+          "winner": "lobos",
+          "stats": {
+            "rounds": 14,
+            "ballots": 18,
+            "votes": 193,
+            "high": 2,
+            "leaders": 81,
+            "distinct": 88,
+            "eliminations": 9,
+            "wolfOut": 4,
+            "villageVotes": 145,
+            "hits": 45,
+            "packVotes": 48,
+            "sacrifices": 8,
+            "runoffs": 5,
+            "persistent": 4,
+            "visions": 12,
+            "found": 4,
+            "canAct": 5,
+            "used": 5,
+            "heal": 1,
+            "poison": 0,
+            "poisonWolf": 0,
+            "shots": 1,
+            "shotWolf": 0,
+            "overlap": 0,
+            "loverVotes": 0,
+            "loverAttacks": 0,
+            "defences": 81,
+            "changed": 87,
+            "finalChange": 89,
+            "trueClaims": 5,
+            "trueOut": 3,
+            "falseClaims": 3,
+            "falseOut": 1,
+            "replies": 8,
+            "conflict": 5,
+            "reply": 3,
+            "record": 0,
+            "speakerAlive": 1,
+            "wolvesAlive": 5,
+            "wolvesEnd": 1,
+            "villages": 0,
+            "claimedDay1": 0,
+            "speakerLost": 2
+          },
+          "ballots": [
+            {
+              "day": 1,
+              "runoff": false,
+              "tally": [
+                [
+                  23,
+                  5
+                ],
+                [
+                  18,
+                  3
+                ],
+                [
+                  14,
+                  2
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  22,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ],
+                [
+                  19,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "out": 23,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 5,
+                "candidate": 3,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 2,
+              "runoff": false,
+              "tally": [
+                [
+                  18,
+                  6
+                ],
+                [
+                  8,
+                  3
+                ],
+                [
+                  12,
+                  2
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  14,
+                  2
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  17,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": 18,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 5,
+                "candidate": 16,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 3,
+              "runoff": false,
+              "tally": [
+                [
+                  17,
+                  4
+                ],
+                [
+                  20,
+                  3
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  9,
+                  2
+                ],
+                [
+                  13,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  14,
+                  1
+                ],
+                [
+                  22,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ]
+              ],
+              "out": 17,
+              "claims": [
+                [
+                  5,
+                  17,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 5,
+                "candidate": 17,
+                "reason": "rescue",
+                "claim": true,
+                "pressure": 2,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 4,
+              "runoff": false,
+              "tally": [
+                [
+                  5,
+                  17
+                ],
+                [
+                  19,
+                  1
+                ]
+              ],
+              "out": 5,
+              "claims": [
+                [
+                  16,
+                  5,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  7,
+                  5
+                ],
+                [
+                  10,
+                  5
+                ],
+                [
+                  24,
+                  5
+                ],
+                [
+                  12,
+                  5
+                ]
+              ],
+              "bluff": {
+                "me": 5,
+                "candidate": 13,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 11,
+                "self": 11,
+                "support": 0,
+                "counter": true
+              }
+            },
+            {
+              "day": 5,
+              "runoff": false,
+              "tally": [
+                [
+                  24,
+                  14
+                ],
+                [
+                  14,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ]
+              ],
+              "out": 24,
+              "claims": [
+                [
+                  16,
+                  24,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  7,
+                  24
+                ],
+                [
+                  10,
+                  24
+                ],
+                [
+                  12,
+                  24
+                ]
+              ],
+              "bluff": {
+                "me": 7,
+                "candidate": 25,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 6,
+              "runoff": false,
+              "tally": [
+                [
+                  15,
+                  3
+                ],
+                [
+                  14,
+                  3
+                ],
+                [
+                  13,
+                  3
+                ],
+                [
+                  19,
+                  2
+                ],
+                [
+                  9,
+                  2
+                ],
+                [
+                  25,
+                  1
+                ]
+              ],
+              "out": null,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 7,
+                "candidate": 16,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 6,
+              "runoff": true,
+              "tally": [
+                [
+                  14,
+                  6
+                ],
+                [
+                  15,
+                  5
+                ],
+                [
+                  13,
+                  3
+                ]
+              ],
+              "out": 14,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 7,
+                "candidate": 13,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 2,
+                "counter": false
+              }
+            },
+            {
+              "day": 7,
+              "runoff": false,
+              "tally": [
+                [
+                  16,
+                  2
+                ],
+                [
+                  11,
+                  2
+                ],
+                [
+                  21,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ],
+                [
+                  19,
+                  1
+                ],
+                [
+                  25,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ]
+              ],
+              "out": null,
+              "claims": [
+                [
+                  7,
+                  16,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 7,
+                "candidate": 16,
+                "reason": "self",
+                "claim": true,
+                "pressure": 2,
+                "self": 2,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 7,
+              "runoff": true,
+              "tally": [
+                [
+                  21,
+                  5
+                ],
+                [
+                  11,
+                  5
+                ],
+                [
+                  16,
+                  1
+                ]
+              ],
+              "out": null,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 7,
+                "candidate": 11,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 3,
+                "counter": false
+              }
+            },
+            {
+              "day": 8,
+              "runoff": false,
+              "tally": [
+                [
+                  7,
+                  3
+                ],
+                [
+                  12,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  19,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": 7,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 7,
+                "candidate": 25,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 2,
+                "self": 2,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 9,
+              "runoff": false,
+              "tally": [
+                [
+                  12,
+                  5
+                ],
+                [
+                  9,
+                  2
+                ],
+                [
+                  19,
+                  1
+                ]
+              ],
+              "out": 12,
+              "claims": [
+                [
+                  16,
+                  12,
+                  true
+                ],
+                [
+                  10,
+                  21,
+                  false
+                ]
+              ],
+              "packOnPack": [
+                [
+                  10,
+                  12
+                ]
+              ],
+              "bluff": {
+                "me": 10,
+                "candidate": 21,
+                "reason": "counter",
+                "claim": true,
+                "pressure": 3,
+                "self": 0,
+                "support": 0,
+                "counter": true
+              }
+            },
+            {
+              "day": 10,
+              "runoff": false,
+              "tally": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  19,
+                  2
+                ],
+                [
+                  22,
+                  1
+                ]
+              ],
+              "out": 1,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 10,
+                "candidate": 1,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 11,
+              "runoff": false,
+              "tally": [
+                [
+                  22,
+                  2
+                ],
+                [
+                  10,
+                  2
+                ]
+              ],
+              "out": null,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 10,
+                "candidate": 22,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 11,
+              "runoff": true,
+              "tally": [
+                [
+                  22,
+                  2
+                ],
+                [
+                  10,
+                  2
+                ]
+              ],
+              "out": null,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 10,
+                "candidate": 22,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 2,
+                "self": 2,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 12,
+              "runoff": false,
+              "tally": [
+                [
+                  16,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": null,
+              "claims": [
+                [
+                  16,
+                  10,
+                  true
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 10,
+                "candidate": 21,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 12,
+              "runoff": true,
+              "tally": [
+                [
+                  16,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": null,
+              "claims": [
+                [
+                  16,
+                  10,
+                  true
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 10,
+                "candidate": 21,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 13,
+              "runoff": false,
+              "tally": [
+                [
+                  10,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": null,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 10,
+                "candidate": 21,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 13,
+              "runoff": true,
+              "tally": [
+                [
+                  10,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": null,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 10,
+                "candidate": 21,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            }
+          ],
+          "powers": [
+            [
+              1,
+              "cupido",
+              3
+            ],
+            [
+              1,
+              "vidente",
+              4
+            ],
+            [
+              2,
+              "cura",
+              18
+            ],
+            [
+              2,
+              "vidente",
+              21
+            ],
+            [
+              3,
+              "vidente",
+              8
+            ],
+            [
+              4,
+              "vidente",
+              5
+            ],
+            [
+              5,
+              "vidente",
+              24
+            ],
+            [
+              6,
+              "vidente",
+              6
+            ],
+            [
+              6,
+              "cacador",
+              15
+            ],
+            [
+              7,
+              "vidente",
+              13
+            ],
+            [
+              8,
+              "vidente",
+              11
+            ],
+            [
+              9,
+              "vidente",
+              12
+            ],
+            [
+              10,
+              "vidente",
+              19
+            ],
+            [
+              11,
+              "vidente",
+              22
+            ],
+            [
+              12,
+              "vidente",
+              10
+            ]
+          ],
+          "losses": [
+            [
+              5,
+              4,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              2,
+              3,
+              [
+                "desgosto"
+              ]
+            ],
+            [
+              1,
+              2,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              10,
+              1,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              6,
+              6,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              8,
+              7,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              4,
+              5,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              8,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              10,
+              9,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              9,
+              12,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              8,
+              11,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              7,
+              13,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              15,
+              [
+                "cacador"
+              ]
+            ],
+            [
+              6,
+              14,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              13,
+              16,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              4,
+              20,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              2,
+              18,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              17,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              11,
+              19,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              1,
+              23,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              14,
+              21,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              12,
+              22,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              5,
+              24,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              9,
+              25,
+              [
+                "alcateia"
+              ]
+            ]
+          ]
+        },
+        {
+          "table": 5,
+          "winner": "casal",
+          "stats": {
+            "rounds": 12,
+            "ballots": 12,
+            "votes": 166,
+            "high": 5,
+            "leaders": 80,
+            "distinct": 68,
+            "eliminations": 11,
+            "wolfOut": 4,
+            "villageVotes": 119,
+            "hits": 40,
+            "packVotes": 47,
+            "sacrifices": 14,
+            "runoffs": 1,
+            "persistent": 0,
+            "visions": 12,
+            "found": 2,
+            "canAct": 3,
+            "used": 3,
+            "heal": 1,
+            "poison": 0,
+            "poisonWolf": 0,
+            "shots": 1,
+            "shotWolf": 0,
+            "overlap": 0,
+            "loverVotes": 0,
+            "loverAttacks": 0,
+            "defences": 83,
+            "changed": 81,
+            "finalChange": 91,
+            "trueClaims": 3,
+            "trueOut": 2,
+            "falseClaims": 3,
+            "falseOut": 2,
+            "replies": 4,
+            "conflict": 0,
+            "reply": 4,
+            "record": 0,
+            "speakerAlive": 1,
+            "wolvesAlive": 5,
+            "wolvesEnd": 1,
+            "villages": 0,
+            "claimedDay1": 0,
+            "speakerLost": 2
+          },
+          "ballots": [
+            {
+              "day": 1,
+              "runoff": false,
+              "tally": [
+                [
+                  17,
+                  6
+                ],
+                [
+                  22,
+                  4
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ],
+                [
+                  14,
+                  1
+                ],
+                [
+                  25,
+                  1
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "out": 17,
+              "claims": [],
+              "packOnPack": [
+                [
+                  16,
+                  14
+                ]
+              ],
+              "bluff": {
+                "me": 13,
+                "candidate": 7,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 2,
+              "runoff": false,
+              "tally": [
+                [
+                  3,
+                  10
+                ],
+                [
+                  20,
+                  5
+                ],
+                [
+                  12,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  24,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ]
+              ],
+              "out": 3,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 13,
+                "candidate": 3,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 9,
+                "counter": false
+              }
+            },
+            {
+              "day": 3,
+              "runoff": false,
+              "tally": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  22,
+                  3
+                ],
+                [
+                  25,
+                  3
+                ],
+                [
+                  15,
+                  2
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  23,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  18,
+                  1
+                ]
+              ],
+              "out": 1,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 13,
+                "candidate": 2,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 4,
+              "runoff": false,
+              "tally": [
+                [
+                  5,
+                  5
+                ],
+                [
+                  16,
+                  3
+                ],
+                [
+                  25,
+                  2
+                ],
+                [
+                  13,
+                  2
+                ],
+                [
+                  15,
+                  2
+                ],
+                [
+                  23,
+                  2
+                ],
+                [
+                  24,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ]
+              ],
+              "out": 5,
+              "claims": [],
+              "packOnPack": [
+                [
+                  13,
+                  16
+                ],
+                [
+                  21,
+                  16
+                ],
+                [
+                  16,
+                  15
+                ]
+              ],
+              "bluff": {
+                "me": 13,
+                "candidate": 2,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 3,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 5,
+              "runoff": false,
+              "tally": [
+                [
+                  2,
+                  13
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  23,
+                  1
+                ]
+              ],
+              "out": 2,
+              "claims": [
+                [
+                  13,
+                  2,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 13,
+                "candidate": 2,
+                "reason": "self",
+                "claim": true,
+                "pressure": 1,
+                "self": 1,
+                "support": 2,
+                "counter": false
+              }
+            },
+            {
+              "day": 6,
+              "runoff": false,
+              "tally": [
+                [
+                  13,
+                  12
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ]
+              ],
+              "out": 13,
+              "claims": [
+                [
+                  24,
+                  15,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  21,
+                  13
+                ],
+                [
+                  15,
+                  13
+                ],
+                [
+                  16,
+                  13
+                ],
+                [
+                  14,
+                  13
+                ]
+              ],
+              "bluff": {
+                "me": 13,
+                "candidate": 9,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 2,
+                "self": 2,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 7,
+              "runoff": false,
+              "tally": [
+                [
+                  15,
+                  11
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "out": 15,
+              "claims": [
+                [
+                  24,
+                  15,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  21,
+                  15
+                ],
+                [
+                  14,
+                  15
+                ],
+                [
+                  16,
+                  15
+                ]
+              ],
+              "bluff": {
+                "me": 14,
+                "candidate": 18,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 8,
+              "runoff": false,
+              "tally": [
+                [
+                  9,
+                  2
+                ],
+                [
+                  19,
+                  2
+                ],
+                [
+                  21,
+                  2
+                ],
+                [
+                  25,
+                  2
+                ],
+                [
+                  14,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "out": null,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 14,
+                "candidate": 4,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 8,
+              "runoff": true,
+              "tally": [
+                [
+                  9,
+                  4
+                ],
+                [
+                  19,
+                  3
+                ],
+                [
+                  25,
+                  3
+                ]
+              ],
+              "out": 9,
+              "claims": [
+                [
+                  14,
+                  25,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 14,
+                "candidate": 25,
+                "reason": "rescue",
+                "claim": true,
+                "pressure": 3,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 9,
+              "runoff": false,
+              "tally": [
+                [
+                  14,
+                  7
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "out": 14,
+              "claims": [],
+              "packOnPack": [
+                [
+                  21,
+                  14
+                ],
+                [
+                  16,
+                  14
+                ]
+              ],
+              "bluff": {
+                "me": 14,
+                "candidate": 19,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 2,
+                "self": 2,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 10,
+              "runoff": false,
+              "tally": [
+                [
+                  18,
+                  3
+                ],
+                [
+                  16,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": 18,
+              "claims": [
+                [
+                  16,
+                  18,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 16,
+                "candidate": 18,
+                "reason": "self",
+                "claim": true,
+                "pressure": 1,
+                "self": 1,
+                "support": 2,
+                "counter": false
+              }
+            },
+            {
+              "day": 11,
+              "runoff": false,
+              "tally": [
+                [
+                  21,
+                  3
+                ],
+                [
+                  24,
+                  1
+                ]
+              ],
+              "out": 21,
+              "claims": [
+                [
+                  24,
+                  21,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  16,
+                  21
+                ]
+              ],
+              "bluff": {
+                "me": 16,
+                "candidate": 4,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            }
+          ],
+          "powers": [
+            [
+              1,
+              "cupido",
+              24
+            ],
+            [
+              1,
+              "cura",
+              18
+            ],
+            [
+              1,
+              "vidente",
+              8
+            ],
+            [
+              2,
+              "vidente",
+              2
+            ],
+            [
+              3,
+              "vidente",
+              7
+            ],
+            [
+              3,
+              "cacador",
+              10
+            ],
+            [
+              4,
+              "vidente",
+              6
+            ],
+            [
+              5,
+              "vidente",
+              23
+            ],
+            [
+              6,
+              "vidente",
+              15
+            ],
+            [
+              7,
+              "vidente",
+              19
+            ],
+            [
+              8,
+              "vidente",
+              9
+            ],
+            [
+              9,
+              "vidente",
+              25
+            ],
+            [
+              10,
+              "vidente",
+              4
+            ],
+            [
+              11,
+              "vidente",
+              21
+            ],
+            [
+              12,
+              "vidente",
+              4
+            ]
+          ],
+          "losses": [
+            [
+              2,
+              3,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              1,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              5,
+              2,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              12,
+              4,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              8,
+              6,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              2,
+              8,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              11,
+              7,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              4,
+              5,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              8,
+              9,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              10,
+              [
+                "cacador"
+              ]
+            ],
+            [
+              7,
+              11,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              5,
+              12,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              7,
+              15,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              6,
+              13,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              9,
+              14,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              10,
+              18,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              20,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              1,
+              17,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              10,
+              19,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              4,
+              22,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              23,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              11,
+              21,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              9,
+              25,
+              [
+                "alcateia"
+              ]
+            ]
+          ]
+        }
+      ],
+      "total": {
+        "rounds": 54,
+        "ballots": 59,
+        "votes": 805,
+        "high": 16,
+        "leaders": 427,
+        "distinct": 307,
+        "eliminations": 47,
+        "wolfOut": 20,
+        "villageVotes": 617,
+        "hits": 231,
+        "packVotes": 188,
+        "sacrifices": 49,
+        "runoffs": 8,
+        "persistent": 4,
+        "visions": 45,
+        "found": 13,
+        "canAct": 13,
+        "used": 13,
+        "heal": 5,
+        "poison": 1,
+        "poisonWolf": 0,
+        "shots": 5,
+        "shotWolf": 1,
+        "overlap": 1,
+        "loverVotes": 0,
+        "loverAttacks": 0,
+        "defences": 333,
+        "changed": 371,
+        "finalChange": 416,
+        "trueClaims": 13,
+        "trueOut": 10,
+        "falseClaims": 9,
+        "falseOut": 5,
+        "replies": 26,
+        "conflict": 15,
+        "reply": 11,
+        "record": 0,
+        "speakerAlive": 3,
+        "wolvesAlive": 22,
+        "wolvesEnd": 3,
+        "villages": 2,
+        "claimedDay1": 0,
+        "speakerLost": 7
+      }
+    },
+    "fifthControl": {
+      "games": [
+        {
+          "table": 1,
+          "winner": "aldeia",
+          "stats": {
+            "rounds": 7,
+            "ballots": 7,
+            "votes": 130,
+            "high": 4,
+            "leaders": 91,
+            "distinct": 35,
+            "eliminations": 7,
+            "wolfOut": 5,
+            "villageVotes": 107,
+            "hits": 75,
+            "packVotes": 23,
+            "sacrifices": 10,
+            "runoffs": 0,
+            "persistent": 0,
+            "visions": 7,
+            "found": 2,
+            "canAct": 2,
+            "used": 2,
+            "heal": 1,
+            "poison": 0,
+            "poisonWolf": 0,
+            "shots": 0,
+            "shotWolf": 0,
+            "overlap": 0,
+            "loverVotes": 0,
+            "loverAttacks": 0,
+            "defences": 43,
+            "changed": 52,
+            "finalChange": 58,
+            "trueClaims": 2,
+            "trueOut": 2,
+            "falseClaims": 2,
+            "falseOut": 1,
+            "replies": 8,
+            "conflict": 7,
+            "reply": 1,
+            "record": 0,
+            "speakerAlive": 1,
+            "wolvesAlive": 4,
+            "wolvesEnd": 0,
+            "villages": 1,
+            "claimedDay1": 0,
+            "speakerLost": 2
+          },
+          "ballots": [
+            {
+              "day": 1,
+              "runoff": false,
+              "tally": [
+                [
+                  18,
+                  21
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ]
+              ],
+              "out": 18,
+              "claims": [
+                [
+                  12,
+                  18,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  11,
+                  18
+                ],
+                [
+                  19,
+                  18
+                ],
+                [
+                  13,
+                  18
+                ],
+                [
+                  2,
+                  18
+                ]
+              ],
+              "bluff": {
+                "me": 2,
+                "candidate": 17,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 2,
+              "runoff": false,
+              "tally": [
+                [
+                  5,
+                  7
+                ],
+                [
+                  17,
+                  4
+                ],
+                [
+                  13,
+                  4
+                ],
+                [
+                  24,
+                  2
+                ],
+                [
+                  16,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  23,
+                  1
+                ]
+              ],
+              "out": 5,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 2,
+                "candidate": 10,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 2,
+                "counter": false
+              }
+            },
+            {
+              "day": 3,
+              "runoff": false,
+              "tally": [
+                [
+                  14,
+                  11
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  17,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ]
+              ],
+              "out": 14,
+              "claims": [
+                [
+                  2,
+                  14,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 2,
+                "candidate": 14,
+                "reason": "rescue",
+                "claim": true,
+                "pressure": 3,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 4,
+              "runoff": false,
+              "tally": [
+                [
+                  2,
+                  17
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  22,
+                  1
+                ]
+              ],
+              "out": 2,
+              "claims": [],
+              "packOnPack": [
+                [
+                  11,
+                  2
+                ],
+                [
+                  13,
+                  2
+                ],
+                [
+                  19,
+                  2
+                ]
+              ],
+              "bluff": {
+                "me": 2,
+                "candidate": 22,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 9,
+                "self": 9,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 5,
+              "runoff": false,
+              "tally": [
+                [
+                  13,
+                  14
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ]
+              ],
+              "out": 13,
+              "claims": [],
+              "packOnPack": [
+                [
+                  19,
+                  13
+                ],
+                [
+                  11,
+                  13
+                ]
+              ],
+              "bluff": {
+                "me": 11,
+                "candidate": 23,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 6,
+              "runoff": false,
+              "tally": [
+                [
+                  19,
+                  10
+                ],
+                [
+                  11,
+                  3
+                ],
+                [
+                  9,
+                  1
+                ]
+              ],
+              "out": 19,
+              "claims": [],
+              "packOnPack": [
+                [
+                  11,
+                  19
+                ]
+              ],
+              "bluff": {
+                "me": 11,
+                "candidate": 8,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 6,
+                "self": 1,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 7,
+              "runoff": false,
+              "tally": [
+                [
+                  11,
+                  11
+                ],
+                [
+                  22,
+                  1
+                ]
+              ],
+              "out": 11,
+              "claims": [
+                [
+                  12,
+                  11,
+                  true
+                ],
+                [
+                  11,
+                  9,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 11,
+                "candidate": 9,
+                "reason": "counter",
+                "claim": true,
+                "pressure": 10,
+                "self": 10,
+                "support": 0,
+                "counter": true
+              }
+            }
+          ],
+          "powers": [
+            [
+              1,
+              "cupido",
+              7
+            ],
+            [
+              1,
+              "cura",
+              12
+            ],
+            [
+              1,
+              "vidente",
+              18
+            ],
+            [
+              2,
+              "vidente",
+              25
+            ],
+            [
+              3,
+              "vidente",
+              9
+            ],
+            [
+              4,
+              "vidente",
+              3
+            ],
+            [
+              5,
+              "vidente",
+              17
+            ],
+            [
+              6,
+              "vidente",
+              21
+            ],
+            [
+              7,
+              "vidente",
+              11
+            ]
+          ],
+          "losses": [
+            [
+              4,
+              2,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              4,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              2,
+              5,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              4,
+              7,
+              [
+                "desgosto"
+              ]
+            ],
+            [
+              7,
+              11,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              4,
+              16,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              3,
+              14,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              5,
+              13,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              1,
+              18,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              5,
+              17,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              19,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              7,
+              23,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              21,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              2,
+              25,
+              [
+                "alcateia"
+              ]
+            ]
+          ]
+        },
+        {
+          "table": 2,
+          "winner": "aldeia",
+          "stats": {
+            "rounds": 6,
+            "ballots": 6,
+            "votes": 114,
+            "high": 5,
+            "leaders": 90,
+            "distinct": 25,
+            "eliminations": 6,
+            "wolfOut": 5,
+            "villageVotes": 95,
+            "hits": 79,
+            "packVotes": 19,
+            "sacrifices": 10,
+            "runoffs": 0,
+            "persistent": 0,
+            "visions": 6,
+            "found": 4,
+            "canAct": 4,
+            "used": 4,
+            "heal": 1,
+            "poison": 1,
+            "poisonWolf": 0,
+            "shots": 0,
+            "shotWolf": 0,
+            "overlap": 0,
+            "loverVotes": 0,
+            "loverAttacks": 0,
+            "defences": 44,
+            "changed": 44,
+            "finalChange": 41,
+            "trueClaims": 4,
+            "trueOut": 4,
+            "falseClaims": 3,
+            "falseOut": 1,
+            "replies": 9,
+            "conflict": 8,
+            "reply": 1,
+            "record": 0,
+            "speakerAlive": 0,
+            "wolvesAlive": 4,
+            "wolvesEnd": 0,
+            "villages": 1,
+            "claimedDay1": 0,
+            "speakerLost": 3
+          },
+          "ballots": [
+            {
+              "day": 1,
+              "runoff": false,
+              "tally": [
+                [
+                  5,
+                  22
+                ],
+                [
+                  20,
+                  1
+                ],
+                [
+                  18,
+                  1
+                ],
+                [
+                  14,
+                  1
+                ]
+              ],
+              "out": 5,
+              "claims": [
+                [
+                  22,
+                  5,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  13,
+                  5
+                ],
+                [
+                  11,
+                  5
+                ],
+                [
+                  20,
+                  5
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "bluff": {
+                "me": 5,
+                "candidate": 25,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 2,
+              "runoff": false,
+              "tally": [
+                [
+                  15,
+                  10
+                ],
+                [
+                  13,
+                  3
+                ],
+                [
+                  18,
+                  2
+                ],
+                [
+                  14,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "out": 15,
+              "claims": [
+                [
+                  6,
+                  15,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 6,
+                "candidate": 15,
+                "reason": "self",
+                "claim": true,
+                "pressure": 3,
+                "self": 1,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 3,
+              "runoff": false,
+              "tally": [
+                [
+                  6,
+                  20
+                ],
+                [
+                  16,
+                  1
+                ]
+              ],
+              "out": 6,
+              "claims": [
+                [
+                  22,
+                  6,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  11,
+                  6
+                ],
+                [
+                  13,
+                  6
+                ],
+                [
+                  20,
+                  6
+                ]
+              ],
+              "bluff": {
+                "me": 6,
+                "candidate": 16,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 7,
+                "self": 7,
+                "support": 0,
+                "counter": true
+              }
+            },
+            {
+              "day": 4,
+              "runoff": false,
+              "tally": [
+                [
+                  11,
+                  13
+                ],
+                [
+                  25,
+                  2
+                ],
+                [
+                  20,
+                  1
+                ],
+                [
+                  13,
+                  1
+                ]
+              ],
+              "out": 11,
+              "claims": [
+                [
+                  11,
+                  25,
+                  false
+                ]
+              ],
+              "packOnPack": [
+                [
+                  13,
+                  11
+                ],
+                [
+                  20,
+                  11
+                ]
+              ],
+              "bluff": {
+                "me": 11,
+                "candidate": 25,
+                "reason": "self",
+                "claim": true,
+                "pressure": 5,
+                "self": 5,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 5,
+              "runoff": false,
+              "tally": [
+                [
+                  13,
+                  13
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  20,
+                  1
+                ]
+              ],
+              "out": 13,
+              "claims": [
+                [
+                  22,
+                  13,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  20,
+                  13
+                ]
+              ],
+              "bluff": {
+                "me": 13,
+                "candidate": 9,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 6,
+              "runoff": false,
+              "tally": [
+                [
+                  20,
+                  12
+                ],
+                [
+                  24,
+                  1
+                ]
+              ],
+              "out": 20,
+              "claims": [
+                [
+                  22,
+                  20,
+                  true
+                ],
+                [
+                  20,
+                  24,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 20,
+                "candidate": 24,
+                "reason": "counter",
+                "claim": true,
+                "pressure": 3,
+                "self": 3,
+                "support": 0,
+                "counter": true
+              }
+            }
+          ],
+          "powers": [
+            [
+              1,
+              "cupido",
+              8
+            ],
+            [
+              1,
+              "cura",
+              23
+            ],
+            [
+              1,
+              "vidente",
+              5
+            ],
+            [
+              2,
+              "vidente",
+              7
+            ],
+            [
+              3,
+              "vidente",
+              6
+            ],
+            [
+              4,
+              "veneno",
+              2
+            ],
+            [
+              4,
+              "vidente",
+              17
+            ],
+            [
+              5,
+              "vidente",
+              13
+            ],
+            [
+              6,
+              "vidente",
+              20
+            ]
+          ],
+          "losses": [
+            [
+              4,
+              1,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              4,
+              2,
+              [
+                "veneno"
+              ]
+            ],
+            [
+              3,
+              6,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              2,
+              7,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              4,
+              8,
+              [
+                "desgosto"
+              ]
+            ],
+            [
+              1,
+              5,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              4,
+              11,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              2,
+              15,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              5,
+              13,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              14,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              20,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              6,
+              18,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              5,
+              25,
+              [
+                "alcateia"
+              ]
+            ]
+          ]
+        },
+        {
+          "table": 3,
+          "winner": "aldeia",
+          "stats": {
+            "rounds": 7,
+            "ballots": 7,
+            "votes": 130,
+            "high": 6,
+            "leaders": 104,
+            "distinct": 27,
+            "eliminations": 7,
+            "wolfOut": 5,
+            "villageVotes": 106,
+            "hits": 73,
+            "packVotes": 24,
+            "sacrifices": 10,
+            "runoffs": 0,
+            "persistent": 0,
+            "visions": 7,
+            "found": 4,
+            "canAct": 4,
+            "used": 4,
+            "heal": 1,
+            "poison": 0,
+            "poisonWolf": 0,
+            "shots": 0,
+            "shotWolf": 0,
+            "overlap": 0,
+            "loverVotes": 0,
+            "loverAttacks": 0,
+            "defences": 35,
+            "changed": 50,
+            "finalChange": 53,
+            "trueClaims": 4,
+            "trueOut": 4,
+            "falseClaims": 3,
+            "falseOut": 1,
+            "replies": 9,
+            "conflict": 8,
+            "reply": 1,
+            "record": 0,
+            "speakerAlive": 0,
+            "wolvesAlive": 4,
+            "wolvesEnd": 0,
+            "villages": 1,
+            "claimedDay1": 0,
+            "speakerLost": 3
+          },
+          "ballots": [
+            {
+              "day": 1,
+              "runoff": false,
+              "tally": [
+                [
+                  18,
+                  9
+                ],
+                [
+                  12,
+                  3
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  11,
+                  2
+                ],
+                [
+                  25,
+                  2
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  19,
+                  1
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "out": 18,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 1,
+                "candidate": 4,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 2,
+              "runoff": false,
+              "tally": [
+                [
+                  1,
+                  20
+                ],
+                [
+                  19,
+                  1
+                ],
+                [
+                  14,
+                  1
+                ],
+                [
+                  17,
+                  1
+                ]
+              ],
+              "out": 1,
+              "claims": [
+                [
+                  25,
+                  1,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ],
+                [
+                  20,
+                  1
+                ]
+              ],
+              "bluff": {
+                "me": 1,
+                "candidate": 19,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 3,
+              "runoff": false,
+              "tally": [
+                [
+                  23,
+                  19
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "out": 23,
+              "claims": [
+                [
+                  3,
+                  23,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 3,
+                "candidate": 23,
+                "reason": "self",
+                "claim": true,
+                "pressure": 8,
+                "self": 8,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 4,
+              "runoff": false,
+              "tally": [
+                [
+                  3,
+                  18
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "out": 3,
+              "claims": [
+                [
+                  25,
+                  3,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  7,
+                  3
+                ],
+                [
+                  21,
+                  3
+                ],
+                [
+                  20,
+                  3
+                ]
+              ],
+              "bluff": {
+                "me": 3,
+                "candidate": 4,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 9,
+                "self": 9,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 5,
+              "runoff": false,
+              "tally": [
+                [
+                  7,
+                  14
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  20,
+                  1
+                ]
+              ],
+              "out": 7,
+              "claims": [
+                [
+                  7,
+                  9,
+                  false
+                ]
+              ],
+              "packOnPack": [
+                [
+                  21,
+                  7
+                ],
+                [
+                  20,
+                  7
+                ]
+              ],
+              "bluff": {
+                "me": 7,
+                "candidate": 9,
+                "reason": "self",
+                "claim": true,
+                "pressure": 4,
+                "self": 4,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 6,
+              "runoff": false,
+              "tally": [
+                [
+                  21,
+                  13
+                ],
+                [
+                  14,
+                  1
+                ]
+              ],
+              "out": 21,
+              "claims": [
+                [
+                  25,
+                  21,
+                  true
+                ],
+                [
+                  20,
+                  10,
+                  false
+                ]
+              ],
+              "packOnPack": [
+                [
+                  20,
+                  21
+                ]
+              ],
+              "bluff": {
+                "me": 20,
+                "candidate": 10,
+                "reason": "counter",
+                "claim": true,
+                "pressure": 6,
+                "self": 5,
+                "support": 0,
+                "counter": true
+              }
+            },
+            {
+              "day": 7,
+              "runoff": false,
+              "tally": [
+                [
+                  20,
+                  11
+                ],
+                [
+                  6,
+                  1
+                ]
+              ],
+              "out": 20,
+              "claims": [
+                [
+                  25,
+                  20,
+                  true
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 20,
+                "candidate": 9,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 2,
+                "self": 2,
+                "support": 0,
+                "counter": false
+              }
+            }
+          ],
+          "powers": [
+            [
+              1,
+              "cupido",
+              16
+            ],
+            [
+              1,
+              "cura",
+              2
+            ],
+            [
+              1,
+              "vidente",
+              8
+            ],
+            [
+              2,
+              "vidente",
+              1
+            ],
+            [
+              3,
+              "vidente",
+              17
+            ],
+            [
+              4,
+              "vidente",
+              3
+            ],
+            [
+              5,
+              "vidente",
+              4
+            ],
+            [
+              6,
+              "vidente",
+              21
+            ],
+            [
+              7,
+              "vidente",
+              20
+            ]
+          ],
+          "losses": [
+            [
+              2,
+              1,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              5,
+              4,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              4,
+              3,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              7,
+              8,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              5,
+              7,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              2,
+              12,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              5,
+              16,
+              [
+                "desgosto"
+              ]
+            ],
+            [
+              6,
+              13,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              3,
+              17,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              7,
+              20,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              1,
+              18,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              6,
+              21,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              23,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              4,
+              22,
+              [
+                "alcateia"
+              ]
+            ]
+          ]
+        },
+        {
+          "table": 4,
+          "winner": "aldeia",
+          "stats": {
+            "rounds": 8,
+            "ballots": 8,
+            "votes": 135,
+            "high": 4,
+            "leaders": 69,
+            "distinct": 51,
+            "eliminations": 8,
+            "wolfOut": 4,
+            "villageVotes": 105,
+            "hits": 46,
+            "packVotes": 30,
+            "sacrifices": 10,
+            "runoffs": 0,
+            "persistent": 0,
+            "visions": 8,
+            "found": 4,
+            "canAct": 4,
+            "used": 4,
+            "heal": 1,
+            "poison": 0,
+            "poisonWolf": 0,
+            "shots": 1,
+            "shotWolf": 1,
+            "overlap": 0,
+            "loverVotes": 0,
+            "loverAttacks": 0,
+            "defences": 51,
+            "changed": 60,
+            "finalChange": 69,
+            "trueClaims": 4,
+            "trueOut": 4,
+            "falseClaims": 3,
+            "falseOut": 2,
+            "replies": 7,
+            "conflict": 6,
+            "reply": 1,
+            "record": 0,
+            "speakerAlive": 1,
+            "wolvesAlive": 5,
+            "wolvesEnd": 0,
+            "villages": 1,
+            "claimedDay1": 0,
+            "speakerLost": 3
+          },
+          "ballots": [
+            {
+              "day": 1,
+              "runoff": false,
+              "tally": [
+                [
+                  23,
+                  5
+                ],
+                [
+                  18,
+                  3
+                ],
+                [
+                  22,
+                  2
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  14,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  16,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  19,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "out": 23,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 5,
+                "candidate": 3,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 2,
+              "runoff": false,
+              "tally": [
+                [
+                  18,
+                  6
+                ],
+                [
+                  8,
+                  3
+                ],
+                [
+                  12,
+                  2
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  14,
+                  2
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  17,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": 18,
+              "claims": [],
+              "packOnPack": [],
+              "bluff": {
+                "me": 5,
+                "candidate": 16,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 3,
+              "runoff": false,
+              "tally": [
+                [
+                  17,
+                  4
+                ],
+                [
+                  20,
+                  3
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  9,
+                  2
+                ],
+                [
+                  13,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  22,
+                  1
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  16,
+                  1
+                ]
+              ],
+              "out": 17,
+              "claims": [
+                [
+                  5,
+                  17,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 5,
+                "candidate": 17,
+                "reason": "rescue",
+                "claim": true,
+                "pressure": 2,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 4,
+              "runoff": false,
+              "tally": [
+                [
+                  5,
+                  17
+                ],
+                [
+                  19,
+                  1
+                ]
+              ],
+              "out": 5,
+              "claims": [
+                [
+                  16,
+                  5,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  7,
+                  5
+                ],
+                [
+                  10,
+                  5
+                ],
+                [
+                  12,
+                  5
+                ],
+                [
+                  24,
+                  5
+                ]
+              ],
+              "bluff": {
+                "me": 5,
+                "candidate": 13,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 11,
+                "self": 11,
+                "support": 0,
+                "counter": true
+              }
+            },
+            {
+              "day": 5,
+              "runoff": false,
+              "tally": [
+                [
+                  24,
+                  14
+                ],
+                [
+                  14,
+                  1
+                ],
+                [
+                  19,
+                  1
+                ]
+              ],
+              "out": 24,
+              "claims": [
+                [
+                  16,
+                  24,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  7,
+                  24
+                ],
+                [
+                  10,
+                  24
+                ],
+                [
+                  12,
+                  24
+                ]
+              ],
+              "bluff": {
+                "me": 7,
+                "candidate": 25,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 6,
+              "runoff": false,
+              "tally": [
+                [
+                  14,
+                  7
+                ],
+                [
+                  7,
+                  6
+                ],
+                [
+                  16,
+                  1
+                ]
+              ],
+              "out": 14,
+              "claims": [
+                [
+                  7,
+                  14,
+                  false
+                ]
+              ],
+              "packOnPack": [
+                [
+                  12,
+                  7
+                ],
+                [
+                  10,
+                  7
+                ]
+              ],
+              "bluff": {
+                "me": 7,
+                "candidate": 14,
+                "reason": "self",
+                "claim": true,
+                "pressure": 5,
+                "self": 5,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 7,
+              "runoff": false,
+              "tally": [
+                [
+                  12,
+                  9
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  21,
+                  1
+                ]
+              ],
+              "out": 12,
+              "claims": [
+                [
+                  16,
+                  12,
+                  true
+                ]
+              ],
+              "packOnPack": [
+                [
+                  10,
+                  12
+                ]
+              ],
+              "bluff": {
+                "me": 10,
+                "candidate": 21,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 0,
+                "self": 0,
+                "support": 3,
+                "counter": false
+              }
+            },
+            {
+              "day": 8,
+              "runoff": false,
+              "tally": [
+                [
+                  10,
+                  7
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "out": 10,
+              "claims": [
+                [
+                  16,
+                  10,
+                  true
+                ],
+                [
+                  10,
+                  15,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 10,
+                "candidate": 15,
+                "reason": "counter",
+                "claim": true,
+                "pressure": 3,
+                "self": 3,
+                "support": 0,
+                "counter": true
+              }
+            }
+          ],
+          "powers": [
+            [
+              1,
+              "cupido",
+              3
+            ],
+            [
+              1,
+              "vidente",
+              4
+            ],
+            [
+              2,
+              "cura",
+              18
+            ],
+            [
+              2,
+              "vidente",
+              21
+            ],
+            [
+              3,
+              "vidente",
+              8
+            ],
+            [
+              4,
+              "vidente",
+              5
+            ],
+            [
+              5,
+              "vidente",
+              24
+            ],
+            [
+              6,
+              "vidente",
+              19
+            ],
+            [
+              6,
+              "cacador",
+              7
+            ],
+            [
+              7,
+              "vidente",
+              12
+            ],
+            [
+              8,
+              "vidente",
+              10
+            ]
+          ],
+          "losses": [
+            [
+              5,
+              4,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              2,
+              3,
+              [
+                "desgosto"
+              ]
+            ],
+            [
+              1,
+              2,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              7,
+              [
+                "cacador"
+              ]
+            ],
+            [
+              4,
+              5,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              8,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              8,
+              10,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              7,
+              12,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              7,
+              11,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              14,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              4,
+              20,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              2,
+              18,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              3,
+              17,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              6,
+              19,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              1,
+              23,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              8,
+              22,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              5,
+              24,
+              [
+                "aldeia"
+              ]
+            ]
+          ]
+        },
+        {
+          "table": 5,
+          "winner": "aldeia",
+          "stats": {
+            "rounds": 7,
+            "ballots": 6,
+            "votes": 118,
+            "high": 4,
+            "leaders": 78,
+            "distinct": 34,
+            "eliminations": 6,
+            "wolfOut": 4,
+            "villageVotes": 94,
+            "hits": 56,
+            "packVotes": 24,
+            "sacrifices": 10,
+            "runoffs": 0,
+            "persistent": 0,
+            "visions": 4,
+            "found": 0,
+            "canAct": 0,
+            "used": 0,
+            "heal": 1,
+            "poison": 0,
+            "poisonWolf": 0,
+            "shots": 1,
+            "shotWolf": 1,
+            "overlap": 0,
+            "loverVotes": 0,
+            "loverAttacks": 0,
+            "defences": 51,
+            "changed": 55,
+            "finalChange": 64,
+            "trueClaims": 0,
+            "trueOut": 0,
+            "falseClaims": 1,
+            "falseOut": 1,
+            "replies": 1,
+            "conflict": 0,
+            "reply": 1,
+            "record": 0,
+            "speakerAlive": 1,
+            "wolvesAlive": 5,
+            "wolvesEnd": 0,
+            "villages": 1,
+            "claimedDay1": 0,
+            "speakerLost": 1
+          },
+          "ballots": [
+            {
+              "day": 1,
+              "runoff": false,
+              "tally": [
+                [
+                  17,
+                  6
+                ],
+                [
+                  22,
+                  4
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  20,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ],
+                [
+                  14,
+                  1
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  25,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "out": 17,
+              "claims": [],
+              "packOnPack": [
+                [
+                  16,
+                  14
+                ]
+              ],
+              "bluff": {
+                "me": 13,
+                "candidate": 7,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 2,
+              "runoff": false,
+              "tally": [
+                [
+                  23,
+                  19
+                ],
+                [
+                  12,
+                  1
+                ],
+                [
+                  13,
+                  1
+                ],
+                [
+                  22,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "out": 23,
+              "claims": [
+                [
+                  13,
+                  23,
+                  false
+                ]
+              ],
+              "packOnPack": [],
+              "bluff": {
+                "me": 13,
+                "candidate": 23,
+                "reason": "rescue",
+                "claim": true,
+                "pressure": 2,
+                "self": 0,
+                "support": 1,
+                "counter": false
+              }
+            },
+            {
+              "day": 3,
+              "runoff": false,
+              "tally": [
+                [
+                  13,
+                  20
+                ],
+                [
+                  20,
+                  1
+                ]
+              ],
+              "out": 13,
+              "claims": [],
+              "packOnPack": [
+                [
+                  21,
+                  13
+                ],
+                [
+                  15,
+                  13
+                ],
+                [
+                  14,
+                  13
+                ],
+                [
+                  16,
+                  13
+                ]
+              ],
+              "bluff": {
+                "me": 13,
+                "candidate": 2,
+                "reason": "alreadyClaimed",
+                "claim": false,
+                "pressure": 12,
+                "self": 12,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 4,
+              "runoff": false,
+              "tally": [
+                [
+                  16,
+                  8
+                ],
+                [
+                  21,
+                  5
+                ],
+                [
+                  15,
+                  2
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  22,
+                  1
+                ]
+              ],
+              "out": 16,
+              "claims": [],
+              "packOnPack": [
+                [
+                  21,
+                  16
+                ],
+                [
+                  14,
+                  16
+                ]
+              ],
+              "bluff": {
+                "me": 14,
+                "candidate": 24,
+                "reason": "wait",
+                "claim": false,
+                "pressure": 1,
+                "self": 0,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 5,
+              "runoff": false,
+              "tally": [
+                [
+                  14,
+                  13
+                ],
+                [
+                  21,
+                  2
+                ],
+                [
+                  25,
+                  1
+                ]
+              ],
+              "out": 14,
+              "claims": [],
+              "packOnPack": [
+                [
+                  15,
+                  14
+                ],
+                [
+                  21,
+                  14
+                ]
+              ],
+              "bluff": {
+                "me": 14,
+                "candidate": 18,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 4,
+                "self": 4,
+                "support": 0,
+                "counter": false
+              }
+            },
+            {
+              "day": 6,
+              "runoff": false,
+              "tally": [
+                [
+                  21,
+                  12
+                ],
+                [
+                  15,
+                  1
+                ],
+                [
+                  25,
+                  1
+                ]
+              ],
+              "out": 21,
+              "claims": [],
+              "packOnPack": [
+                [
+                  15,
+                  21
+                ]
+              ],
+              "bluff": {
+                "me": 15,
+                "candidate": 9,
+                "reason": "revealed",
+                "claim": false,
+                "pressure": 1,
+                "self": 1,
+                "support": 0,
+                "counter": false
+              }
+            }
+          ],
+          "powers": [
+            [
+              1,
+              "cupido",
+              24
+            ],
+            [
+              1,
+              "cura",
+              18
+            ],
+            [
+              1,
+              "vidente",
+              8
+            ],
+            [
+              2,
+              "vidente",
+              2
+            ],
+            [
+              3,
+              "vidente",
+              6
+            ],
+            [
+              4,
+              "vidente",
+              5
+            ],
+            [
+              7,
+              "cacador",
+              15
+            ]
+          ],
+          "losses": [
+            [
+              3,
+              3,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              4,
+              2,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              2,
+              8,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              5,
+              10,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              6,
+              11,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              7,
+              15,
+              [
+                "cacador"
+              ]
+            ],
+            [
+              3,
+              13,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              5,
+              14,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              4,
+              16,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              7,
+              20,
+              [
+                "alcateia"
+              ]
+            ],
+            [
+              1,
+              17,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              4,
+              24,
+              [
+                "desgosto"
+              ]
+            ],
+            [
+              2,
+              23,
+              [
+                "aldeia"
+              ]
+            ],
+            [
+              6,
+              21,
+              [
+                "aldeia"
+              ]
+            ]
+          ]
+        }
+      ],
+      "total": {
+        "rounds": 35,
+        "ballots": 34,
+        "votes": 627,
+        "high": 23,
+        "leaders": 432,
+        "distinct": 172,
+        "eliminations": 34,
+        "wolfOut": 23,
+        "villageVotes": 507,
+        "hits": 329,
+        "packVotes": 120,
+        "sacrifices": 50,
+        "runoffs": 0,
+        "persistent": 0,
+        "visions": 32,
+        "found": 14,
+        "canAct": 14,
+        "used": 14,
+        "heal": 5,
+        "poison": 1,
+        "poisonWolf": 0,
+        "shots": 2,
+        "shotWolf": 2,
+        "overlap": 0,
+        "loverVotes": 0,
+        "loverAttacks": 0,
+        "defences": 224,
+        "changed": 261,
+        "finalChange": 285,
+        "trueClaims": 14,
+        "trueOut": 14,
+        "falseClaims": 12,
+        "falseOut": 6,
+        "replies": 34,
+        "conflict": 29,
+        "reply": 5,
+        "record": 0,
+        "speakerAlive": 3,
+        "wolvesAlive": 22,
+        "wolvesEnd": 0,
+        "villages": 5,
+        "claimedDay1": 0,
+        "speakerLost": 12
+      }
+    }
+  },
+  "pairs": [
+    {
+      "table": 1,
+      "control": {
+        "stats": {
+          "voters": 130,
+          "claims": 4,
+          "movedClaims": 2,
+          "revisions": 52,
+          "packRevisions": 7,
+          "packAlibi": 0,
+          "pack": 14,
+          "townAlibi": 48,
+          "town": 68,
+          "late": 5,
+          "lateW": 4,
+          "after": 6,
+          "afterW": 4
+        },
+        "firstDeath": 1,
+        "following": 4,
+        "end": 0,
+        "seeds": 442
+      },
+      "revised": {
+        "stats": {
+          "voters": 115,
+          "claims": 3,
+          "movedClaims": 1,
+          "revisions": 53,
+          "packRevisions": 4,
+          "packAlibi": 4,
+          "pack": 9,
+          "townAlibi": 56,
+          "town": 58,
+          "late": 4,
+          "lateW": 2,
+          "after": 5,
+          "afterW": 2
+        },
+        "firstDeath": 1,
+        "following": 4,
+        "end": 0,
+        "seeds": 386
+      },
+      "firstDifferentTarget": {
+        "round": 2,
+        "kind": "propose"
+      }
+    },
+    {
+      "table": 2,
+      "control": {
+        "stats": {
+          "voters": 114,
+          "claims": 7,
+          "movedClaims": 2,
+          "revisions": 44,
+          "packRevisions": 9,
+          "packAlibi": 0,
+          "pack": 10,
+          "townAlibi": 48,
+          "town": 56,
+          "late": 4,
+          "lateW": 4,
+          "after": 5,
+          "afterW": 4
+        },
+        "firstDeath": 1,
+        "following": 4,
+        "end": 0,
+        "seeds": 377
+      },
+      "revised": {
+        "stats": {
+          "voters": 151,
+          "claims": 4,
+          "movedClaims": 1,
+          "revisions": 70,
+          "packRevisions": 7,
+          "packAlibi": 17,
+          "pack": 18,
+          "townAlibi": 84,
+          "town": 85,
+          "late": 8,
+          "lateW": 4,
+          "after": 9,
+          "afterW": 4
+        },
+        "firstDeath": 1,
+        "following": 4,
+        "end": 0,
+        "seeds": 512
+      },
+      "firstDifferentTarget": {
+        "round": 2,
+        "kind": "propose"
+      }
+    },
+    {
+      "table": 3,
+      "control": {
+        "stats": {
+          "voters": 130,
+          "claims": 7,
+          "movedClaims": 2,
+          "revisions": 50,
+          "packRevisions": 14,
+          "packAlibi": 0,
+          "pack": 14,
+          "townAlibi": 63,
+          "town": 68,
+          "late": 5,
+          "lateW": 4,
+          "after": 5,
+          "afterW": 4
+        },
+        "firstDeath": 2,
+        "following": 4,
+        "end": 0,
+        "seeds": 442
+      },
+      "revised": {
+        "stats": {
+          "voters": 180,
+          "claims": 1,
+          "movedClaims": 0,
+          "revisions": 80,
+          "packRevisions": 7,
+          "packAlibi": 30,
+          "pack": 30,
+          "townAlibi": 72,
+          "town": 73,
+          "late": 9,
+          "lateW": 3,
+          "after": 9,
+          "afterW": 3
+        },
+        "firstDeath": 2,
+        "following": 4,
+        "end": 1,
+        "seeds": 627
+      },
+      "firstDifferentTarget": {
+        "round": 3,
+        "kind": "propose"
+      }
+    },
+    {
+      "table": 4,
+      "control": {
+        "stats": {
+          "voters": 135,
+          "claims": 7,
+          "movedClaims": 2,
+          "revisions": 60,
+          "packRevisions": 10,
+          "packAlibi": 0,
+          "pack": 20,
+          "townAlibi": 40,
+          "town": 68,
+          "late": 6,
+          "lateW": 4,
+          "after": 4,
+          "afterW": 3
+        },
+        "firstDeath": 4,
+        "following": 3,
+        "end": 0,
+        "seeds": 471
+      },
+      "revised": {
+        "stats": {
+          "voters": 193,
+          "claims": 8,
+          "movedClaims": 2,
+          "revisions": 87,
+          "packRevisions": 10,
+          "packAlibi": 19,
+          "pack": 29,
+          "townAlibi": 55,
+          "town": 83,
+          "late": 7,
+          "lateW": 4,
+          "after": 5,
+          "afterW": 3
+        },
+        "firstDeath": 4,
+        "following": 3,
+        "end": 1,
+        "seeds": 665
+      },
+      "firstDifferentTarget": {
+        "round": 3,
+        "kind": "propose"
+      }
+    },
+    {
+      "table": 5,
+      "control": {
+        "stats": {
+          "voters": 118,
+          "claims": 1,
+          "movedClaims": 0,
+          "revisions": 55,
+          "packRevisions": 9,
+          "packAlibi": 0,
+          "pack": 14,
+          "townAlibi": 40,
+          "town": 56,
+          "late": 4,
+          "lateW": 4,
+          "after": 3,
+          "afterW": 3
+        },
+        "firstDeath": 3,
+        "following": 3,
+        "end": 0,
+        "seeds": 402
+      },
+      "revised": {
+        "stats": {
+          "voters": 166,
+          "claims": 6,
+          "movedClaims": 2,
+          "revisions": 81,
+          "packRevisions": 15,
+          "packAlibi": 14,
+          "pack": 34,
+          "townAlibi": 26,
+          "town": 74,
+          "late": 9,
+          "lateW": 4,
+          "after": 5,
+          "afterW": 3
+        },
+        "firstDeath": 6,
+        "following": 3,
+        "end": 1,
+        "seeds": 586
+      },
+      "firstDifferentTarget": {
+        "round": 2,
+        "kind": "propose"
+      }
+    }
+  ]
+}

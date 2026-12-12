@@ -9,6 +9,9 @@ Webapp em português, pensada para jogar presencialmente com um narrador e 8–2
 - [Deployment Azure: estado atual, arquitetura, publicação e recuperação](docs/DEPLOYMENT.md)
 - [Revisão mobile e testes Safari iOS com teclado](docs/MOBILE-QA.md)
 - [Insígnia, histórico e validação com agentes](docs/BADGE-HISTORY-QA.md)
+- [Quinta série com memória revista e cinco controlos emparelhados](docs/agentes-memoria.html) · [Dados](docs/agentes-memoria.json)
+- [Auditoria das 15 vitórias consecutivas da aldeia](docs/auditoria-agentes.html)
+- [Memória de testes dos agentes](docs/AGENTES.md) e [comparação das quatro séries de 25 jogadores](docs/agentes-quatro-series.html)
 - [Nova série de 15 partidas após a revisão das poções e do desempate](docs/UI-WITCH-QA.md)
 - [15 partidas com 8, 18 e 25 agentes e validação da Bruxa](docs/UI-15-GAMES-QA.md)
 - [Partida mobile completa com 25 agentes](docs/UI-25-AGENTS-QA.md)
@@ -42,7 +45,7 @@ npm --ignore-scripts=false run package:azure
 bash scripts/test-azure-package.sh
 ```
 
-A última validação local teve **96 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
+A última validação local teve **116 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
 
 O [CI](.github/workflows/ci.yml) corre em Linux nos pushes para `master` e nas pull requests. Compila, testa e produz o artefacto `azure-app` (`aldeia.zip`), retido durante 7 dias; **não publica automaticamente**.
 

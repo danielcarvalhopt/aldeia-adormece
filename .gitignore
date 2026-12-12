@@ -15,3 +15,17 @@ test-results/
 /output/deploy/
 /infra/*.json
 /output/safari-qa/
+
+# Históricos privados, capturas e ficheiros locais de testes com agentes.
+/arquivo-local/
+/output/agent-game-*/
+/output/badge-ui/
+/output/diverse/
+/output/fifth/
+/output/fifthControl/
+/output/fourth/
+/output/live25/
+/output/qa*/
+/output/rematch/
+/output/repeat20/
+/output/third/

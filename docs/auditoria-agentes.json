@@ -1,0 +1,2654 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "labels": {
+    "base": "Referência com os dados disponíveis",
+    "noPast": "Sem histórico de propostas públicas",
+    "revisedPast": "Memória das posições revistas",
+    "sacMemory": "Só substituir propostas por sacrifícios revistos¹",
+    "noOrdinaryCredit": "Omitir acusações comuns a Lobos já revelados",
+    "noCredit": "Omitir todas as acusações a Lobos já revelados",
+    "noPackSources": "Omitir propostas de autores já revelados como Lobos",
+    "noClaimsPast": "Omitir antigas alegações de Vidente",
+    "noClaimsFlag": "Tratar antigas alegações como propostas comuns",
+    "noNotes": "Sem notas privadas nesta decisão",
+    "noDebate": "Sem intervenções dos outros no debate atual",
+    "noDef": "Sem defesas e réplicas atuais",
+    "noReply": "Sem réplicas",
+    "reverse": "Ordem de fala invertida"
+  },
+  "observed": {
+    "qaD": {
+      "counts": {
+        "ballots": 52,
+        "votes": 737,
+        "out": 49,
+        "wolfOut": 9,
+        "snap": 100,
+        "notes": 27,
+        "pt": 546,
+        "ptHit": 143,
+        "pordinary": 518,
+        "pordinaryHit": 135,
+        "pw": 191,
+        "pwHit": 33,
+        "vt": 546,
+        "vtHit": 141,
+        "vordinary": 518,
+        "vordinaryHit": 136,
+        "vw": 191,
+        "vwHit": 29,
+        "sameTown": 39,
+        "noClaim": 49,
+        "noClaimWolf": 9,
+        "noReal": 49,
+        "noRealWolf": 9,
+        "late": 39,
+        "lateW": 5,
+        "sacBallots": 21,
+        "sameTownSac": 15,
+        "deadV": 22,
+        "deadVwolf": 5,
+        "diff": 6,
+        "sameTownWolf": 9,
+        "parity": 8
+      },
+      "changes": [
+        [
+          1,
+          "vote6",
+          [
+            [
+              2,
+              8
+            ],
+            [
+              23,
+              6
+            ]
+          ],
+          [
+            [
+              2,
+              6
+            ],
+            [
+              23,
+              6
+            ]
+          ]
+        ],
+        [
+          1,
+          "vote8",
+          [
+            [
+              19,
+              4
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              13,
+              2
+            ]
+          ],
+          [
+            [
+              6,
+              3
+            ],
+            [
+              19,
+              3
+            ],
+            [
+              13,
+              1
+            ]
+          ]
+        ],
+        [
+          2,
+          "vote7",
+          [
+            [
+              6,
+              5
+            ],
+            [
+              10,
+              5
+            ]
+          ],
+          [
+            [
+              10,
+              5
+            ],
+            [
+              6,
+              4
+            ]
+          ]
+        ],
+        [
+          2,
+          "runoff7",
+          [
+            [
+              6,
+              5
+            ],
+            [
+              10,
+              5
+            ]
+          ],
+          [
+            [
+              10,
+              5
+            ],
+            [
+              6,
+              4
+            ]
+          ]
+        ],
+        [
+          3,
+          "vote11",
+          [
+            [
+              3,
+              2
+            ],
+            [
+              24,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ],
+            [
+              24,
+              1
+            ]
+          ]
+        ],
+        [
+          4,
+          "vote8",
+          [
+            [
+              7,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              22,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              5
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              22,
+              1
+            ]
+          ]
+        ]
+      ],
+      "runs": [
+        1,
+        0,
+        2,
+        1,
+        1
+      ]
+    },
+    "rematch": {
+      "counts": {
+        "ballots": 33,
+        "votes": 609,
+        "out": 33,
+        "wolfOut": 22,
+        "snap": 609,
+        "notes": 83,
+        "pt": 499,
+        "ptHit": 309,
+        "pw": 110,
+        "pwHit": 0,
+        "pordinary": 476,
+        "pordinaryHit": 295,
+        "rt": 499,
+        "rtHit": 315,
+        "rw": 110,
+        "rwHit": 0,
+        "rordinary": 476,
+        "rordinaryHit": 302,
+        "vw": 110,
+        "vwHit": 0,
+        "vt": 499,
+        "vtHit": 313,
+        "vordinary": 476,
+        "vordinaryHit": 300,
+        "sameTown": 33,
+        "noReal": 24,
+        "noRealWolf": 13,
+        "sameTownWolf": 22,
+        "noClaim": 16,
+        "noClaimWolf": 11,
+        "deadV": 10,
+        "deadVwolf": 8,
+        "late": 23,
+        "lateW": 17,
+        "townN": 308,
+        "townalibi": 305,
+        "townscore": -359.7000000000003,
+        "wolfN": 62,
+        "wolfalibi": 0,
+        "wolfscore": 60.75,
+        "fullN": 23,
+        "fullexpected": 3.749225769930104,
+        "fulltopHit": 22.75,
+        "fulltopOut": 17,
+        "fullauc": 22.970588235294116,
+        "plainN": 23,
+        "plainexpected": 3.749225769930104,
+        "plaintopHit": 22.75,
+        "plaintopOut": 15,
+        "plainauc": 22.941026651045036
+      },
+      "changes": [],
+      "runs": [
+        4,
+        2,
+        3,
+        3,
+        4
+      ]
+    },
+    "third": {
+      "counts": {
+        "ballots": 29,
+        "votes": 570,
+        "out": 29,
+        "wolfOut": 24,
+        "snap": 570,
+        "notes": 70,
+        "pt": 474,
+        "ptHit": 339,
+        "pordinary": 452,
+        "pordinaryHit": 322,
+        "pw": 96,
+        "pwHit": 0,
+        "rt": 474,
+        "rtHit": 356,
+        "rordinary": 452,
+        "rordinaryHit": 340,
+        "rw": 96,
+        "rwHit": 44,
+        "vt": 474,
+        "vtHit": 375,
+        "vordinary": 452,
+        "vordinaryHit": 358,
+        "vw": 96,
+        "vwHit": 44,
+        "sameTown": 28,
+        "sacBallots": 18,
+        "sameTownSac": 17,
+        "sameTownWolf": 23,
+        "noClaim": 9,
+        "noClaimWolf": 9,
+        "deadV": 7,
+        "deadVwolf": 7,
+        "noReal": 19,
+        "noRealWolf": 15,
+        "late": 19,
+        "lateW": 19,
+        "townN": 285,
+        "townalibi": 285,
+        "townscore": -456.0500000000004,
+        "wolfN": 46,
+        "wolfalibi": 0,
+        "wolfscore": 22.5,
+        "fullN": 19,
+        "fullexpected": 2.539805159580702,
+        "fulltopHit": 19.0,
+        "fulltopOut": 18,
+        "fullauc": 19.0,
+        "plainN": 19,
+        "plainexpected": 2.539805159580702,
+        "plaintopHit": 18.5,
+        "plaintopOut": 17,
+        "plainauc": 18.950980392156865,
+        "diff": 1
+      },
+      "changes": [
+        [
+          2,
+          "vote3",
+          [
+            [
+              20,
+              7
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          [
+            [
+              20,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        ]
+      ],
+      "runs": [
+        5,
+        4,
+        5,
+        5,
+        5
+      ]
+    },
+    "fourth": {
+      "counts": {
+        "ballots": 39,
+        "votes": 693,
+        "out": 36,
+        "wolfOut": 23,
+        "snap": 693,
+        "notes": 65,
+        "pt": 545,
+        "ptHit": 257,
+        "pordinary": 522,
+        "pordinaryHit": 248,
+        "pw": 148,
+        "pwHit": 0,
+        "rt": 545,
+        "rtHit": 264,
+        "rordinary": 522,
+        "rordinaryHit": 254,
+        "rw": 148,
+        "rwHit": 42,
+        "vt": 545,
+        "vtHit": 289,
+        "vordinary": 522,
+        "vordinaryHit": 278,
+        "vw": 148,
+        "vwHit": 41,
+        "noClaim": 28,
+        "noClaimWolf": 16,
+        "noReal": 32,
+        "noRealWolf": 19,
+        "sacBallots": 20,
+        "diff": 3,
+        "sameTownSac": 19,
+        "sameTown": 32,
+        "sameTownWolf": 22,
+        "late": 26,
+        "lateW": 22,
+        "townN": 323,
+        "townalibi": 182,
+        "townscore": -249.5499999999998,
+        "wolfN": 88,
+        "wolfalibi": 0,
+        "wolfscore": 50.25,
+        "fullN": 26,
+        "fullexpected": 5.4452040735322464,
+        "fulltopHit": 20.15,
+        "fulltopOut": 17,
+        "fullauc": 22.602669732228552,
+        "plainN": 26,
+        "plainexpected": 5.4452040735322464,
+        "plaintopHit": 18.983333333333334,
+        "plaintopOut": 16,
+        "plainauc": 22.521122113180937,
+        "deadV": 16,
+        "deadVwolf": 12
+      },
+      "changes": [
+        [
+          1,
+          "vote2",
+          [
+            [
+              3,
+              4
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              24,
+              2
+            ]
+          ],
+          [
+            [
+              3,
+              4
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              24,
+              2
+            ]
+          ]
+        ],
+        [
+          3,
+          "vote5",
+          [
+            [
+              20,
+              5
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              19,
+              2
+            ]
+          ],
+          [
+            [
+              20,
+              3
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              19,
+              2
+            ]
+          ]
+        ],
+        [
+          5,
+          "vote3",
+          [
+            [
+              15,
+              7
+            ],
+            [
+              14,
+              6
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              14,
+              6
+            ],
+            [
+              15,
+              6
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ]
+      ],
+      "runs": [
+        4,
+        5,
+        4,
+        5,
+        5
+      ]
+    }
+  },
+  "supplement": {
+    "qaD": {
+      "quiet": 52,
+      "quietReply": 0,
+      "quietDef": 0,
+      "changes": 0,
+      "t": 351,
+      "w": 136,
+      "wolfLeads": 9,
+      "flip": 4,
+      "tp": 195,
+      "wp": 48,
+      "cannot": 5
+    },
+    "rematch": {
+      "changes": 0,
+      "wolfLeads": 22,
+      "cannot": 22,
+      "quiet": 16,
+      "quietReply": 0,
+      "quietDef": 35,
+      "t": 308,
+      "tp": 305,
+      "tr": 308,
+      "w": 62
+    },
+    "third": {
+      "changes": 44,
+      "wolfLeads": 24,
+      "cannot": 23,
+      "quiet": 9,
+      "quietReply": 2,
+      "quietDef": 46,
+      "t": 285,
+      "tp": 285,
+      "tr": 285,
+      "w": 46,
+      "wr": 46,
+      "draw": 1
+    },
+    "fourth": {
+      "quiet": 31,
+      "quietReply": 3,
+      "quietDef": 236,
+      "changes": 42,
+      "t": 308,
+      "w": 83,
+      "wolfLeads": 22,
+      "cannot": 18,
+      "tp": 182,
+      "tr": 177,
+      "wr": 38,
+      "flip": 3,
+      "draw": 1
+    }
+  },
+  "replay": {
+    "rematch": {
+      "base": {
+        "hit": 306.812,
+        "correct": 341.5,
+        "out": 21.25,
+        "match": 21.75,
+        "dead": 6.438,
+        "tie": 0,
+        "early": 5,
+        "late": 16.25,
+        "specific": 0,
+        "changed": 0,
+        "range": [
+          19,
+          24
+        ]
+      },
+      "noPast": {
+        "hit": 141.562,
+        "correct": 157.5,
+        "out": 9.188,
+        "match": 9,
+        "dead": 0.75,
+        "tie": 0.25,
+        "early": 1.938,
+        "late": 7.25,
+        "specific": 0,
+        "changed": 13.8125,
+        "range": [
+          7,
+          13
+        ]
+      },
+      "noClaimsPast": {
+        "hit": 256.312,
+        "correct": 251.188,
+        "out": 18.125,
+        "match": 16.562,
+        "dead": 5.438,
+        "tie": 0.125,
+        "early": 2,
+        "late": 16.125,
+        "specific": 0,
+        "changed": 5.4375,
+        "range": [
+          16,
+          21
+        ]
+      },
+      "noNotes": {
+        "hit": 261.812,
+        "correct": 288.312,
+        "out": 18.375,
+        "match": 18.5,
+        "dead": 6.438,
+        "tie": 0,
+        "early": 4.062,
+        "late": 14.312,
+        "specific": 0,
+        "changed": 3.4375,
+        "range": [
+          16,
+          21
+        ]
+      },
+      "noDef": {
+        "hit": 303.375,
+        "correct": 336.438,
+        "out": 21.25,
+        "match": 21.75,
+        "dead": 6.438,
+        "tie": 0,
+        "early": 5,
+        "late": 16.25,
+        "specific": 0,
+        "changed": 0,
+        "range": [
+          19,
+          24
+        ]
+      },
+      "noReply": {
+        "hit": 306.812,
+        "correct": 341.5,
+        "out": 21.25,
+        "match": 21.75,
+        "dead": 6.438,
+        "tie": 0,
+        "early": 5,
+        "late": 16.25,
+        "specific": 0,
+        "changed": 0,
+        "range": [
+          19,
+          24
+        ]
+      },
+      "reverse": {
+        "hit": 302.438,
+        "correct": 266.688,
+        "out": 21.125,
+        "match": 18.312,
+        "dead": 6.75,
+        "tie": 0,
+        "early": 4.438,
+        "late": 16.688,
+        "specific": 0,
+        "changed": 15.5,
+        "range": [
+          19,
+          23
+        ]
+      },
+      "noDebate": {
+        "hit": 293.75,
+        "correct": 243.938,
+        "out": 20.75,
+        "match": 18.312,
+        "dead": 6.25,
+        "tie": 5.562,
+        "early": 4.5,
+        "late": 16.25,
+        "specific": 0,
+        "changed": 15.5,
+        "range": [
+          18,
+          22
+        ]
+      },
+      "revisedPast": {
+        "hit": 260,
+        "correct": 258.312,
+        "out": 18.562,
+        "match": 16.688,
+        "dead": 5.438,
+        "tie": 0,
+        "early": 2,
+        "late": 16.562,
+        "specific": 0,
+        "changed": 6.5,
+        "range": [
+          17,
+          21
+        ]
+      },
+      "noCredit": {
+        "hit": 207.438,
+        "correct": 239.875,
+        "out": 13.188,
+        "match": 14,
+        "dead": 2.125,
+        "tie": 0.25,
+        "early": 4.938,
+        "late": 8.25,
+        "specific": 0,
+        "changed": 8.8125,
+        "range": [
+          10,
+          16
+        ]
+      },
+      "noPackSources": {
+        "hit": 306.812,
+        "correct": 340.938,
+        "out": 21.25,
+        "match": 21.75,
+        "dead": 6.438,
+        "tie": 0,
+        "early": 5,
+        "late": 16.25,
+        "specific": 0,
+        "changed": 0,
+        "range": [
+          19,
+          24
+        ]
+      },
+      "sacMemory": {
+        "hit": 306.812,
+        "correct": 341.5,
+        "out": 21.25,
+        "match": 21.75,
+        "dead": 6.438,
+        "tie": 0,
+        "early": 5,
+        "late": 16.25,
+        "specific": 0,
+        "changed": 0,
+        "range": [
+          19,
+          24
+        ]
+      },
+      "noOrdinaryCredit": {
+        "hit": 212.75,
+        "correct": 245.5,
+        "out": 13.562,
+        "match": 14.312,
+        "dead": 2.125,
+        "tie": 0.25,
+        "early": 4.938,
+        "late": 8.625,
+        "specific": 0,
+        "changed": 8.3125,
+        "range": [
+          11,
+          16
+        ]
+      },
+      "noClaimsFlag": {
+        "hit": 255.75,
+        "correct": 270.938,
+        "out": 18.188,
+        "match": 17.688,
+        "dead": 5.438,
+        "tie": 0,
+        "early": 2,
+        "late": 16.188,
+        "specific": 0,
+        "changed": 4.25,
+        "range": [
+          16,
+          21
+        ]
+      }
+    },
+    "third": {
+      "base": {
+        "hit": 365.75,
+        "correct": 365,
+        "out": 23.625,
+        "match": 21.25,
+        "dead": 7,
+        "tie": 0.125,
+        "early": 5.375,
+        "late": 18.25,
+        "specific": 0,
+        "changed": 0,
+        "range": [
+          22,
+          25
+        ]
+      },
+      "noPast": {
+        "hit": 161.75,
+        "correct": 128.188,
+        "out": 9.312,
+        "match": 7.375,
+        "dead": 0.375,
+        "tie": 3.125,
+        "early": 1.812,
+        "late": 7.5,
+        "specific": 0,
+        "changed": 16.4375,
+        "range": [
+          8,
+          11
+        ]
+      },
+      "noClaimsPast": {
+        "hit": 295.75,
+        "correct": 240.688,
+        "out": 19.375,
+        "match": 15.375,
+        "dead": 5.875,
+        "tie": 0.438,
+        "early": 1.812,
+        "late": 17.562,
+        "specific": 0,
+        "changed": 6.5,
+        "range": [
+          16,
+          21
+        ]
+      },
+      "noNotes": {
+        "hit": 350.75,
+        "correct": 316.75,
+        "out": 22.75,
+        "match": 18.688,
+        "dead": 7,
+        "tie": 0.188,
+        "early": 5,
+        "late": 17.75,
+        "specific": 0,
+        "changed": 3.4375,
+        "range": [
+          20,
+          24
+        ]
+      },
+      "noDef": {
+        "hit": 354.188,
+        "correct": 356.75,
+        "out": 23.312,
+        "match": 21.188,
+        "dead": 7,
+        "tie": 0,
+        "early": 5.5,
+        "late": 17.812,
+        "specific": 0,
+        "changed": 0.9375,
+        "range": [
+          22,
+          25
+        ]
+      },
+      "noReply": {
+        "hit": 369.062,
+        "correct": 365.5,
+        "out": 23.75,
+        "match": 21.25,
+        "dead": 7,
+        "tie": 0.062,
+        "early": 5.5,
+        "late": 18.25,
+        "specific": 0,
+        "changed": 0.125,
+        "range": [
+          22,
+          25
+        ]
+      },
+      "reverse": {
+        "hit": 375.375,
+        "correct": 358.25,
+        "out": 24.5,
+        "match": 21,
+        "dead": 7,
+        "tie": 0.062,
+        "early": 6,
+        "late": 18.5,
+        "specific": 0,
+        "changed": 4.9375,
+        "range": [
+          23,
+          25
+        ]
+      },
+      "noDebate": {
+        "hit": 304.125,
+        "correct": 243.688,
+        "out": 21.25,
+        "match": 19.75,
+        "dead": 5.938,
+        "tie": 5,
+        "early": 5.25,
+        "late": 16,
+        "specific": 0,
+        "changed": 9.9375,
+        "range": [
+          19,
+          24
+        ]
+      },
+      "revisedPast": {
+        "hit": 154.5,
+        "correct": 126.562,
+        "out": 8.75,
+        "match": 7.062,
+        "dead": 0.312,
+        "tie": 2.375,
+        "early": 1.812,
+        "late": 6.938,
+        "specific": 0,
+        "changed": 17.0625,
+        "range": [
+          7,
+          11
+        ]
+      },
+      "noCredit": {
+        "hit": 249.125,
+        "correct": 267.812,
+        "out": 15.125,
+        "match": 14.875,
+        "dead": 2.438,
+        "tie": 2.375,
+        "early": 5.375,
+        "late": 9.75,
+        "specific": 0,
+        "changed": 9.0625,
+        "range": [
+          14,
+          17
+        ]
+      },
+      "noPackSources": {
+        "hit": 364.938,
+        "correct": 363.5,
+        "out": 23.688,
+        "match": 21.438,
+        "dead": 7,
+        "tie": 0.125,
+        "early": 5.375,
+        "late": 18.312,
+        "specific": 0,
+        "changed": 0.25,
+        "range": [
+          22,
+          25
+        ]
+      },
+      "sacMemory": {
+        "hit": 237.875,
+        "correct": 258.812,
+        "out": 14.312,
+        "match": 14,
+        "dead": 2.25,
+        "tie": 0.938,
+        "early": 5.375,
+        "late": 8.938,
+        "specific": 0,
+        "changed": 10.0625,
+        "range": [
+          12,
+          17
+        ]
+      },
+      "noOrdinaryCredit": {
+        "hit": 255.188,
+        "correct": 275.375,
+        "out": 15.125,
+        "match": 14.875,
+        "dead": 2.438,
+        "tie": 2.25,
+        "early": 5.375,
+        "late": 9.75,
+        "specific": 0,
+        "changed": 9,
+        "range": [
+          14,
+          18
+        ]
+      },
+      "noClaimsFlag": {
+        "hit": 304.375,
+        "correct": 249.5,
+        "out": 20,
+        "match": 15.875,
+        "dead": 6,
+        "tie": 0.5,
+        "early": 1.875,
+        "late": 18.125,
+        "specific": 0,
+        "changed": 5.5,
+        "range": [
+          17,
+          22
+        ]
+      }
+    },
+    "fourth": {
+      "base": {
+        "hit": 280.875,
+        "correct": 315.25,
+        "out": 21.438,
+        "match": 20.188,
+        "dead": 9.812,
+        "tie": 3.875,
+        "early": 2.625,
+        "late": 18.812,
+        "specific": 6.062,
+        "changed": 0,
+        "range": [
+          19,
+          25
+        ]
+      },
+      "noPast": {
+        "hit": 154.5,
+        "correct": 170.125,
+        "out": 9.688,
+        "match": 7.938,
+        "dead": 2.5,
+        "tie": 9.438,
+        "early": 2.25,
+        "late": 7.438,
+        "specific": 1.812,
+        "changed": 19.125,
+        "range": [
+          7,
+          12
+        ]
+      },
+      "noClaimsPast": {
+        "hit": 253.5,
+        "correct": 277.188,
+        "out": 19.938,
+        "match": 18.562,
+        "dead": 9.812,
+        "tie": 4.062,
+        "early": 2,
+        "late": 17.938,
+        "specific": 6.062,
+        "changed": 2.1875,
+        "range": [
+          18,
+          24
+        ]
+      },
+      "noNotes": {
+        "hit": 269.438,
+        "correct": 295,
+        "out": 20.75,
+        "match": 18.812,
+        "dead": 9.812,
+        "tie": 4.125,
+        "early": 2.688,
+        "late": 18.062,
+        "specific": 6.062,
+        "changed": 3.3125,
+        "range": [
+          18,
+          25
+        ]
+      },
+      "noDef": {
+        "hit": 269.375,
+        "correct": 306.625,
+        "out": 20.812,
+        "match": 19.5,
+        "dead": 9.562,
+        "tie": 3.75,
+        "early": 2.625,
+        "late": 18.188,
+        "specific": 6,
+        "changed": 1.4375,
+        "range": [
+          19,
+          23
+        ]
+      },
+      "noReply": {
+        "hit": 281.312,
+        "correct": 316.5,
+        "out": 21.562,
+        "match": 20.312,
+        "dead": 9.812,
+        "tie": 3.875,
+        "early": 2.625,
+        "late": 18.938,
+        "specific": 6.062,
+        "changed": 0.125,
+        "range": [
+          19,
+          25
+        ]
+      },
+      "reverse": {
+        "hit": 271.188,
+        "correct": 305.125,
+        "out": 20.5,
+        "match": 20.188,
+        "dead": 9.312,
+        "tie": 4.562,
+        "early": 1.812,
+        "late": 18.688,
+        "specific": 6.188,
+        "changed": 16.625,
+        "range": [
+          17,
+          24
+        ]
+      },
+      "noDebate": {
+        "hit": 242.312,
+        "correct": 237.375,
+        "out": 17.25,
+        "match": 17.938,
+        "dead": 8.125,
+        "tie": 9.938,
+        "early": 1.75,
+        "late": 15.5,
+        "specific": 4.938,
+        "changed": 19.5625,
+        "range": [
+          14,
+          20
+        ]
+      },
+      "revisedPast": {
+        "hit": 138,
+        "correct": 152.438,
+        "out": 9.75,
+        "match": 6.625,
+        "dead": 4.625,
+        "tie": 5.062,
+        "early": 1.875,
+        "late": 7.875,
+        "specific": 3.75,
+        "changed": 19.25,
+        "range": [
+          8,
+          13
+        ]
+      },
+      "noCredit": {
+        "hit": 193.938,
+        "correct": 228.25,
+        "out": 13.312,
+        "match": 12.5,
+        "dead": 3.812,
+        "tie": 6.688,
+        "early": 2.625,
+        "late": 10.688,
+        "specific": 2.625,
+        "changed": 10.1875,
+        "range": [
+          11,
+          16
+        ]
+      },
+      "noPackSources": {
+        "hit": 273.625,
+        "correct": 308.438,
+        "out": 20.312,
+        "match": 19.312,
+        "dead": 8.625,
+        "tie": 3.875,
+        "early": 2.625,
+        "late": 17.688,
+        "specific": 4.875,
+        "changed": 2.25,
+        "range": [
+          17,
+          22
+        ]
+      },
+      "sacMemory": {
+        "hit": 172.625,
+        "correct": 210.75,
+        "out": 11.188,
+        "match": 9.875,
+        "dead": 3.625,
+        "tie": 4.938,
+        "early": 2.625,
+        "late": 8.562,
+        "specific": 2.875,
+        "changed": 11.8125,
+        "range": [
+          9,
+          15
+        ]
+      },
+      "noOrdinaryCredit": {
+        "hit": 194.188,
+        "correct": 228.125,
+        "out": 13.25,
+        "match": 12.438,
+        "dead": 3.812,
+        "tie": 6.812,
+        "early": 2.625,
+        "late": 10.625,
+        "specific": 2.625,
+        "changed": 10.375,
+        "range": [
+          11,
+          15
+        ]
+      },
+      "noClaimsFlag": {
+        "hit": 260.312,
+        "correct": 283.25,
+        "out": 20.438,
+        "match": 18.812,
+        "dead": 9.812,
+        "tie": 4,
+        "early": 2,
+        "late": 18.438,
+        "specific": 6.062,
+        "changed": 1.75,
+        "range": [
+          19,
+          24
+        ]
+      }
+    },
+    "all": {
+      "base": {
+        "hit": 953.438,
+        "correct": 1021.75,
+        "out": 66.312,
+        "match": 63.188,
+        "dead": 23.25,
+        "tie": 4,
+        "early": 13,
+        "late": 53.312,
+        "specific": 6.062,
+        "changed": 0,
+        "range": [
+          61,
+          73
+        ]
+      },
+      "noPast": {
+        "hit": 457.812,
+        "correct": 455.812,
+        "out": 28.188,
+        "match": 24.312,
+        "dead": 3.625,
+        "tie": 12.812,
+        "early": 6,
+        "late": 22.188,
+        "specific": 1.812,
+        "changed": 49.375,
+        "range": [
+          25,
+          32
+        ]
+      },
+      "noClaimsPast": {
+        "hit": 805.562,
+        "correct": 769.062,
+        "out": 57.438,
+        "match": 50.5,
+        "dead": 21.125,
+        "tie": 4.625,
+        "early": 5.812,
+        "late": 51.625,
+        "specific": 6.062,
+        "changed": 14.125,
+        "range": [
+          52,
+          63
+        ]
+      },
+      "noNotes": {
+        "hit": 882,
+        "correct": 900.062,
+        "out": 61.875,
+        "match": 56,
+        "dead": 23.25,
+        "tie": 4.312,
+        "early": 11.75,
+        "late": 50.125,
+        "specific": 6.062,
+        "changed": 10.1875,
+        "range": [
+          55,
+          69
+        ]
+      },
+      "noDef": {
+        "hit": 926.938,
+        "correct": 999.812,
+        "out": 65.375,
+        "match": 62.438,
+        "dead": 23,
+        "tie": 3.75,
+        "early": 13.125,
+        "late": 52.25,
+        "specific": 6,
+        "changed": 2.375,
+        "range": [
+          61,
+          70
+        ]
+      },
+      "noReply": {
+        "hit": 957.188,
+        "correct": 1023.5,
+        "out": 66.562,
+        "match": 63.312,
+        "dead": 23.25,
+        "tie": 3.938,
+        "early": 13.125,
+        "late": 53.438,
+        "specific": 6.062,
+        "changed": 0.25,
+        "range": [
+          61,
+          73
+        ]
+      },
+      "reverse": {
+        "hit": 949,
+        "correct": 930.062,
+        "out": 66.125,
+        "match": 59.5,
+        "dead": 23.062,
+        "tie": 4.625,
+        "early": 12.25,
+        "late": 53.875,
+        "specific": 6.188,
+        "changed": 37.0625,
+        "range": [
+          60,
+          72
+        ]
+      },
+      "noDebate": {
+        "hit": 840.188,
+        "correct": 725,
+        "out": 59.25,
+        "match": 56,
+        "dead": 20.312,
+        "tie": 20.5,
+        "early": 11.5,
+        "late": 47.75,
+        "specific": 4.938,
+        "changed": 45,
+        "range": [
+          54,
+          64
+        ]
+      },
+      "revisedPast": {
+        "hit": 552.5,
+        "correct": 537.312,
+        "out": 37.062,
+        "match": 30.375,
+        "dead": 10.375,
+        "tie": 7.438,
+        "early": 5.688,
+        "late": 31.375,
+        "specific": 3.75,
+        "changed": 42.8125,
+        "range": [
+          32,
+          42
+        ]
+      },
+      "noCredit": {
+        "hit": 650.5,
+        "correct": 735.938,
+        "out": 41.625,
+        "match": 41.375,
+        "dead": 8.375,
+        "tie": 9.312,
+        "early": 12.938,
+        "late": 28.688,
+        "specific": 2.625,
+        "changed": 28.0625,
+        "range": [
+          39,
+          46
+        ]
+      },
+      "noPackSources": {
+        "hit": 945.375,
+        "correct": 1012.875,
+        "out": 65.25,
+        "match": 62.5,
+        "dead": 22.062,
+        "tie": 4,
+        "early": 13,
+        "late": 52.25,
+        "specific": 4.875,
+        "changed": 2.5,
+        "range": [
+          59,
+          70
+        ]
+      },
+      "sacMemory": {
+        "hit": 717.312,
+        "correct": 811.062,
+        "out": 46.75,
+        "match": 45.625,
+        "dead": 12.312,
+        "tie": 5.875,
+        "early": 13,
+        "late": 33.75,
+        "specific": 2.875,
+        "changed": 21.875,
+        "range": [
+          41,
+          52
+        ]
+      },
+      "noOrdinaryCredit": {
+        "hit": 662.125,
+        "correct": 749,
+        "out": 41.938,
+        "match": 41.625,
+        "dead": 8.375,
+        "tie": 9.312,
+        "early": 12.938,
+        "late": 29,
+        "specific": 2.625,
+        "changed": 27.6875,
+        "range": [
+          39,
+          46
+        ]
+      },
+      "noClaimsFlag": {
+        "hit": 820.438,
+        "correct": 803.688,
+        "out": 58.625,
+        "match": 52.375,
+        "dead": 21.25,
+        "tie": 4.5,
+        "early": 5.875,
+        "late": 52.75,
+        "specific": 6.062,
+        "changed": 11.5,
+        "range": [
+          54,
+          65
+        ]
+      }
+    }
+  },
+  "games": [
+    [
+      2,
+      1,
+      8,
+      5,
+      {
+        "base": 4.4375,
+        "noPast": 0.5625,
+        "noClaimsPast": 3.4375,
+        "noNotes": 4.4375,
+        "noDef": 4.4375,
+        "noReply": 4.4375,
+        "reverse": 4.4375,
+        "noDebate": 4.3125,
+        "revisedPast": 3.4375,
+        "noCredit": 1.9375,
+        "noPackSources": 4.4375,
+        "sacMemory": 4.4375,
+        "noOrdinaryCredit": 1.9375,
+        "noClaimsFlag": 3.4375
+      }
+    ],
+    [
+      2,
+      2,
+      5,
+      3,
+      {
+        "base": 3.375,
+        "noPast": 2.0,
+        "noClaimsPast": 3.375,
+        "noNotes": 3.375,
+        "noDef": 3.375,
+        "noReply": 3.375,
+        "reverse": 3.75,
+        "noDebate": 3.9375,
+        "revisedPast": 3.375,
+        "noCredit": 2.3125,
+        "noPackSources": 3.375,
+        "sacMemory": 3.375,
+        "noOrdinaryCredit": 2.5,
+        "noClaimsFlag": 3.3125
+      }
+    ],
+    [
+      2,
+      3,
+      8,
+      5,
+      {
+        "base": 5.4375,
+        "noPast": 4.0625,
+        "noClaimsPast": 4.3125,
+        "noNotes": 4.5625,
+        "noDef": 5.4375,
+        "noReply": 5.4375,
+        "reverse": 6.0,
+        "noDebate": 6.0,
+        "revisedPast": 4.4375,
+        "noCredit": 5.3125,
+        "noPackSources": 5.4375,
+        "sacMemory": 5.4375,
+        "noOrdinaryCredit": 5.4375,
+        "noClaimsFlag": 4.4375
+      }
+    ],
+    [
+      2,
+      4,
+      5,
+      4,
+      {
+        "base": 3.0,
+        "noPast": 1.125,
+        "noClaimsPast": 3.0,
+        "noNotes": 2.0625,
+        "noDef": 3.0,
+        "noReply": 3.0,
+        "reverse": 2.625,
+        "noDebate": 2.25,
+        "revisedPast": 3.0,
+        "noCredit": 1.125,
+        "noPackSources": 3.0,
+        "sacMemory": 3.0,
+        "noOrdinaryCredit": 1.125,
+        "noClaimsFlag": 3.0
+      }
+    ],
+    [
+      2,
+      5,
+      7,
+      5,
+      {
+        "base": 5.0,
+        "noPast": 1.4375,
+        "noClaimsPast": 4.0,
+        "noNotes": 3.9375,
+        "noDef": 5.0,
+        "noReply": 5.0,
+        "reverse": 4.3125,
+        "noDebate": 4.25,
+        "revisedPast": 4.3125,
+        "noCredit": 2.5,
+        "noPackSources": 5.0,
+        "sacMemory": 5.0,
+        "noOrdinaryCredit": 2.5625,
+        "noClaimsFlag": 4.0
+      }
+    ],
+    [
+      3,
+      1,
+      6,
+      5,
+      {
+        "base": 5.375,
+        "noPast": 0.75,
+        "noClaimsPast": 4.5625,
+        "noNotes": 5.0,
+        "noDef": 5.5,
+        "noReply": 5.5,
+        "reverse": 6.0,
+        "noDebate": 4.0,
+        "revisedPast": 0.625,
+        "noCredit": 1.8125,
+        "noPackSources": 5.375,
+        "sacMemory": 1.5625,
+        "noOrdinaryCredit": 1.8125,
+        "noClaimsFlag": 4.5625
+      }
+    ],
+    [
+      3,
+      2,
+      5,
+      4,
+      {
+        "base": 3.4375,
+        "noPast": 1.125,
+        "noClaimsPast": 2.75,
+        "noNotes": 3.3125,
+        "noDef": 3.5,
+        "noReply": 3.4375,
+        "reverse": 3.875,
+        "noDebate": 3.375,
+        "revisedPast": 1.25,
+        "noCredit": 2.0625,
+        "noPackSources": 3.5,
+        "sacMemory": 2.1875,
+        "noOrdinaryCredit": 2.0,
+        "noClaimsFlag": 3.3125
+      }
+    ],
+    [
+      3,
+      3,
+      6,
+      5,
+      {
+        "base": 4.9375,
+        "noPast": 2.125,
+        "noClaimsPast": 3.9375,
+        "noNotes": 4.625,
+        "noDef": 4.9375,
+        "noReply": 4.9375,
+        "reverse": 4.75,
+        "noDebate": 5.0,
+        "revisedPast": 1.8125,
+        "noCredit": 4.3125,
+        "noPackSources": 4.9375,
+        "sacMemory": 3.5625,
+        "noOrdinaryCredit": 4.3125,
+        "noClaimsFlag": 3.9375
+      }
+    ],
+    [
+      3,
+      4,
+      6,
+      5,
+      {
+        "base": 4.9375,
+        "noPast": 2.9375,
+        "noClaimsPast": 4.0,
+        "noNotes": 4.875,
+        "noDef": 4.5625,
+        "noReply": 4.9375,
+        "reverse": 4.875,
+        "noDebate": 4.375,
+        "revisedPast": 2.875,
+        "noCredit": 3.9375,
+        "noPackSources": 4.9375,
+        "sacMemory": 4.0625,
+        "noOrdinaryCredit": 4.0,
+        "noClaimsFlag": 4.0
+      }
+    ],
+    [
+      3,
+      5,
+      6,
+      5,
+      {
+        "base": 4.9375,
+        "noPast": 2.375,
+        "noClaimsPast": 4.125,
+        "noNotes": 4.9375,
+        "noDef": 4.8125,
+        "noReply": 4.9375,
+        "reverse": 5.0,
+        "noDebate": 4.5,
+        "revisedPast": 2.1875,
+        "noCredit": 3.0,
+        "noPackSources": 4.9375,
+        "sacMemory": 2.9375,
+        "noOrdinaryCredit": 3.0,
+        "noClaimsFlag": 4.1875
+      }
+    ],
+    [
+      4,
+      1,
+      7,
+      4,
+      {
+        "base": 4.25,
+        "noPast": 1.75,
+        "noClaimsPast": 4.125,
+        "noNotes": 3.6875,
+        "noDef": 4.1875,
+        "noReply": 4.375,
+        "reverse": 4.3125,
+        "noDebate": 3.0,
+        "revisedPast": 1.5625,
+        "noCredit": 2.125,
+        "noPackSources": 4.3125,
+        "sacMemory": 1.5625,
+        "noOrdinaryCredit": 2.0625,
+        "noClaimsFlag": 4.3125
+      }
+    ],
+    [
+      4,
+      2,
+      9,
+      5,
+      {
+        "base": 3.5625,
+        "noPast": 1.8125,
+        "noClaimsPast": 3.5625,
+        "noNotes": 3.5625,
+        "noDef": 3.4375,
+        "noReply": 3.5625,
+        "reverse": 3.3125,
+        "noDebate": 2.1875,
+        "revisedPast": 1.3125,
+        "noCredit": 2.0625,
+        "noPackSources": 2.9375,
+        "sacMemory": 1.9375,
+        "noOrdinaryCredit": 2.0625,
+        "noClaimsFlag": 3.5625
+      }
+    ],
+    [
+      4,
+      3,
+      8,
+      4,
+      {
+        "base": 3.75,
+        "noPast": 1.1875,
+        "noClaimsPast": 3.75,
+        "noNotes": 3.8125,
+        "noDef": 3.8125,
+        "noReply": 3.75,
+        "reverse": 3.0625,
+        "noDebate": 3.375,
+        "revisedPast": 3.6875,
+        "noCredit": 1.8125,
+        "noPackSources": 3.1875,
+        "sacMemory": 2.1875,
+        "noOrdinaryCredit": 1.8125,
+        "noClaimsFlag": 3.75
+      }
+    ],
+    [
+      4,
+      4,
+      9,
+      5,
+      {
+        "base": 5.0625,
+        "noPast": 3.0,
+        "noClaimsPast": 4.3125,
+        "noNotes": 4.9375,
+        "noDef": 5.0625,
+        "noReply": 5.0625,
+        "reverse": 5.375,
+        "noDebate": 3.9375,
+        "revisedPast": 2.4375,
+        "noCredit": 4.9375,
+        "noPackSources": 5.0625,
+        "sacMemory": 3.375,
+        "noOrdinaryCredit": 4.9375,
+        "noClaimsFlag": 4.625
+      }
+    ],
+    [
+      4,
+      5,
+      6,
+      5,
+      {
+        "base": 4.8125,
+        "noPast": 1.9375,
+        "noClaimsPast": 4.1875,
+        "noNotes": 4.75,
+        "noDef": 4.3125,
+        "noReply": 4.8125,
+        "reverse": 4.4375,
+        "noDebate": 4.75,
+        "revisedPast": 0.75,
+        "noCredit": 2.375,
+        "noPackSources": 4.8125,
+        "sacMemory": 2.125,
+        "noOrdinaryCredit": 2.375,
+        "noClaimsFlag": 4.1875
+      }
+    ]
+  ],
+  "fields": [
+    "series",
+    "table",
+    "ballots",
+    "actualWolfEliminations",
+    "meanWolfPluralities"
+  ],
+  "sourceHashes": {
+    "docs/agentes-series.json": "981d66f81ece9feddf058f8e06ea23c5af12c7695345ba3cce08b279577c0bff",
+    "tmp/third/previous/strategy.mjs": "29e7742ff6224f04a5eff48139a98f3f067a75b760eb1cabd41444939aa473db",
+    "tmp/fourth/previous/strategy.mjs": "cad4e72841410a356374a1cf178a7d1d771f881dd8dcb921cb15a444f4a76ee5",
+    "tests/ui/agents/strategy.mjs": "908b16e1495430b88fed008796745653de01f086e78dd58e60423f65eb2c9be1"
+  },
+  "bySeed": {
+    "rematch": {
+      "base": [
+        24,
+        21,
+        20,
+        24,
+        20,
+        23,
+        23,
+        20,
+        21,
+        19,
+        23,
+        21,
+        19,
+        19,
+        20,
+        23
+      ],
+      "noPast": [
+        10,
+        9,
+        7,
+        12,
+        9,
+        8,
+        10,
+        8,
+        9,
+        9,
+        10,
+        7,
+        9,
+        9,
+        8,
+        13
+      ],
+      "noClaimsPast": [
+        21,
+        18,
+        17,
+        21,
+        17,
+        20,
+        20,
+        17,
+        18,
+        16,
+        20,
+        17,
+        16,
+        16,
+        17,
+        19
+      ],
+      "noNotes": [
+        21,
+        18,
+        17,
+        21,
+        18,
+        20,
+        20,
+        18,
+        18,
+        16,
+        20,
+        17,
+        17,
+        16,
+        17,
+        20
+      ],
+      "noDef": [
+        24,
+        21,
+        20,
+        24,
+        20,
+        23,
+        23,
+        20,
+        21,
+        19,
+        23,
+        21,
+        19,
+        19,
+        20,
+        23
+      ],
+      "noReply": [
+        24,
+        21,
+        20,
+        24,
+        20,
+        23,
+        23,
+        20,
+        21,
+        19,
+        23,
+        21,
+        19,
+        19,
+        20,
+        23
+      ],
+      "reverse": [
+        21,
+        21,
+        22,
+        19,
+        21,
+        22,
+        20,
+        22,
+        21,
+        20,
+        21,
+        19,
+        22,
+        23,
+        22,
+        22
+      ],
+      "noDebate": [
+        21,
+        20,
+        20,
+        22,
+        21,
+        21,
+        22,
+        22,
+        18,
+        20,
+        20,
+        20,
+        21,
+        21,
+        21,
+        22
+      ],
+      "revisedPast": [
+        21,
+        18,
+        17,
+        21,
+        17,
+        20,
+        21,
+        18,
+        18,
+        17,
+        20,
+        18,
+        17,
+        17,
+        17,
+        20
+      ],
+      "noCredit": [
+        14,
+        13,
+        10,
+        15,
+        13,
+        13,
+        13,
+        13,
+        14,
+        14,
+        14,
+        12,
+        12,
+        12,
+        13,
+        16
+      ],
+      "noPackSources": [
+        24,
+        21,
+        20,
+        24,
+        20,
+        23,
+        23,
+        20,
+        21,
+        19,
+        23,
+        21,
+        19,
+        19,
+        20,
+        23
+      ],
+      "sacMemory": [
+        24,
+        21,
+        20,
+        24,
+        20,
+        23,
+        23,
+        20,
+        21,
+        19,
+        23,
+        21,
+        19,
+        19,
+        20,
+        23
+      ],
+      "noOrdinaryCredit": [
+        14,
+        13,
+        11,
+        15,
+        13,
+        13,
+        13,
+        13,
+        15,
+        14,
+        15,
+        14,
+        13,
+        12,
+        13,
+        16
+      ],
+      "noClaimsFlag": [
+        21,
+        18,
+        17,
+        21,
+        17,
+        20,
+        20,
+        17,
+        18,
+        16,
+        20,
+        18,
+        16,
+        16,
+        17,
+        19
+      ]
+    },
+    "third": {
+      "base": [
+        24,
+        25,
+        22,
+        23,
+        24,
+        24,
+        24,
+        23,
+        22,
+        24,
+        23,
+        24,
+        25,
+        24,
+        24,
+        23
+      ],
+      "noPast": [
+        10,
+        9,
+        9,
+        8,
+        9,
+        11,
+        10,
+        8,
+        10,
+        9,
+        9,
+        11,
+        9,
+        8,
+        11,
+        8
+      ],
+      "noClaimsPast": [
+        18,
+        21,
+        16,
+        19,
+        20,
+        20,
+        20,
+        18,
+        19,
+        20,
+        19,
+        20,
+        20,
+        21,
+        20,
+        19
+      ],
+      "noNotes": [
+        23,
+        24,
+        20,
+        23,
+        23,
+        22,
+        23,
+        23,
+        22,
+        24,
+        23,
+        24,
+        21,
+        24,
+        23,
+        22
+      ],
+      "noDef": [
+        23,
+        25,
+        22,
+        23,
+        24,
+        24,
+        24,
+        22,
+        22,
+        23,
+        22,
+        24,
+        24,
+        24,
+        24,
+        23
+      ],
+      "noReply": [
+        24,
+        25,
+        22,
+        24,
+        24,
+        24,
+        24,
+        23,
+        22,
+        24,
+        23,
+        24,
+        25,
+        24,
+        24,
+        24
+      ],
+      "reverse": [
+        24,
+        24,
+        24,
+        25,
+        25,
+        25,
+        25,
+        24,
+        23,
+        25,
+        25,
+        24,
+        24,
+        25,
+        25,
+        25
+      ],
+      "noDebate": [
+        23,
+        20,
+        21,
+        21,
+        21,
+        24,
+        22,
+        22,
+        19,
+        22,
+        22,
+        20,
+        21,
+        20,
+        20,
+        22
+      ],
+      "revisedPast": [
+        8,
+        10,
+        8,
+        8,
+        7,
+        10,
+        9,
+        8,
+        9,
+        9,
+        9,
+        10,
+        10,
+        7,
+        11,
+        7
+      ],
+      "noCredit": [
+        15,
+        16,
+        16,
+        14,
+        14,
+        17,
+        15,
+        14,
+        14,
+        14,
+        14,
+        16,
+        17,
+        14,
+        17,
+        15
+      ],
+      "noPackSources": [
+        24,
+        25,
+        22,
+        23,
+        24,
+        24,
+        24,
+        24,
+        22,
+        24,
+        23,
+        24,
+        25,
+        24,
+        24,
+        23
+      ],
+      "sacMemory": [
+        13,
+        15,
+        15,
+        14,
+        13,
+        17,
+        14,
+        13,
+        14,
+        13,
+        15,
+        17,
+        15,
+        12,
+        15,
+        14
+      ],
+      "noOrdinaryCredit": [
+        15,
+        15,
+        16,
+        14,
+        14,
+        17,
+        15,
+        14,
+        14,
+        14,
+        14,
+        16,
+        18,
+        14,
+        17,
+        15
+      ],
+      "noClaimsFlag": [
+        20,
+        21,
+        17,
+        19,
+        21,
+        19,
+        20,
+        19,
+        19,
+        21,
+        19,
+        21,
+        21,
+        22,
+        22,
+        19
+      ]
+    },
+    "fourth": {
+      "base": [
+        25,
+        22,
+        19,
+        22,
+        22,
+        20,
+        20,
+        21,
+        21,
+        24,
+        22,
+        20,
+        21,
+        20,
+        21,
+        23
+      ],
+      "noPast": [
+        10,
+        10,
+        11,
+        10,
+        9,
+        9,
+        9,
+        9,
+        7,
+        11,
+        11,
+        8,
+        7,
+        12,
+        11,
+        11
+      ],
+      "noClaimsPast": [
+        24,
+        20,
+        19,
+        20,
+        20,
+        19,
+        18,
+        19,
+        18,
+        23,
+        20,
+        19,
+        19,
+        19,
+        20,
+        22
+      ],
+      "noNotes": [
+        25,
+        21,
+        18,
+        21,
+        22,
+        19,
+        19,
+        21,
+        20,
+        23,
+        20,
+        20,
+        22,
+        20,
+        20,
+        21
+      ],
+      "noDef": [
+        23,
+        22,
+        20,
+        22,
+        22,
+        19,
+        20,
+        19,
+        21,
+        21,
+        22,
+        20,
+        19,
+        19,
+        21,
+        23
+      ],
+      "noReply": [
+        25,
+        22,
+        19,
+        22,
+        22,
+        20,
+        21,
+        21,
+        22,
+        24,
+        22,
+        20,
+        21,
+        20,
+        21,
+        23
+      ],
+      "reverse": [
+        22,
+        22,
+        20,
+        22,
+        22,
+        18,
+        22,
+        19,
+        22,
+        20,
+        21,
+        17,
+        18,
+        24,
+        19,
+        20
+      ],
+      "noDebate": [
+        18,
+        17,
+        17,
+        19,
+        15,
+        18,
+        19,
+        18,
+        19,
+        18,
+        17,
+        14,
+        17,
+        15,
+        15,
+        20
+      ],
+      "revisedPast": [
+        13,
+        10,
+        8,
+        9,
+        11,
+        8,
+        8,
+        11,
+        10,
+        13,
+        9,
+        9,
+        8,
+        8,
+        9,
+        12
+      ],
+      "noCredit": [
+        14,
+        14,
+        14,
+        14,
+        13,
+        12,
+        11,
+        13,
+        13,
+        16,
+        14,
+        12,
+        12,
+        13,
+        13,
+        15
+      ],
+      "noPackSources": [
+        22,
+        19,
+        17,
+        20,
+        22,
+        20,
+        18,
+        21,
+        21,
+        22,
+        20,
+        20,
+        20,
+        20,
+        21,
+        22
+      ],
+      "sacMemory": [
+        15,
+        11,
+        10,
+        11,
+        11,
+        10,
+        10,
+        10,
+        11,
+        13,
+        12,
+        9,
+        10,
+        10,
+        13,
+        13
+      ],
+      "noOrdinaryCredit": [
+        14,
+        14,
+        14,
+        14,
+        13,
+        13,
+        11,
+        13,
+        13,
+        15,
+        14,
+        12,
+        11,
+        13,
+        13,
+        15
+      ],
+      "noClaimsFlag": [
+        24,
+        22,
+        20,
+        20,
+        20,
+        19,
+        19,
+        20,
+        19,
+        24,
+        19,
+        19,
+        20,
+        20,
+        20,
+        22
+      ]
+    }
+  },
+  "unstable": {
+    "rematch": 18,
+    "third": 11,
+    "fourth": 28
+  },
+  "definitions": {
+    "out": "Escrutínios com Lobo isolado à frente",
+    "hit": "Votos de não Lobos em Lobos",
+    "late": "Lobo à frente após a ronda 2",
+    "early": "Lobo à frente nas rondas 1 e 2",
+    "dead": "Lobo à frente com Vidente eliminada",
+    "match": "Mesmo líder isolado ou ausência deste como no original",
+    "correct": "Voto igual ao observado",
+    "specific": "Lobo à frente nas nove votações finais de S4 mesas 2 e 3",
+    "changed": "Resultado diferente da referência com a mesma semente",
+    "range": "Mínimo e máximo de out nas 16 sementes",
+    "tie": "Escrutínios sem líder isolado"
+  }
+}
