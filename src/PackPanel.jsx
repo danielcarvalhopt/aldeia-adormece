@@ -3,6 +3,7 @@ import { Check, Shield, Moon, ArrowRight } from "lucide-react";
 export default function PackPanel({ state, send, act, busy }) {
   const pack = state.pack;
   if (!pack) return null;
+  const missing = pack.voters.length - pack.confirmations.length;
   const me = state.me?.id,
     targetName = (id) =>
       id === "none"
@@ -39,23 +40,23 @@ export default function PackPanel({ state, send, act, busy }) {
           </strong>
           <p>
             {pack.consensus
-              ? `${targetName(pack.consensusTarget)} · ${pack.confirmations.length} de ${pack.voters.length} confirmações`
+              ? `${targetName(pack.consensusTarget)} · ${pack.confirmations.length} de ${pack.voters.length} confirmações${missing ? (missing === 1 ? " · Falta 1" : " · Faltam " + missing) : ""}`
               : "Todos têm de escolher o mesmo alvo. Podem mudar o voto enquanto a decisão não estiver fechada."}
           </p>
         </div>
       </div>
       <ul className="pack-votes" aria-label="Quem votou em quem">
         {pack.voters.map((p) => (
-          <li key={p.id}>
+          <li
+            key={p.id + ":" + (pack.votes[p.id] || "")}
+            className={pack.votes[p.id] ? "pack-update" : ""}
+          >
             <span>
               {p.name}
               {p.id === me ? " (tu)" : ""}
             </span>
             <ArrowRight size={14} />
-            <strong
-              key={pack.votes[p.id] || "waiting"}
-              className="vote-arrival"
-            >
+            <strong className="vote-arrival">
               {targetName(pack.votes[p.id])}
             </strong>
             {pack.confirmations.includes(p.id) ? (

@@ -10,10 +10,14 @@ final class SafariTests: XCTestCase {
     add(attachment)
   }
   func keyboard(_ name: String) {
-    sleep(2) // Allow Safari's keyboard/visual viewport animation to finish.
-    XCTAssertTrue(safari.keyboards.firstMatch.exists)
-    XCTAssertLessThan(safari.keyboards.firstMatch.frame.minY, safari.frame.maxY)
+    let keyboard = safari.keyboards.firstMatch
+    let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+      keyboard.exists && keyboard.frame.intersection(self.safari.frame).height > 100
+    }, object: nil)
+    let result = XCTWaiter.wait(for: [visible], timeout: 6)
     capture(name)
+    XCTAssertEqual(result, .completed,
+      "No full keyboard visible. Focus the field and use Device Hub → Device → Keyboard → Toggle Software Keyboard.")
   }
   func scrollForm() {
     safari.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.44))

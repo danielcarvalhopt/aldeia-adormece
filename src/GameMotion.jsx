@@ -1,60 +1,37 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect } from "react";
 import { Moon, Sun, Vote, Sparkles } from "lucide-react";
 import { dayAnnouncement } from "./phase-announcement.js";
 
-// Only public phase information belongs in this transient announcement.
+// Keep phase announcements in the same header slot as the lobby caption.
 export function PhaseMoment({ state }) {
-  const previous = useRef(null);
-  const [moment, setMoment] = useState(null);
-  useEffect(() => {
-    const next = state ? `${state.code}:${state.phase}:${state.round}` : null;
-    const before = previous.current;
-    previous.current = next;
-    if (!before || !next || before === next || state.phase === "lobby") return;
-    if (before.split(":")[0] !== state.code) return;
-    const info =
-      state.phase === "night"
-        ? {
-            title: "A aldeia adormece.",
-            detail: `Noite ${state.round} · Guardem os vossos segredos.`,
-            Icon: Moon,
-          }
-        : state.phase === "day"
-          ? {
-              ...dayAnnouncement(state),
-              Icon: Sun,
-            }
-          : state.phase === "vote"
-            ? {
-                title: "A aldeia decide.",
-                detail: "Cada voto pode mudar a história.",
-                Icon: Vote,
-              }
-            : state.phase === "ended"
-              ? {
-                  title: "Os segredos vêm à luz.",
-                  detail: "A história chegou ao fim.",
-                  Icon: Sparkles,
-                }
-              : null;
-    setMoment(info ? { ...info, id: next } : null);
-    const timer = setTimeout(() => setMoment(null), 2400);
-    return () => clearTimeout(timer);
-  }, [state?.code, state?.phase, state?.round]);
-  if (!moment) return null;
-  const Icon = moment.Icon;
+  const { phase, round } = state;
+  const day = dayAnnouncement(state);
+  const phaseInfo = {
+    night: [Moon, "Noite", "A aldeia adormece."],
+    day: [Sun, state.voted ? "Resultado" : "Dia", day.title],
+    vote: [Vote, state.runoff ? "Desempate" : "Votação", "A aldeia decide."],
+    ended: [Sparkles, "Fim da partida", "Os segredos vêm à luz."],
+  }[phase];
+  const [Icon, label, title] = phaseInfo || [];
   return (
-    <div key={moment.id} className="phase-moment" role="status">
-      <Icon size={28} />
-      <div>
-        <strong>{moment.title}</strong>
-        <span>{moment.detail}</span>
-      </div>
+    <div className="eyebrow phase-moment" role="status" aria-atomic="true">
+      {phaseInfo ? (
+        <span key={label + round}>
+          <Icon size={14} aria-hidden="true" />
+          {label}
+          {phase !== "ended" && " " + round}
+          <span className="phase-caption"> · {title}</span>
+        </span>
+      ) : state.isHost ? (
+        "O teu lugar é contar a história"
+      ) : (
+        "Há um segredo entre nós"
+      )}
     </div>
   );
 }
 
-export function useRoomMotion(tab, code, phase) {
+export function useRoomMotion(tab, code) {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = document.querySelector(".room-content");
@@ -66,7 +43,7 @@ export function useRoomMotion(tab, code, phase) {
       { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" },
     );
     return () => motion?.cancel();
-  }, [tab, code, phase]);
+  }, [tab, code]);
 }
 
 export function cardTilt(event) {

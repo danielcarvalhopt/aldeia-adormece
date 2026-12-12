@@ -77,7 +77,7 @@ function App() {
     [detail, setDetail] = useState(null),
     [busy, setBusy] = useState(false),
     [toast, setToast] = useState("");
-  useRoomMotion(tab, state?.code, state?.phase);
+  useRoomMotion(tab, state?.code);
   const pendingPlayerAction =
     !state?.isHost &&
     ((state?.myAction && !state.myAction.submitted) ||
@@ -329,11 +329,7 @@ function App() {
         <main className="room-shell">
           <div className="room-heading">
             <div>
-              <div className="eyebrow">
-                {state.isHost
-                  ? "O teu lugar é contar a história"
-                  : "Há um segredo entre nós"}
-              </div>
+              <PhaseMoment state={state} />
               <h1>{state.name}</h1>
             </div>
             <button
@@ -350,7 +346,6 @@ function App() {
               <Copy size={16} />
             </button>
           </div>
-          <PhaseMoment state={state} />
           <div className="room-tabs">
             <button
               className={tab === "game" ? "active" : ""}
@@ -1146,6 +1141,9 @@ function Narrator({ state, act, busy, onCard }) {
     [reserve, setReserve] = useState(null),
     [use, setUse] = useState(false);
   const step = state.step;
+  const eligibleVoters = state.players.filter(
+    (p) => p.alive && !p.jailed,
+  ).length;
   useEffect(() => {
     setTargets([]);
     setReserve(null);
@@ -1352,6 +1350,9 @@ function Narrator({ state, act, busy, onCard }) {
                 por dois.
               </p>
             </div>
+            <p className="vote-progress" role="status">
+              {state.voteCount} de {eligibleVoters} jogadores votaram.
+            </p>
             <VoteResults state={state} />
             {state.players.some((p) => p.offline && p.alive) && (
               <details className="manual-votes">
@@ -1390,9 +1391,9 @@ function Narrator({ state, act, busy, onCard }) {
               </details>
             )}
             <p className="muted small">
-              {state.voteCount} de{" "}
-              {state.players.filter((p) => p.alive && !p.jailed).length}{" "}
-              jogadores votaram. Podes fechar sem esperar por todos.
+              {state.voteCount === eligibleVoters
+                ? "Todos votaram. Podes encerrar a votação."
+                : `Ainda faltam votos (${state.voteCount}/${eligibleVoters}). Podes fechar sem esperar por todos.`}
             </p>
             <button
               className="primary full"
@@ -1502,7 +1503,7 @@ function Player({ state, send, onCard, busy }) {
     if (inbox.current) inbox.current.open = false;
     setInstantHide(true);
     setRevealed(false);
-  }, [state.me?.role, state.phase]);
+  }, [state.me?.role, state.phase, state.myAction?.key, state.pack?.round]);
   useEffect(() => {
     const hide = () => {
       if (document.hidden) {
@@ -1526,21 +1527,31 @@ function Player({ state, send, onCard, busy }) {
         (state.phase === "vote" && !state.pendingTieBreak) ||
         !!state.pack));
   const eventsFirst = activeAction || !me.alive;
+  const pendingVote = target && target !== me.vote;
+  const nameOf = (id) => state.players.find((p) => p.id === id)?.name;
   const personalCard = (
     <section className="player-card-area">
       <div className="phase-label">
         {state.phase === "night" ? <Moon size={17} /> : <Sun size={17} />}{" "}
         {state.phase === "night" ? "Noite" : "Dia"} {state.round}
         <span>
-          {me.alive
-            ? "O teu segredo está seguro."
-            : "A tua história fica na aldeia."}
+          {revealed
+            ? "Carta visível"
+            : me.alive
+              ? "Carta oculta"
+              : "A tua história fica na aldeia."}
         </span>
       </div>
       <button
         className={`secret-card ${revealed ? "revealed" : ""} ${instantHide ? "privacy-reset" : ""}`}
-        onClick={() => {
-          setInstantHide(false);
+        onClick={(event) => {
+          if (!revealed && matchMedia("(max-width: 700px)").matches) {
+            event.currentTarget.scrollIntoView({
+              block: "nearest",
+              behavior: "instant",
+            });
+          }
+          setInstantHide(revealed);
           setRevealed(!revealed);
         }}
         onPointerMove={cardTilt}
@@ -1694,7 +1705,7 @@ function Player({ state, send, onCard, busy }) {
                     ? "Há um empate. Vota novamente entre os suspeitos."
                     : "Escolhe quem deve ser eliminado. Podes mudar o voto até o narrador encerrar."}
                 </p>
-                <div className="vote-options">
+                <div className="vote-options day-candidates">
                   {state.players
                     .filter(
                       (p) =>
@@ -1722,19 +1733,39 @@ function Player({ state, send, onCard, busy }) {
                       </button>
                     ))}
                 </div>
-                <button
-                  className="primary full"
-                  disabled={!target || busy}
-                  onClick={() => send({ type: "vote", target })}
-                >
-                  {me.vote ? "Atualizar voto" : "Confirmar voto"}{" "}
-                  <Vote size={17} />
-                </button>
-                {me.vote && (
-                  <p className="success-message">
-                    <Check size={16} /> Voto registado.
-                  </p>
-                )}
+                <div className="ballot-confirmation">
+                  <div
+                    role="status"
+                    aria-atomic="true"
+                    className="vote-feedback"
+                  >
+                    {!target && !me.vote ? (
+                      <p>Seleciona uma pessoa.</p>
+                    ) : pendingVote ? (
+                      <p>
+                        Por confirmar — {nameOf(target)}.
+                        {me.vote && (
+                          <> Continua a contar o voto em {nameOf(me.vote)}.</>
+                        )}
+                      </p>
+                    ) : (
+                      me.vote && (
+                        <p className="success-message">
+                          <Check size={16} /> Voto registado em{" "}
+                          {nameOf(me.vote)}.
+                        </p>
+                      )
+                    )}
+                  </div>
+                  <button
+                    className="primary full"
+                    disabled={!pendingVote || busy}
+                    onClick={() => send({ type: "vote", target })}
+                  >
+                    {me.vote ? "Atualizar voto" : "Confirmar voto"}{" "}
+                    <Vote size={17} />
+                  </button>
+                </div>
               </>
             )}
           </>

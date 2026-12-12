@@ -4,7 +4,7 @@ import { WebSocket } from "ws";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 const base = process.env.BASE_URL || "http://127.0.0.1:3018";
-const output = "output/badge-ui";
+const output = process.env.QA_OUTPUT || "output/badge-ui";
 await fs.mkdir(output, { recursive: true });
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 const clients = [];
@@ -104,6 +104,17 @@ try {
   const hp = await pageFor(host),
     pp = await pageFor(players[7]),
     observer = await pageFor(players[6]);
+  await pp.setViewportSize({ width: 320, height: 568 });
+  await pp.getByRole("button", { name: "Revelar a minha carta" }).click();
+  await pp.getByText("Carta visível", { exact: true }).waitFor();
+  const bounds = await pp.locator(".secret-card").boundingBox();
+  const tabs = await pp.locator(".room-tabs").boundingBox();
+  assert(bounds.y + bounds.height <= tabs.y, "Carta cortada pela navegação");
+  await pp.waitForTimeout(900);
+  await pp.screenshot({ path: output + "/card-small.png" });
+  await pp.getByRole("button", { name: "Ocultar a minha carta" }).click();
+  assert.equal(await pp.locator(".card-front").isVisible(), false);
+  await pp.setViewportSize({ width: 390, height: 844 });
   await hp
     .getByRole("button", { name: "Eleger a Insígnia", exact: true })
     .click();
@@ -129,11 +140,53 @@ try {
   await delay(150);
   const ids = players.map((c) => c.state.me.id);
   // With a double-weight badge vote: 4 vs 4 and one third vote.
-  for (let i = 0; i < 8; i++)
+  const candidate = (i) =>
+    pp
+      .locator(".vote-options")
+      .getByRole("button", { name: "Pessoa " + i, exact: true });
+  const update = pp.getByRole("button", { name: "Atualizar voto" });
+  await pp.setViewportSize({ width: 320, height: 568 });
+  const last = pp.locator(".day-candidates button").last();
+  await last.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  await last.click();
+  const summary = pp.locator(".ballot-confirmation");
+  const boundsLast = await last.boundingBox(),
+    boundsSummary = await summary.boundingBox();
+  assert(
+    boundsLast.y + boundsLast.height <= boundsSummary.y,
+    "Resumo sobre o último nome",
+  );
+  assert(
+    boundsSummary.y + boundsSummary.height <=
+      (await pp.locator(".room-tabs").boundingBox()).y,
+  );
+  assert((await summary.innerText()).includes(await last.innerText()));
+  await pp.setViewportSize({ width: 390, height: 844 });
+  await candidate(1).click();
+  await pp.getByRole("button", { name: "Confirmar voto" }).click();
+  await pp.getByText("Voto registado em Pessoa 1.").waitFor();
+  assert(await update.isDisabled());
+  await candidate(0).click();
+  const feedback = pp.locator(".vote-feedback");
+  assert.match(
+    await feedback.innerText(),
+    /Por confirmar — Pessoa 0.*Continua a contar o voto em Pessoa 1/s,
+  );
+  assert(await update.isEnabled());
+  await feedback.scrollIntoViewIfNeeded();
+  await pp.screenshot({ path: output + "/pending.png" });
+  await update.click();
+  await pp.getByText("Voto registado em Pessoa 0.").waitFor();
+  assert(await update.isDisabled());
+  await hp.getByText("1 de 8 jogadores votaram.").waitFor();
+  for (let i = 0; i < 7; i++)
     await send(players[i], {
       type: "vote",
-      target: ids[i < 2 || i === 7 ? 0 : i === 6 ? 2 : 1],
+      target: ids[i < 2 ? 0 : i === 6 ? 2 : 1],
     });
+  await hp.getByText("Todos votaram. Podes encerrar a votação.").waitFor();
   await hp.getByRole("button", { name: "Encerrar votação" }).click();
   await pp.getByRole("heading", { name: "A Insígnia desempata." }).waitFor();
   await observer
@@ -200,7 +253,7 @@ try {
       ok: true,
       room: host.session.code,
       exportedDecisions: exported.decisions.length,
-      screenshots: 5,
+      screenshots: 7,
     }),
   );
 } finally {

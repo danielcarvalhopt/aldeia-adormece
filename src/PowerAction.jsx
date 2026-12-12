@@ -82,6 +82,9 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
     : { targets, reserve, use, letter };
   const selectedTargets = choice?.targets || [];
   const selectedReserve = choice?.reserve ?? null;
+  const selectedNames = selectedTargets.map(
+    (id) => action.targets?.find((p) => p.id === id)?.name,
+  );
   const summary =
     action.kind === "letter"
       ? `Letra «${(choice?.letter || "").toLocaleUpperCase("pt-PT")}»`
@@ -94,9 +97,7 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
             ? "Usar o poder"
             : "Guardar o poder"
           : selectedTargets.length
-            ? selectedTargets
-                .map((id) => action.targets.find((p) => p.id === id)?.name)
-                .join(" e ")
+            ? selectedNames.join(" e ")
             : action.kind === "ack"
               ? "Compreendi"
               : action.id === "cura" || action.id === "veneno"
@@ -123,7 +124,13 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
       )}
       {action.submitted ? (
         <div className="power-receipt" role="status">
-          <Shield size={22} />
+          {action.id === "cacador" ? (
+            <span className="hunter-seal" aria-hidden="true">
+              <Check size={20} />
+            </span>
+          ) : (
+            <Shield size={22} />
+          )}
           <div>
             <strong>Escolha confirmada.</strong>
             <p className="confirmed-choice">{summary}</p>
@@ -226,7 +233,17 @@ export function PowerAction({ action, submit, busy, autoScroll = true }) {
           <div ref={reviewPanel} className="power-confirmation">
             {review && (
               <div className="power-review" role="status">
-                <strong>{summary}</strong>
+                {action.id === "cupido" && selectedNames.length === 2 ? (
+                  <strong className="cupid-pair">
+                    <span>{selectedNames[0]}</span>
+                    <span className="cupid-thread" aria-label="e">
+                      <Heart size={16} aria-hidden="true" />
+                    </span>
+                    <span>{selectedNames[1]}</span>
+                  </strong>
+                ) : (
+                  <strong>{summary}</strong>
+                )}
                 <p>
                   Depois de confirmares, esta escolha não pode ser alterada.
                 </p>

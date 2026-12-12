@@ -3748,9 +3748,16 @@ summary:focus-visible {
 .pack-votes li > svg[aria-label] {
   animation: seal-in 300ms var(--motion-spring);
 }
-.vote-arrival {
-  display: inline-block;
-  animation: vote-in 260ms var(--motion-ease);
+.pack-update {
+  animation: pack-flash 150ms ease-out;
+}
+@keyframes pack-flash {
+  from {
+    background-color: #c99f6f55;
+  }
+  to {
+    background-color: transparent;
+  }
 }
 .consensus-status.unanimous {
   animation: consensus-ring 600ms var(--motion-ease);
@@ -3779,41 +3786,6 @@ summary:focus-visible {
 .end-roster > button:nth-child(4n) {
   animation-delay: 240ms;
 }
-.phase-moment {
-  position: fixed;
-  z-index: 90;
-  top: max(86px, env(safe-area-inset-top));
-  left: 50%;
-  width: max-content;
-  max-width: calc(100vw - 32px);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 24px;
-  color: #ead8b8;
-  background: #14232ff5;
-  border: 1px solid #b78e5b80;
-  border-radius: 12px;
-  box-shadow: 0 16px 70px #0008;
-  pointer-events: none;
-  animation: phase-arrival 2400ms both;
-}
-.phase-moment strong {
-  display: block;
-  font-family: var(--display);
-  font-size: 23px;
-  font-weight: 500;
-}
-.phase-moment span {
-  display: block;
-  font-size: 12px;
-  color: #b6c1c6;
-  margin-top: 5px;
-}
-.phase-moment > svg {
-  flex-shrink: 0;
-  animation: moon-turn 1000ms var(--motion-ease);
-}
 @media (hover: hover) and (pointer: fine) {
   .catalogue-card:hover img,
   .end-roster > button:hover img {
@@ -3827,28 +3799,6 @@ summary:focus-visible {
   .pack-targets button:not(:disabled):not(.selected):hover {
     transform: translateX(3px);
     border-color: #90a4b2;
-  }
-}
-@media (max-width: 700px) {
-  .phase-moment {
-    position: relative;
-    flex-shrink: 0;
-    order: 0;
-    top: auto;
-    left: auto;
-    width: auto;
-    max-width: none;
-    margin: 0 20px 10px;
-    padding: 12px 16px;
-    gap: 12px;
-    transform: none;
-    animation-name: phase-arrival-inline;
-  }
-  .phase-moment strong {
-    font-size: 20px;
-  }
-  .phase-moment span {
-    font-size: 11px;
   }
 }
 @keyframes icon-settle {
@@ -3991,21 +3941,6 @@ summary:focus-visible {
     transform: none;
   }
 }
-@keyframes phase-arrival {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -12px) scale(0.95);
-  }
-  15%,
-  80% {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -6px);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -4013,9 +3948,6 @@ summary:focus-visible {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-  .phase-moment {
-    transform: translateX(-50%);
   }
   .secret-card {
     transform: none !important;
@@ -4301,23 +4233,6 @@ summary:focus-visible {
   margin: 24px 0;
 }
 
-/* Mobile announcements occupy their own row, never the room title or controls. */
-@keyframes phase-arrival-inline {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  15%,
-  80% {
-    opacity: 1;
-  }
-}
-@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
-  .phase-moment {
-    transform: none;
-  }
-}
-
 @media (max-width: 700px) {
   .pack-panel .pack-confirm:not(:disabled) {
     position: sticky;
@@ -4326,5 +4241,155 @@ summary:focus-visible {
   }
   .pack-panel .pack-targets button {
     scroll-margin-top: 76px;
+  }
+}
+
+.player-card-area > .centered {
+  font-size: 13px;
+  color: #d3dfe7;
+}
+.player-card-area > .phase-label > span {
+  display: block;
+  font-size: 12px;
+}
+.vote-feedback p {
+  overflow-wrap: anywhere;
+  margin: 12px 0 0;
+  color: var(--copper);
+}
+@media (max-width: 700px) {
+  .secret-card {
+    width: clamp(134px, calc((100svh - 340px) / 1.5), 200px);
+    scroll-margin: 8px 0 48px;
+  }
+}
+.vote-progress {
+  text-align: center;
+  font-weight: 600;
+  color: var(--copper);
+}
+.room-heading > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.room-heading .phase-moment {
+  height: 17px;
+  line-height: 17px;
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.phase-moment > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: phase-fade 150ms ease-out;
+}
+.phase-caption {
+  color: #ced9df;
+}
+@keyframes phase-fade {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 540px) {
+  .phase-caption {
+    display: none;
+  }
+  .app.in-room .room-heading .phase-moment {
+    font-size: 11px;
+  }
+}
+.ballot-confirmation {
+  border-top: 1px solid #c99f6f66;
+  background: #152838;
+  padding: 10px;
+  border-radius: 10px;
+}
+.ballot-confirmation .vote-feedback p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+@media (min-height: 540px) {
+  .ballot-confirmation {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    box-shadow: 0 -6px 15px #091a2855;
+  }
+  .day-candidates button {
+    scroll-margin-bottom: 145px;
+  }
+}
+.cupid-pair {
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr;
+  gap: 4px;
+  align-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.cupid-thread {
+  color: #ecc28a;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.cupid-thread::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  animation: draw-thread 220ms ease-out;
+}
+.cupid-thread svg {
+  position: relative;
+  fill: #9d4f4b;
+}
+@keyframes draw-thread {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hunter-seal {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 3px double #cda16e;
+  color: #f0c797;
+  border-radius: 50%;
+  background: #492e28;
+  animation: mark-receipt 180ms ease-out;
+}
+@keyframes mark-receipt {
+  from {
+    opacity: 0;
+    transform: scale(1.25) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 700px) {
+  /* No gap under the pinned summary where another candidate could peek through. */
+  .app.in-room .room-content:has(.ballot-confirmation) {
+    padding-bottom: 0;
+  }
+  .app.in-room .room-content:has(.ballot-confirmation) .player-layout {
+    padding-bottom: 28px;
   }
 }
