@@ -49,6 +49,9 @@ async function enter(name, code) {
     const server = socket.connectToServer();
     const epoch = ++serial;
     let muted = false;
+    peer.silence = () => {
+      muted = true;
+    };
     socket.onMessage((raw) => {
       if (muted) return;
       const fault = peer.fault;
@@ -161,7 +164,39 @@ try {
         w.page.locator(".pack-targets"),
         "Não atacar nesta noite",
       );
-      await submit(w, "packVote", index === 0 && cuts[i], choice);
+      if (index === 1 && i === 0) {
+        // Both observers miss a vote. Neither socket gets a close event.
+        // Only the narrator gets a network-change notification.
+        const other = wolves[1];
+        const hostEpoch = host.epoch;
+        const wolfEpoch = other.epoch;
+        host.silence();
+        other.silence();
+        await tap(choice);
+        await expect(choice).toHaveAttribute("aria-pressed", "true");
+        await hp.evaluate(() => {
+          window.dispatchEvent(new Event("offline"));
+          window.dispatchEvent(new Event("online"));
+        });
+        await expect.poll(() => host.epoch).toBeGreaterThan(hostEpoch);
+        await expect(
+          hp
+            .locator(".pack-votes .vote-arrival")
+            .filter({ hasText: "Não atacar" }),
+        ).toHaveCount(1);
+        await expect
+          .poll(() => other.epoch, { timeout: 17000 })
+          .toBeGreaterThan(wolfEpoch);
+        await expect(
+          other.page
+            .locator(".pack-votes .vote-arrival")
+            .filter({ hasText: "Não atacar" }),
+        ).toHaveCount(1);
+        assert.equal(other.state.pack.votes[w.state.me.id], "none");
+        console.log("Silent sockets · narrator and wolf resumed OK");
+      } else {
+        await submit(w, "packVote", index === 0 && cuts[i], choice);
+      }
       await expect(choice).toHaveAttribute("aria-pressed", "true");
       await expect(
         hp
@@ -299,7 +334,9 @@ try {
     );
   }
   assert.deepEqual(errors, []);
-  console.log("OK · 11 connection cuts, 34 player decisions, 2 nights");
+  console.log(
+    "OK · 11 interrupted commands, 2 silent observers, 34 player decisions, 2 nights",
+  );
 } finally {
   await browser?.close();
   app.kill();

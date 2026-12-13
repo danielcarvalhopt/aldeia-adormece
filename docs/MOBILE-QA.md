@@ -1,5 +1,34 @@
 # Verificação em telemóvel
 
+## Wi-Fi e 5G no iPhone físico em 13 de dezembro de 2026
+
+Usámos o Safari de um iPhone 18 Pro Max com iOS 27.2.1, ligado ao Mac por USB. A pessoa com o iPhone mudou de rede na Central de controlo e confirmou os ícones de 5G e Wi-Fi. O Inspetor Web permitiu comparar os ecrãs com as decisões recebidas pelos restantes participantes. Os ícones identificam a rede apresentada pelo iOS. Não conseguimos atribuir cada pacote a uma interface física.
+
+A primeira tentativa ficou interrompida quando a janela de automatização do Safari fechou durante a mudança. A mesa manteve oito lugares e zero votos, pois a primeira escolha ainda estava por confirmar. Repetimos em separador normal, sem recarregar a página nas mudanças de rede.
+
+| Ensaio com oito jogadores e um narrador | Observação |
+| --- | --- |
+| Jogador na versão pública | Selecionou Marta no Wi-Fi, confirmou em 5G e alterou para Duarte com o Wi-Fi novamente ativo. O histórico do narrador mostrou duas decisões no mesmo lugar, um único voto ativo e um só veredicto. |
+| Narrador na versão pública | Viu duas escolhas diferentes dos lobos no Wi-Fi. Em 5G, o avanço ficou indisponível até à segunda confirmação. O guião passou pela Vidente e abriu a votação. Passou de 4 para 8 votos ao regressar ao Wi-Fi. O resultado de 7–1 deixou sete vivos e uma eliminada. |
+| Cliente corrigido, carregado temporariamente no Safari, com o servidor público | Dois ecrãs no mesmo iPhone, com sessões de teste separadas, e sete jogadores virtuais. Na mudança para 5G ambos os canais fecharam com código 1006. O jogador manteve a escolha por confirmar. Após o regresso ao Wi-Fi, a alteração de Marta para Duarte conservou o total de cinco votos. A mesa terminou 7–1. Os dois ecrãs mostraram a eliminação de Marta. |
+
+### Tempos da repetição
+
+Medimos do evento de fecho de cada ligação até à primeira atualização da mesa na ligação seguinte. São medições de uma passagem de Wi-Fi para 5G, incluindo a espera de dois segundos antes da nova tentativa.
+
+| Ecrã | Fecho em UTC | Mesa recuperada em UTC | Intervalo |
+| --- | --- | --- | --- |
+| Jogador | 02:14:27,993 | 02:14:30,701 | 2,708 s |
+| Narrador | 02:14:28,019 | 02:14:31,090 | 3,071 s |
+
+Quando o símbolo do Wi-Fi reapareceu, o Safari manteve os dois canais abertos. O jogador recebeu a confirmação da alteração em 221 ms e o narrador viu a atualização em 263 ms. Num controlo separado, simulámos o regresso à página guardada em cache para forçar novas ligações. Os dois ecrãs recuperaram a contagem de 4–1 sem repetir o voto. Não contámos esta simulação como uma mudança de rede.
+
+### Cobertura local das correções
+
+O [cliente](../src/room-connection.js) substitui uma ligação presa à rede anterior quando recebe o evento de regresso da rede, limita a abertura a dez segundos e consulta o estado da mesa antes de repetir uma decisão. Com suporte do [servidor](../server/index.js), um ecrã ativo sem atualizações durante oito segundos envia uma sonda e volta a ligar se passar mais quatro segundos sem resposta. A sonda não altera a partida nem envia mensagens aos restantes jogadores.
+
+O servidor público ainda não anunciava suporte para a sonda neste ensaio. Validámos essa parte com cliente e servidor locais. Passaram 163 testes. Em WebKit e Chromium, o [teste de reconexão](../tests/ui/reconnect-flow.mjs) verificou por navegador 11 comandos interrompidos, dois observadores com ligações silenciosas e 34 decisões válidas ao longo de duas noites. Para repetir, executar `npm run build`, `npm test`, `node tests/ui/reconnect-flow.mjs` e `QA_BROWSER=webkit node tests/ui/reconnect-flow.mjs` com os navegadores do Playwright instalados.
+
 ## Recuperação de ligação em 13 de dezembro de 2026
 
 ### O que acontece quando a ligação cai

@@ -211,6 +211,7 @@ function sendState(c, g) {
     type: "state",
     state: { ...view(g, c.token), inviteBase: c.inviteBase },
     sync: syncFor(g, c.token),
+    canPing: true,
   });
 }
 function broadcast(g) {
@@ -265,6 +266,9 @@ wss.on("connection", (ws, req) => {
       let m;
       try {
         m = JSON.parse(raw);
+        // Browser JS cannot observe the WebSocket protocol's ping frames.
+        // A probe never mutates the game or wakes the rest of the table.
+        if (m.type === "ping") return send(ws, { type: "pong" });
         let g;
         if (m.type === "create") {
           g = await createOrRecoverRoom(m);

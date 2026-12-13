@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -93,6 +94,18 @@ test(
         players.push(c);
       }
       assert.equal(host.state.players.length, 8);
+      // Each connection must get only its own pong. A probe cannot broadcast
+      // a state frame to the table or expose another participant's data.
+      for (const c of clients) {
+        assert.equal(c.messages.at(-1).canPing, true);
+        c.messages.length = 0;
+      }
+      for (const c of clients) {
+        const reply = once(c.ws, "message");
+        c.ws.send(JSON.stringify({ type: "ping" }));
+        await reply;
+      }
+      for (const c of clients) assert.deepEqual(c.messages, [{ type: "pong" }]);
       assert.equal(
         (await players[0].send({ type: "action", action: "start" })).type,
         "error",

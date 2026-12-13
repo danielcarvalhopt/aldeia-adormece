@@ -14,6 +14,7 @@ function openSocket() {
 
 export function openRoomConnection({
   socketFactory = openSocket,
+  browser = globalThis.window,
   initialSession,
   initialPending = null,
   setSession,
@@ -25,6 +26,8 @@ export function openRoomConnection({
 }) {
   let session = initialSession;
   let socket, reconnect, deadline, sync;
+  let handshake, idle;
+  let canPing = false;
   let pending = initialPending;
   let paused = pending?.data.type === "join";
   let awaitingState = false;
@@ -40,13 +43,66 @@ export function openRoomConnection({
     setBusy(false);
   }
 
-  function disconnect() {
+  function retireSocket() {
+    clearTimeout(handshake);
+    clearTimeout(idle);
+    clearTimeout(reconnect);
+    canPing = false;
     const previous = socket;
     socket = null; // Ignore late frames from a cancelled or timed-out request.
     previous?.close();
+  }
+
+  function disconnect() {
+    retireSocket();
     setConnected(false);
-    clearTimeout(reconnect);
     reconnect = setTimeout(connect, 2000);
+  }
+
+  // A change of network can leave a socket OPEN but unable to deliver data.
+  // Never resend an unconfirmed decision on a new socket before resume.
+  function refresh(changedNetwork = false) {
+    if (!changedNetwork && socket?.readyState === WebSocket.CONNECTING) return;
+    if (pending && !retryable()) return;
+    retireSocket();
+    // Drop the previous socket's timeout, keeping the command's absolute expiry.
+    clearTimeout(deadline);
+    if (pending) watch();
+    setConnected(false);
+    connect();
+  }
+
+  function onOnline() {
+    // A handshake started before this route became available can hang.
+    refresh(true);
+  }
+
+  function onVisibility() {
+    if (browser.document.hidden) clearTimeout(idle);
+    else if (session && !paused) refresh();
+  }
+
+  function onPageShow(event) {
+    if (event.persisted && session && !paused) refresh();
+  }
+
+  // An idle observer has no pending-command timer. Probe only visible,
+  // authenticated pages on servers that support the lightweight reply.
+  function scheduleProbe() {
+    clearTimeout(idle);
+    if (
+      !canPing ||
+      !session ||
+      paused ||
+      pending ||
+      awaitingState ||
+      browser?.document.hidden
+    )
+      return;
+    idle = setTimeout(() => {
+      idle = setTimeout(refresh, 4000);
+      transmit({ type: "ping" });
+    }, 8000);
   }
 
   function watch() {
@@ -122,8 +178,10 @@ export function openRoomConnection({
   function connect() {
     const current = socketFactory();
     socket = current;
+    handshake = setTimeout(interrupted, 10000);
     current.onopen = () => {
       if (socket !== current) return;
+      clearTimeout(handshake);
       if (entering()) transmit(pending.data);
       else if (!paused && session) resume();
       else setConnected(true);
@@ -141,7 +199,11 @@ export function openRoomConnection({
         watch();
         onEntry();
       } else if (message.type === "state") {
+        canPing = message.canPing === true;
         receiveState(message);
+        scheduleProbe();
+      } else if (message.type === "pong") {
+        scheduleProbe();
       } else if (message.type === "error" || message.type === "revoked") {
         const revoked = message.type === "revoked";
         if (revoked || message.invalidSession) {
@@ -153,6 +215,7 @@ export function openRoomConnection({
         awaitingState = false;
         setConnected(true);
         finish();
+        scheduleProbe();
         setError(
           revoked ? "O narrador retirou-te desta aldeia." : message.message,
         );
@@ -166,6 +229,10 @@ export function openRoomConnection({
     setBusy(true);
     watch();
   }
+  browser?.addEventListener("offline", interrupted);
+  browser?.addEventListener("online", onOnline);
+  browser?.addEventListener("pageshow", onPageShow);
+  browser?.document.addEventListener("visibilitychange", onVisibility);
   connect();
   return {
     send(data) {
@@ -180,6 +247,7 @@ export function openRoomConnection({
         );
         return false;
       }
+      clearTimeout(idle);
       setBusy(true);
       setError("");
       if (data.type === "resume") {
@@ -205,6 +273,7 @@ export function openRoomConnection({
       return true;
     },
     pause() {
+      clearTimeout(idle);
       paused = true;
       awaitingState = false;
       sync = null;
@@ -217,11 +286,12 @@ export function openRoomConnection({
       disconnect();
     },
     close() {
-      clearTimeout(reconnect);
+      browser?.removeEventListener("offline", interrupted);
+      browser?.removeEventListener("online", onOnline);
+      browser?.removeEventListener("pageshow", onPageShow);
+      browser?.document.removeEventListener("visibilitychange", onVisibility);
       clearTimeout(deadline);
-      const previous = socket;
-      socket = null;
-      previous?.close();
+      retireSocket();
     },
   };
 }
