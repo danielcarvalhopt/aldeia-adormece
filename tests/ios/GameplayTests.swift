@@ -143,6 +143,12 @@ final class SafariTests: XCTestCase {
     leave()
     try relay("end")
   }
+  func verifyVote(_ name: String) {
+    // Safari exposes the status text and the player's name as separate nodes.
+    verify(s.staticTexts["Voto registado em"])
+    verify(s.staticTexts[name])
+    XCTAssertEqual(s.switches[name].value as? String, "1")
+  }
   func testPlayer() throws {
     start()
     let code = try relay("create")
@@ -192,13 +198,13 @@ final class SafariTests: XCTestCase {
     cap("13-escolha")
     tap("Confirmar voto")
     try relay("first")
-    verify(s.staticTexts["Voto registado em Marta."])
+    verifyVote("Marta")
     cap("14-voto-confirmado")
     tap("Duarte")
     cap("15-alteracao")
     tap("Atualizar voto")
     try relay("second")
-    verify(s.staticTexts["Voto registado em Duarte."])
+    verifyVote("Duarte")
     cap("16-atualizado")
     try relay("close")
     cap("17-veredicto")

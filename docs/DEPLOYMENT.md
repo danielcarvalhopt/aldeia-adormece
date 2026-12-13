@@ -4,6 +4,26 @@ Usa a subscrição Azure existente e partilha o plano Linux B1 `asp-socios-arcum
 
 ## Estado publicado em 13 de dezembro de 2026
 
+A [app no Azure](https://aldeia-adormece-dc.azurewebsites.net) usa a interface e o servidor do [commit `cb1a00b`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/cb1a00bf780a7060bc8225532282b03585b298a2). A [recuperação de ligação](MOBILE-QA.md#recuperação-de-ligação-em-13-de-dezembro-de-2026) abrange a entrada dos jogadores, a votação da aldeia e da Insígnia, o consenso da alcateia, os poderes e os comandos do narrador. **Recarregar as páginas que já estavam abertas** para ativar a nova lógica.
+
+O [CI 49051688433](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49051688433) passou os 158 testes e as cinco integrações do ZIP em Linux. Repetimos as cinco no pacote descarregado. Validámos localmente nove percursos da interface, 19 cenários de cartas e testes de interrupção em Chromium, WebKit e Safari no simulador iOS.
+
+- Pacote integral `output/deploy/ci-49051688433/aldeia.zip`, SHA-256 `93fe1d3bcbd14fb1c1856a2b46174af537adcadaa8be4cf5fa3726aafc976ea2`.
+- A última escrita nas salas ocorreu às 01:22:39 UTC durante o ensaio anterior. Esta data não mede ligações abertas. Às 01:36:22 UTC iniciámos a paragem apenas desta aplicação. Mantivemos o plano e os dados em `/home/aldeia-data`.
+- A operação `79d44622-ab21-40a9-a116-995ddd07b103` terminou às 01:36:48 UTC com `status: 4` e `complete: true`. O pedido de arranque foi aceite às 01:36:56. Durante o arranque, o primeiro pedido de saúde recebeu HTTP 403 e sete pedidos excederam o limite de oito segundos. Às 01:38:27 UTC estavam confirmados o HTTP 200 em `/health` e os três ficheiros públicos.
+
+| Ficheiro | SHA-256 do pacote e da resposta pública |
+| --- | --- |
+| `index.html` | `4a82e4c7af994bf71ee923dc7bdae8534e8747a3dd1548b4f2ce46b65f895711` |
+| `assets/index-gfhqZcaC.js` | `abfae2ee322dba32a06e73bbf0e0d1e34d97f15facb38c8e523c8c7e770e9efe` |
+| `assets/index-BvrN5j5S.css` | `9e0e996f2e759cc8ac271617212e2f28fdb07b8756b865df2c6d7553162c63fe` |
+
+**Verificação pública.** Em WebKit, quatro entradas interrompidas deram quatro lugares. Na partida com oito jogadores e 11 cortes, as 34 decisões válidas ficaram registadas sem duplicações. O Safari do simulador passou os percursos de narrador e jogador. Outra partida por WSS chegou ao fim com 75 decisões. Confirmámos cinco imagens de cartas, a música com HTTP 206 e o estado das restantes aplicações do grupo.
+
+**Compatibilidade e reversão.** Os pedidos anteriores continuam válidos. O servidor guarda o resumo SHA-256 da chave privada de entrada e a confirmação mais recente por sessão junto do estado da partida. Não foi necessária migração. Para reverter, verificar o SHA-256 do ZIP integral do [CI 49050282019](#histórico-da-publicação-integral-0a64108-de-13-de-dezembro-de-2026), seguir a [publicação integral](#publicação-integral-do-servidor-e-interface), preservar os dados e recarregar os clientes. Repetir a verificação de saúde e de jogo.
+
+## Histórico da publicação integral 0a64108 de 13 de dezembro de 2026
+
 A [app no Azure](https://aldeia-adormece-dc.azurewebsites.net) usa a interface e o servidor do [commit `0a64108`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/0a641087b7739d26f08ca100f536f7773f4ee095). A correção da [criação de salas no Safari](MOBILE-QA.md#criação-de-salas-no-safari-em-13-de-dezembro-de-2026) recupera pedidos interrompidos. O servidor reconhece a repetição do mesmo pedido mesmo após um reinício. **Recarregar uma vez as páginas abertas antes da atualização** para ativar a recuperação no cliente.
 
 O [CI 49050282019](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49050282019) passou os 148 testes e as três integrações do ZIP em Linux. Repetimos as três integrações no pacote descarregado. Os nove percursos da interface e os 19 cenários de cartas passaram localmente. Os pedidos de clientes antigos continuam válidos. A nova chave de recuperação é privada e o servidor guarda apenas o seu resumo SHA-256 nas novas salas. Não foi necessária migração.
@@ -200,7 +220,7 @@ bash scripts/test-azure-package.sh
 
 O ZIP `output/deploy/aldeia.zip` inclui `dist`, servidor, dados das cartas usados pelo servidor, manifests de dependências e créditos. O manifest do pacote conserva apenas o script de arranque e a dependência de runtime `ws`, cujo JavaScript portátil vai incluído no ZIP. Exclui sessões locais, `.env`, vídeos de apresentação e dependências de compilação. O Azure recebe um pacote pronto (`SCM_DO_BUILD_DURING_DEPLOYMENT=false`), sem instalação npm no servidor. O teste do ZIP arranca exclusivamente com estes ficheiros e dependências.
 
-Os testes abrangem o jogo completo, privacidade, poderes, consenso, reconexão, reinício, gravação confirmada em disco, 25 entradas concorrentes, erro de escrita e recuperação, dados corrompidos, origem pública e encerramento. O CI também tem de passar em Linux antes da publicação.
+Os testes abrangem o jogo completo, privacidade, poderes, consenso, reconexão, reinício, gravação confirmada em disco, 25 entradas concorrentes, erro de escrita e recuperação, dados corrompidos, origem pública e encerramento. O CI também tem de passar em Linux antes da publicação. Quando houver alterações à ligação, executar também os [testes de interrupção](MOBILE-QA.md#repetir-os-testes-de-interrupção).
 
 ## Publicação manual
 

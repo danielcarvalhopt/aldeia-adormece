@@ -1,5 +1,64 @@
 # Verificação em telemóvel
 
+## Recuperação de ligação em 13 de dezembro de 2026
+
+### O que acontece quando a ligação cai
+
+| Momento do corte | Resultado esperado |
+| --- | --- |
+| Antes de o servidor receber a entrada | A app volta a pedir o lugar com a mesma chave privada. |
+| Depois de o servidor guardar a entrada, antes de chegar a sessão | O jogador recupera o mesmo lugar, marcado com «Tu». O narrador vê uma única entrada. |
+| Entre a receção da sessão e o primeiro estado da mesa | O telemóvel retoma a sessão nova. Não volta à sala anterior. |
+| Ao confirmar uma escolha ou uma alteração de voto | O ecrã indica que a confirmação está pendente. A app consulta a mesa antes de repetir qualquer pedido. |
+| Depois de o servidor aceitar uma ação | A confirmação guardada com a partida evita repetir o poder, o voto ou o avanço do guião. |
+| A votação já passou a desempate, o consenso mudou ou houve uma escolha mais recente | A confirmação antiga não é usada no novo contexto. O jogador recebe um aviso para rever a escolha. |
+| O narrador retirou o jogador | Uma repetição automática não volta a admiti-lo. Outra pessoa que conheça o nome não consegue recuperar a sessão. |
+
+O [cliente](../src/room-connection.js) aguarda até 10 segundos por uma resposta e volta a ligar ao fim de 2 segundos. Durante a recuperação, pode consultar-se o último estado da mesa. As ações que dependem do servidor ficam indisponíveis até à sincronização. Se a entrada ou a jogada continuar sem confirmação ao fim de **60 segundos**, a app deixa de a reenviar. Verificar a mesa quando a ligação regressar antes de tentar outra vez. O servidor pode ter recebido o pedido mesmo que a resposta se tenha perdido.
+
+O [pedido pendente](../src/pending.js) só é recuperado no mesmo separador e dentro desse prazo. Um convite antigo deixa de se sobrepor à entrada manual noutra sala. Se o navegador bloquear o armazenamento, a recuperação depende de manter a página aberta. Sair da mesa ou cancelar a entrada interrompe as repetições futuras. Uma operação já aceite mantém-se válida.
+
+### Diagnóstico e testes
+
+No pacote anterior, `0a64108`, conseguimos deixar um jogador fora da partida depois de o servidor lhe reservar o lugar. Ao repetir o nome, recebia «Esse nome já está na aldeia». O Safari do simulador também ficou à espera de «A minha carta» com oito lugares já preenchidos. Quando o corte acontecia antes da gravação, o cliente recuperava a sessão mas perdia o pedido. Em WebKit foi necessário repetir à mão cinco ações diferentes.
+
+A [verificação no servidor](../server/delivery.js) distingue cada escrutínio, mesmo quando o dia e a ronda continuam iguais. Cada sessão recebe apenas a confirmação da própria jogada mais recente. Uma alteração posterior noutra janela invalida um pedido antigo. O narrador tem de rever alterações aos lugares antes de iniciar e aos votos antes de concluir uma votação. As regras e o baralho mantêm-se.
+
+| Ensaio local | Resultado |
+| --- | --- |
+| [Entrada](../tests/ui/join-flow.mjs) em WebKit e Chromium | Quatro recuperações por motor, incluindo recarregamento depois de um convite anterior. Verificámos ainda o nome ocupado, o cancelamento e a remoção pelo narrador. |
+| [Partida](../tests/ui/reconnect-flow.mjs) em WebKit e Chromium | Um narrador, oito jogadores, duas noites e 11 cortes por partida. Em cada uma contámos 4 votos da alcateia, 4 confirmações do consenso, 2 escolhas da Vidente, 8 votos da Insígnia e 16 votos diurnos. As 34 decisões válidas ficaram registadas uma vez cada. |
+| Voto em trânsito durante um empate 4–4 | O narrador abriu o desempate enquanto uma alteração de voto ainda não tinha chegado. O jogador recebeu o aviso e o novo escrutínio começou com 0 de 8 votos. |
+| [Integração](../tests/delivery.integration.test.js) e [ligação do cliente](../tests/room-connection.test.js) | Reinício entre a gravação e a resposta, concorrência, respostas tardias, perda silenciosa, expiração, nova partida, privacidade e compatibilidade com clientes anteriores. |
+
+### Repetir os testes de interrupção
+
+Depois de instalar as dependências do projeto e os navegadores do Playwright, executar na raiz do repositório. Os testes criam os próprios servidores locais e salas temporárias. Os cortes afetam apenas as ligações dos navegadores de ensaio.
+
+```sh
+npm --ignore-scripts=false run build
+npm --ignore-scripts=false test
+for browser in webkit chromium; do
+  QA_BROWSER="$browser" node tests/ui/create-flow.mjs
+  QA_BROWSER="$browser" node tests/ui/join-flow.mjs
+  QA_BROWSER="$browser" node tests/ui/reconnect-flow.mjs
+done
+```
+
+### Poderes e votos em Safari
+
+Os 19 cenários de cartas passaram no WebKit móvel. Para testar os poderes, um intermediário local interrompeu o primeiro envio de cada escolha e deixou passar a repetição, mas cortou a resposta depois da gravação. Isto provocou **42 cortes em 21 escolhas**, incluindo os ensaios da Bruxa, do Cupido e dos dois Apaixonados em mesas com 25 jogadores. Entre os casos verificados estiveram também o Caçador, a Herdeira, o Médium e a Raposa. Conferimos o histórico por personagem e por turno. Nenhuma escolha ficou duplicada. Os ensaios com cartas físicas também passaram.
+
+No Safari do simulador iPhone 18 Pro com iOS 27.2, o narrador perdeu a resposta ao avançar o guião e ao encerrar a votação. Confirmámos que não saltou nenhuma fala e que o resultado foi anunciado uma vez. Noutra mesa, o jogador perdeu a resposta ao pedido de entrada, o primeiro envio do voto em Marta e a resposta à mudança para Duarte. A app recuperou nas três situações. Durante a confirmação pendente, deixou de afirmar que o voto anterior continuava a contar.
+
+O [XCTest](../tests/ios/GameplayTests.swift) verifica agora no próprio ecrã o texto «Voto registado em», o nome e a seleção ativa. O Safari expõe a mensagem e o nome como elementos separados. O teste verifica em paralelo o voto recebido pelo narrador. O [procedimento habitual](#repetir-os-testes-de-safari) executa este percurso com ligação normal. Os cortes em Safari foram injetados localmente através de um intermediário de teste.
+
+### Verificação da versão pública
+
+Repetimos em WebKit contra o Azure as quatro interrupções na entrada e a partida com 11 cortes. Na primeira sala ficaram quatro jogadores distintos. Uma quinta tentativa com um nome já ocupado foi recusada. Na segunda, o narrador recebeu as 34 decisões válidas e o desempate começou vazio. Só interrompemos as ligações dos nossos navegadores de ensaio.
+
+No Safari do simulador, com ligação normal ao Azure, o percurso do narrador passou em 62,340 s e o do jogador em 36,090 s. O narrador conduziu a noite e a votação. O jogador registou o voto em Marta e mudou-o para Duarte. Não simulámos uma mudança de operadora ou de Wi-Fi num iPhone físico.
+
 ## Criação de salas no Safari em 13 de dezembro de 2026
 
 **Incidente.** Depois de sair de uma sala como jogador, o utilizador tocou em «Quero narrar» e «Criar aldeia». Ao fim de oito segundos, o formulário continuava aberto. O diagnóstico do XCTest mostra que a ligação WebSocket sofreu um reset às 01:03:42,392 UTC, cerca de 260 ms depois do toque. A nova ligação abriu às 01:03:44,610. A verificação das horas de criação no Azure não encontrou uma nova sala no intervalo da falha. Os registos não permitem atribuir a origem do reset ao Safari, à rede ou ao Azure.
@@ -15,7 +74,7 @@
 | Depois da confirmação, antes do primeiro estado | Retomar com a nova sessão, sem reenviar a criação. |
 | Ligação indisponível após as tentativas | Mostrar o aviso no formulário e preservar o nome para nova tentativa. |
 
-O [cliente](../src/room-connection.js) aguarda até 10 s por resposta, volta a ligar após 2 s e permite até duas novas tentativas automáticas de criação. A chave aleatória fica em memória enquanto o formulário estiver aberto. Fechar a janela interrompe as repetições futuras. Uma criação já gravada continua a existir. Recarregar a página antes da confirmação perde o pedido pendente. Os votos, os poderes e a entrada de jogadores nunca são reenviados automaticamente.
+O [cliente](../src/room-connection.js) aguarda até 10 s por resposta, volta a ligar após 2 s e permite até duas novas tentativas automáticas de criação. A chave aleatória fica em memória enquanto o formulário estiver aberto. Fechar a janela interrompe as repetições futuras. Uma criação já gravada continua a existir. Recarregar a página antes da confirmação perde o pedido pendente. Esta limitação aplica-se à criação de salas. A entrada de jogadores e as decisões têm agora [recuperação própria](#recuperação-de-ligação-em-13-de-dezembro-de-2026).
 
 ### Repetir a regressão de criação
 
