@@ -53,6 +53,36 @@ final class SafariTests: XCTestCase {
     }
     b.tap()
   }
+  // Check before tapping. XCTest can otherwise scroll an offscreen control into view.
+  func checkGuide(_ name: String) {
+    let control = s.buttons[name]
+    verify(control)
+    let tabs = s.buttons["A partida"]
+    let browserTabs = s.buttons["TabOverviewButton"]
+    verify(browserTabs)
+    let frame = control.frame
+    print("GUIDE \(name) \(frame), navigation \(tabs.frame.minY), Safari \(browserTabs.frame.minY)")
+    XCTAssertGreaterThanOrEqual(frame.height, 44)
+    XCTAssertGreaterThanOrEqual(frame.minX, s.frame.minX)
+    XCTAssertLessThanOrEqual(frame.maxX, s.frame.maxX)
+    XCTAssertGreaterThanOrEqual(frame.minY, s.buttons["Sair da sala"].frame.maxY)
+    XCTAssertLessThanOrEqual(frame.maxY, tabs.frame.minY)
+    XCTAssertLessThanOrEqual(tabs.frame.maxY, browserTabs.frame.minY)
+    XCTAssertTrue(control.isHittable)
+  }
+  func tapGuide(_ name: String) {
+    checkGuide(name)
+    let frame = s.buttons[name].frame
+    s.coordinate(withNormalizedOffset: .zero)
+      .withOffset(CGVector(dx: frame.midX, dy: frame.midY)).tap()
+  }
+  func enter(_ value: String, in field: XCUIElement) {
+    field.typeText(value)
+    // Wait for Safari to publish the complete value to the accessibility tree.
+    let filled = XCTNSPredicateExpectation(
+      predicate: NSPredicate(format: "value == %@", value), object: field)
+    XCTAssertEqual(XCTWaiter.wait(for: [filled], timeout: 5), .completed)
+  }
   func leave() {
     tap("Sair da sala")
     tap("Voltar ao início")
@@ -90,23 +120,26 @@ final class SafariTests: XCTestCase {
     try relay("lock")
     tap("Lê agora")
     cap("04-bloqueio")
-    tap("Concluir e continuar")
+    tapGuide("Concluir e continuar")
     try relay("seer")
     verify(s.buttons["Já li · continuar"])
     cap("05-vidente")
-    tap("Já li · continuar")
+    tapGuide("Já li · continuar")
     verify(s.buttons["Abrir votação"])
     cap("06-amanhecer")
-    tap("Abrir votação")
-    tap("Encerrar votação")
+    checkGuide("Eleger a Insígnia")
+    checkGuide("Iniciar 3 minutos")
+    tapGuide("Abrir votação")
+    tapGuide("Encerrar votação")
     verify(s.buttons["Continuar a votação"])
     cap("07-fecho-prematuro")
     tap("Continuar a votação")
     try relay("votes")
     cap("08-contagem")
-    tap("Encerrar votação")
+    tapGuide("Encerrar votação")
     verify(s.buttons["Adormecer a aldeia"])
     cap("09-veredicto")
+    checkGuide("Adormecer a aldeia")
     leave()
     try relay("end")
   }
@@ -119,13 +152,11 @@ final class SafariTests: XCTestCase {
     usleep(850000)
     field.tap()
     usleep(700000)
-    field.typeText(code)
-    XCTAssertEqual(field.value as? String, code)
+    enter(code, in: field)
     let player = s.textFields["Como te chamas?"]
     player.tap()
     usleep(500000)
-    player.typeText("Safari")
-    XCTAssertEqual(player.value as? String, "Safari")
+    enter("Safari", in: player)
     if s.buttons["Done"].exists { s.buttons["Done"].tap() }
     tap("Entrar na aldeia")
     verify(s.buttons["A minha carta"])

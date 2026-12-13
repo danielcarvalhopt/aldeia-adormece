@@ -1,6 +1,7 @@
+import GuideActions from "./GuideActions";
 import React, { useEffect, useState } from "react";
 import { Shield, Check, ArrowRight } from "lucide-react";
-export default function BadgeElection({ state, send, act, busy }) {
+export default function BadgeElection({ state, send, act, busy, dock }) {
   const e = state.badgeElection;
   const [target, setTarget] = useState("");
   useEffect(() => setTarget(""), [e?.key]);
@@ -86,21 +87,23 @@ export default function BadgeElection({ state, send, act, busy }) {
                 </select>
               </label>
             ))}
-          <button
-            className="primary full"
-            disabled={busy || !e.ready}
-            onClick={() => act("closeBadgeElection")}
-          >
-            {e.ready ? "Concluir eleição" : "À espera dos jogadores"}
-            <ArrowRight size={18} />
-          </button>
-          <button
-            className="secondary full"
-            disabled={busy}
-            onClick={() => act("cancelBadgeElection")}
-          >
-            Cancelar eleição
-          </button>
+          <GuideActions dock={dock}>
+            <button
+              className="primary full"
+              disabled={busy || !e.ready}
+              onClick={() => act("closeBadgeElection")}
+            >
+              {e.ready ? "Concluir eleição" : "À espera dos jogadores"}
+              <ArrowRight size={18} />
+            </button>
+            <button
+              className="secondary full"
+              disabled={busy}
+              onClick={() => act("cancelBadgeElection")}
+            >
+              Cancelar eleição
+            </button>
+          </GuideActions>
         </>
       )}
     </section>

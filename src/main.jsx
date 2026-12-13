@@ -1,4 +1,5 @@
 import { voteSummary } from "./vote-summary";
+import GuideActions from "./GuideActions";
 import BadgeElection from "./BadgeElection.jsx";
 import { DecisionHistory, ExportHistory } from "./DecisionHistory.jsx";
 import { observeKeyboardViewport } from "./keyboard-viewport.js";
@@ -114,6 +115,11 @@ function App() {
           (state?.pack ? `pack:${state.pack.round}` : "")
       : null;
   const lastScreen = useRef(null);
+  const [guideDock, setGuideDock] = useState(null);
+  const narrating =
+    state?.isHost &&
+    tab === "game" &&
+    !["lobby", "ended"].includes(state.phase);
   const choiceDraft = useRef(null);
   const callId = state?.isHost ? state.step?.id : state?.myAction?.id;
   const privateCall = !!callId && callId !== "alcateia";
@@ -159,7 +165,10 @@ function App() {
     lastScreen.current = screen;
     const content = document.querySelector(".room-content");
     if (!content) return;
-    if (matchMedia("(max-width: 700px)").matches)
+    if (
+      matchMedia("(max-width: 700px)").matches ||
+      guideDock?.childElementCount
+    )
       content.scrollTo({
         top:
           tab === "game" && choosing && !choiceDraft.current?.review
@@ -309,6 +318,7 @@ function App() {
     <div
       className={`app ${state ? "in-room" : ""}`}
       data-phase={state?.phase || "welcome"}
+      data-host={state?.isHost || undefined}
     >
       <header className="site-header">
         <a
@@ -488,22 +498,20 @@ function App() {
               </button>
             )}
           <div className="room-content">
-            {state.isHost &&
-              tab === "game" &&
-              !["lobby", "ended"].includes(state.phase) && (
-                <button
-                  className="table-shortcut"
-                  onClick={() => setTab("village")}
-                >
-                  <Users size={16} />
-                  <span>Estado completo da mesa</span>
-                  <strong>
-                    {livingCount} {livingCount === 1 ? "vivo" : "vivos"} ·{" "}
-                    {deadCount} {deadCount === 1 ? "eliminado" : "eliminados"}
-                  </strong>
-                  <ChevronRight size={15} />
-                </button>
-              )}
+            {narrating && (
+              <button
+                className="table-shortcut"
+                onClick={() => setTab("village")}
+              >
+                <Users size={16} />
+                <span>Estado completo da mesa</span>
+                <strong>
+                  {livingCount} {livingCount === 1 ? "vivo" : "vivos"} ·{" "}
+                  {deadCount} {deadCount === 1 ? "eliminado" : "eliminados"}
+                </strong>
+                <ChevronRight size={15} />
+              </button>
+            )}
             {tab === "cards" ? (
               <Catalogue state={state} onCard={setDetail} />
             ) : tab === "notes" && state.isHost ? (
@@ -521,6 +529,7 @@ function App() {
               <End state={state} act={act} onCard={setDetail} />
             ) : state.isHost ? (
               <Narrator
+                dock={guideDock}
                 choiceDraft={choiceDraft}
                 state={state}
                 act={act}
@@ -542,6 +551,14 @@ function App() {
               />
             )}
           </div>
+          {narrating && (
+            <div
+              className="guide-actions"
+              ref={setGuideDock}
+              role="group"
+              aria-label="Ações do guião"
+            />
+          )}
         </main>
       )}
       <footer className="site-footer">
@@ -1259,7 +1276,7 @@ function Runoff({ state }) {
     </div>
   );
 }
-function CloseVote({ missing, act, busy }) {
+function CloseVote({ missing, act, busy, dock }) {
   const [confirming, setConfirming] = useState(false);
   function close() {
     setConfirming(false);
@@ -1267,14 +1284,16 @@ function CloseVote({ missing, act, busy }) {
   }
   return (
     <>
-      <button
-        className="primary full"
-        disabled={busy}
-        id="close-vote"
-        onClick={() => (missing ? setConfirming(true) : close())}
-      >
-        Encerrar votação <ArrowRight size={18} />
-      </button>
+      <GuideActions dock={dock}>
+        <button
+          className="primary full"
+          disabled={busy}
+          id="close-vote"
+          onClick={() => (missing ? setConfirming(true) : close())}
+        >
+          Encerrar votação <ArrowRight size={18} />
+        </button>
+      </GuideActions>
       {confirming && (
         <Modal title="Encerrar a votação?" onClose={() => setConfirming(false)}>
           <div className="early-vote">
@@ -1302,7 +1321,7 @@ function CloseVote({ missing, act, busy }) {
   );
 }
 
-function Narrator({ state, act, busy, onCard, choiceDraft }) {
+function Narrator({ state, act, busy, onCard, choiceDraft, dock }) {
   const step = state.step;
   const bond = isBond(step?.id);
   const witch = isPotion(step?.id);
@@ -1351,7 +1370,7 @@ function Narrator({ state, act, busy, onCard, choiceDraft }) {
         )}
         {step?.id !== "alcateia" && <NarratorScript state={state} />}
         {state.badgeElection ? (
-          <BadgeElection state={state} act={act} busy={busy} />
+          <BadgeElection state={state} act={act} busy={busy} dock={dock} />
         ) : step ? (
           <>
             {state.powerTurn ? (
@@ -1365,40 +1384,42 @@ function Narrator({ state, act, busy, onCard, choiceDraft }) {
             ) : step.id === "alcateia" ? (
               <PackPanel state={state} act={act} busy={busy} />
             ) : null}
-            {["alcateia", "lobo-vermelho", "lobo-judas"].includes(step.id) &&
-              state.players.some(
-                (p) => p.role === "menina" && p.alive && p.team !== "lobos",
-              ) &&
-              (state.seen ? (
-                <div className="girl-seen" role="status">
-                  <Check size={18} />
-                  Registado. A Menina será a vítima.
-                </div>
-              ) : (
+            <GuideActions dock={dock}>
+              {["alcateia", "lobo-vermelho", "lobo-judas"].includes(step.id) &&
+                state.players.some(
+                  (p) => p.role === "menina" && p.alive && p.team !== "lobos",
+                ) &&
+                (state.seen ? (
+                  <div className="girl-seen" role="status">
+                    <Check size={18} />
+                    Registado. A Menina será a vítima.
+                  </div>
+                ) : (
+                  <button
+                    className="secondary full catch-girl"
+                    disabled={busy}
+                    onClick={() => act("seen")}
+                  >
+                    <Eye size={16} /> A Menina foi vista a espreitar
+                  </button>
+                ))}
+              <div className="step-footer">
                 <button
-                  className="secondary full catch-girl"
-                  disabled={busy}
-                  onClick={() => act("seen")}
+                  className="primary"
+                  disabled={busy || !step.canAdvance}
+                  onClick={() => act("advance")}
                 >
-                  <Eye size={16} /> A Menina foi vista a espreitar
+                  {state.powerTurn && !state.powerTurn.ready
+                    ? "À espera dos jogadores"
+                    : step.id === "alcateia" && !state.pack?.locked
+                      ? "À espera da alcateia"
+                      : guided
+                        ? "Já li · continuar"
+                        : "Concluir e continuar"}{" "}
+                  <ArrowRight size={18} />
                 </button>
-              ))}
-            <div className="step-footer">
-              <button
-                className="primary"
-                disabled={busy || !step.canAdvance}
-                onClick={() => act("advance")}
-              >
-                {state.powerTurn && !state.powerTurn.ready
-                  ? "À espera dos jogadores"
-                  : step.id === "alcateia" && !state.pack?.locked
-                    ? "À espera da alcateia"
-                    : guided
-                      ? "Já li · continuar"
-                      : "Concluir e continuar"}{" "}
-                <ArrowRight size={18} />
-              </button>
-            </div>
+              </div>
+            </GuideActions>
           </>
         ) : state.phase === "vote" ? (
           <>
@@ -1474,6 +1495,7 @@ function Narrator({ state, act, busy, onCard, choiceDraft }) {
               </details>
             )}
             <CloseVote
+              dock={dock}
               key={"close:" + state.runoff}
               missing={eligibleVoters - state.voteCount}
               act={act}
@@ -1482,42 +1504,44 @@ function Narrator({ state, act, busy, onCard, choiceDraft }) {
           </>
         ) : (
           <>
-            {!state.voted && (
-              <div className="debate-timer">
-                <Clock size={20} />
-                {state.timerEnd ? (
-                  <Timer end={state.timerEnd} />
-                ) : (
-                  <strong>Debate</strong>
-                )}
-                <button
-                  className="secondary small-button"
-                  onClick={() =>
-                    act("timer", { minutes: state.timerEnd ? null : 3 })
-                  }
-                >
-                  {state.timerEnd ? "Parar" : "Iniciar 3 minutos"}
-                </button>
-              </div>
-            )}
-            <button
-              className="primary full"
-              disabled={busy}
-              onClick={() => act(state.voted ? "nextNight" : "openVote")}
-            >
-              {state.voted ? <Moon size={18} /> : <Vote size={18} />}{" "}
-              {state.voted ? "Adormecer a aldeia" : "Abrir votação"}{" "}
-              <ArrowRight size={18} />
-            </button>
-            {!state.badge && (
+            <GuideActions dock={dock}>
+              {!state.voted && (
+                <div className="debate-timer">
+                  <Clock size={20} />
+                  {state.timerEnd ? (
+                    <Timer end={state.timerEnd} />
+                  ) : (
+                    <strong className="debate-label">Debate</strong>
+                  )}
+                  <button
+                    className="secondary small-button"
+                    onClick={() =>
+                      act("timer", { minutes: state.timerEnd ? null : 3 })
+                    }
+                  >
+                    {state.timerEnd ? "Parar" : "Iniciar 3 minutos"}
+                  </button>
+                </div>
+              )}
               <button
-                className="secondary full"
+                className="primary full"
                 disabled={busy}
-                onClick={() => act("openBadgeElection")}
+                onClick={() => act(state.voted ? "nextNight" : "openVote")}
               >
-                <Shield size={18} /> Eleger a Insígnia
+                {state.voted ? <Moon size={18} /> : <Vote size={18} />}{" "}
+                {state.voted ? "Adormecer a aldeia" : "Abrir votação"}{" "}
+                <ArrowRight size={18} />
               </button>
-            )}
+              {!state.badge && (
+                <button
+                  className="secondary full elect-badge"
+                  disabled={busy}
+                  onClick={() => act("openBadgeElection")}
+                >
+                  <Shield size={18} /> Eleger a Insígnia
+                </button>
+              )}
+            </GuideActions>
             <details
               className="morning-news"
               key={state.round + ":" + state.voted}
@@ -2049,7 +2073,7 @@ function Timer({ end }) {
   return (
     <strong className="timer">
       {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
-      {seconds === 0 ? " · Tempo terminado" : ""}
+      {seconds === 0 && <span className="timer-end"> · Tempo terminado</span>}
     </strong>
   );
 }

@@ -184,7 +184,7 @@ try {
   });
   const monitor = host.locator(".witch-host .witch-monitor");
   const advance = button(host, "Já li · continuar");
-  const waiting = host.locator(".witch-host .step-footer button");
+  const waiting = host.locator(".guide-actions .step-footer button");
   const cure = action.locator(".elixir.cura");
   const poison = action.locator(".elixir.veneno");
   await expect(monitor).toBeVisible();

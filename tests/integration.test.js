@@ -7,7 +7,8 @@ import path from "node:path";
 import { WebSocket } from "ws";
 import { setTimeout as delay } from "node:timers/promises";
 class Client {
-  constructor(port) {
+  constructor(port, clients) {
+    this.clients = clients;
     this.messages = [];
     this.ws = new WebSocket(`ws://localhost:${port}/ws`);
     this.ws.on("message", (raw) => {
@@ -25,15 +26,22 @@ class Client {
   }
   async send(data) {
     this.messages = [];
+    // Requests are sequential in this test, but every socket receives its own
+    // projection. Do not reuse the narrator's previous ballot version when a
+    // wolf's response happens to arrive first.
+    const pending = this.clients
+      .filter((c) => c.ws.readyState === WebSocket.OPEN)
+      .map((c) => [c, c.state]);
     this.ws.send(JSON.stringify(data));
     for (let i = 0; i < 200; i++) {
       const m = this.messages.find(
         (m) => m.type === "state" || m.type === "error",
       );
-      if (m) return m;
+      if (m?.type === "error") return m;
+      if (m && pending.every(([c, previous]) => c.state !== previous)) return m;
       await delay(10);
     }
-    throw Error("Timeout " + JSON.stringify(data));
+    throw Error("Timeout waiting for room projections after " + data.type);
   }
   close() {
     this.ws.close();
@@ -68,7 +76,7 @@ test(
       throw Error(logs || "Server failed");
     }
     async function connect() {
-      const c = new Client(port);
+      const c = new Client(port, clients);
       await c.open();
       clients.push(c);
       return c;
@@ -91,7 +99,6 @@ test(
       );
       await host.send({ type: "action", action: "start" });
       assert.equal(host.state.phase, "night");
-      await delay(30);
       for (const c of players) {
         assert.ok(c.state.me.role);
         assert.ok(c.state.players.every((p) => !p.role));
@@ -103,7 +110,6 @@ test(
         action: "note",
         data: { text: "Segredo do narrador" },
       });
-      await delay(20);
       assert.ok(
         players.every(
           (c) => !JSON.stringify(c.state).includes("Segredo do narrador"),
@@ -126,7 +132,6 @@ test(
       const second = villagers[1].state.me.id;
       await wolves[0].send({ type: "packVote", round: 1, target: first });
       await wolves[1].send({ type: "packVote", round: 1, target: second });
-      await delay(30);
       assert.equal(host.state.pack.consensus, false);
       assert.deepEqual(wolves[0].state.pack.votes, wolves[1].state.pack.votes);
       assert.ok(villagers.every((c) => !c.state.pack));
@@ -194,12 +199,14 @@ test(
                 round: host.state.round,
                 target: "none",
               });
-            for (const c of wolves)
-              await c.send({
+            for (const c of wolves) {
+              const reply = await c.send({
                 type: "packConfirm",
                 round: host.state.round,
                 version: host.state.pack.version,
               });
+              assert.equal(reply.type, "state", reply.message);
+            }
             assert.equal(host.state.pack.locked, true);
           }
           if (host.state.powerTurn) {

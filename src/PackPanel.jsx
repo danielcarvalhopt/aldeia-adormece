@@ -109,17 +109,15 @@ function jumpTo(id) {
   if (!section) return;
   section.focus({ preventScroll: true });
   const root = section.closest(".room-content");
-  const footer = section
-    .closest(".narrative-panel")
-    ?.querySelector(".step-footer");
+  const panel = section.closest(".narrative-panel");
   // When the folded ballot fits, keep the table shortcut intact. The extra
   // bottom padding of the mobile scrollport is not a reason to scroll.
   if (
     root &&
-    footer &&
+    panel &&
     section.closest(".pack-folded") &&
     matchMedia("(max-width: 700px)").matches &&
-    footer.getBoundingClientRect().bottom + root.scrollTop <=
+    panel.getBoundingClientRect().bottom + root.scrollTop <=
       root.getBoundingClientRect().bottom
   ) {
     root.scrollTop = 0;
