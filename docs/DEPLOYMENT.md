@@ -4,7 +4,23 @@ Usa a subscrição Azure existente e partilha o plano Linux B1 `asp-socios-arcum
 
 ## Estado publicado em 13 de dezembro de 2026
 
-A [app no Azure](https://aldeia-adormece-dc.azurewebsites.net) usa a interface e o servidor do [commit `2b53342`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/2b53342b5833426f1ab3426007f03f780403605c) da `master`. Esta publicação inclui o guião e os controlos de votação, as animações e mensagens privadas das cartas, o consenso da alcateia e a correção da segunda vítima do Lobo Vermelho. **Recarregar as páginas que já estavam abertas** para usar a nova interface. A [galeria de vídeos](UI-MOTION-QA.md) fica no repositório, fora do pacote de produção.
+A [app no Azure](https://aldeia-adormece-dc.azurewebsites.net) usa a interface [`a9018e8`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/a9018e82eb18f830590e2fda6c941dc0c8c6375a). O servidor continua na versão [`2b53342`](#histórico-da-publicação-integral-2b53342-de-13-de-dezembro-de-2026). No telemóvel, as ações do guião do narrador ficam numa área própria acima dos separadores, mesmo com a barra inferior do Safari expandida. **Recarregar uma vez as páginas que já estavam abertas.**
+
+O [CI 49048708153](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49048708153) passou os 143 testes e as duas integrações do ZIP em Linux. O pacote arquivado em `output/deploy/ci-49048708153/aldeia.zip` tem SHA-256 `cc2192777be3109c887cadaf8f68d1796a731aea7d74533dd006ce79f2e4f152`. Confirmámos que o servidor, as dependências e o código partilhado no pacote coincidem com os da publicação integral anterior. Publicámos apenas três ficheiros, sem reiniciar a aplicação ou alterar o plano e o armazenamento.
+
+| Ficheiro | Conclusão UTC | Operação Azure | SHA-256 do pacote e da resposta pública |
+| --- | --- | --- | --- |
+| `assets/index-CFxDZk66.js` | 01:02:01 | `af051db6-0269-4b6e-8bc1-dd7217985621` | `9c42bfe47db8143307e1010052aaa3c098892f0341ea017512a948a433a1eecf` |
+| `assets/index-_8x9Oewy.css` | 01:02:26 | `130f92d0-09a0-48a4-993b-c3c4b27adaa8` | `0944378f71f383f99f641071e10fec4648a8e157fac604859563aba58a6acc75` |
+| `index.html` | 01:02:44 | `5e1b7968-82f1-421e-ae48-552c543e15d5` | `940ff65b45d1c6e3b1779697d0acb2e770de16776f9c04f7172e8041710ee554` |
+
+As três operações terminaram com `status: 4` e `complete: true`. Confirmámos o JS e o CSS antes de publicar o HTML. Após a publicação, `/health` respondeu HTTP 200 com `{"ok":true}`. As quatro aplicações do grupo continuavam em execução. O [teste do guião](MOBILE-QA.md#guião-no-safari-após-a-correção-de-13-de-dezembro-de-2026) passou na versão pública.
+
+**Reversão da interface.** Confirmámos que o JS e o CSS antigos continuam disponíveis. Antes de reverter, voltar a comparar ambos com os valores da tabela de `2b53342`. Se coincidirem, repor apenas o HTML do CI `49047216371` com o [comando de publicação estática](#atualizar-apenas-a-interface-sem-reiniciar). Se algum faltar ou diferir, repor primeiro os dois ficheiros desse mesmo pacote. Verificar os três ficheiros, a saúde da app e o guião após a reversão.
+
+## Histórico da publicação integral 2b53342 de 13 de dezembro de 2026
+
+Publicámos a interface e o servidor do [commit `2b53342`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/2b53342b5833426f1ab3426007f03f780403605c) da `master`. Esta publicação incluiu o guião e os controlos de votação, as animações e mensagens privadas das cartas, o consenso da alcateia e a correção da segunda vítima do Lobo Vermelho. A [galeria de vídeos](UI-MOTION-QA.md) fica no repositório, fora do pacote de produção.
 
 O [CI 49047216371](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49047216371) passou os 143 testes e as duas integrações do ZIP em Linux. Repetimos as duas integrações no pacote descarregado. A interface, o servidor e o código de `ws` coincidiram com os do ensaio local. Só diferiram metadados de instalação em `node_modules/ws/package.json`. A versão de `ws` era 8.23.1 em ambos. Publicámos o ZIP do CI sem alterações.
 
@@ -178,7 +194,7 @@ Com GitHub CLI autenticado no repositório, descarregar o artefacto do run
 pretendido (o exemplo usa a versão mais recente da interface):
 
 ```sh
-CI_RUN=49047216371
+CI_RUN=49048708153
 CI_DIR="output/deploy/ci-$CI_RUN"
 gh run view "$CI_RUN" --json headSha,status,conclusion
 gh run download "$CI_RUN" --name azure-app --dir "$CI_DIR"

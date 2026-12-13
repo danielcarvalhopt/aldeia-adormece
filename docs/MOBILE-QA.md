@@ -1,8 +1,42 @@
 # Verificação em telemóvel
 
+## Guião no Safari após a correção de 13 de dezembro de 2026
+
+Na [interface `a9018e8` publicada no Azure](DEPLOYMENT.md#estado-publicado-em-13-de-dezembro-de-2026), o texto do guião pode deslizar sem arrastar os botões. As ações ficam acima dos separadores do narrador e fora da área de leitura. No computador continuam junto do texto.
+
+**Como reproduzir.** Em Safari, com a barra inferior expandida, conduzir uma noite com a alcateia e a Vidente. Confirmar o consenso e a escolha da Vidente. Sem deslizar a página, tocar em «Já li · continuar» e em «Abrir votação». Tentar encerrar sem votos, cancelar o fecho, receber os votos e concluir. Usar os [comandos do simulador](#repetir-os-testes-de-safari) para repetir automaticamente.
+
+O [XCTest de partida](../tests/ios/GameplayTests.swift) verifica a presença do seletor de separadores do Safari, mede os botões antes de os usar e toca diretamente nas coordenadas do centro. Isto impede que uma deslocação automática do XCTest esconda o problema. Na reprodução local com o pacote anterior, «Já li · continuar» terminava no ponto 728 e os separadores começavam no 717. A sobreposição de 11 pontos fez o teste falhar.
+
+**Resultados na versão pública.** No iPhone 18 Pro simulado em iOS 27.2, em retrato, «Já li · continuar» e «Abrir votação» passaram a terminar 17 pontos acima do primeiro separador. Ambos ficaram totalmente visíveis com a barra inferior do Safari expandida.
+
+| Ações medidas no iPhone 18 Pro | Topo | Altura | Limite inferior | Início dos separadores |
+| --- | ---: | ---: | ---: | ---: |
+| Concluir e continuar, Já li · continuar | 652 | 48 | 700 | 717 |
+| Iniciar 3 minutos, Eleger a Insígnia | 601 | 44 | 645 | 717 |
+| Abrir votação, Encerrar votação, Adormecer a aldeia | 652 | 48 | 700 | 717 |
+
+Na primeira tentativa pública, o formulário de criação ficou aberto após o toque e o teste não encontrou o bloco de notas em oito segundos. A gravação não permite determinar a causa. O percurso do jogador passou nessa tentativa. Repetimos os dois percursos em salas novas.
+
+- O narrador passou em 41,304 s. Acompanhou o desacordo e o consenso da alcateia, a Vidente, o amanhecer, a tentativa de fecho sem votos e o veredicto após os oito votos. Avançou sem deslizar o guião para encontrar os botões.
+- O jogador passou em 34,844 s. Revelou e ocultou a carta de Aldeão, votou em Marta e mudou o voto para Duarte. Confirmámos ambas as escolhas no estado do narrador.
+- No iPhone 17e simulado, o teste dos formulários dos dois perfis passou em 42,386 s. Incluiu a criação da sala, a persistência das notas privadas, a entrada com código, a pesquisa e a consulta de cartas. Confirmámos os teclados de texto e numérico.
+- Repetimos a partida do narrador no iPhone 17e (390 × 844) com a barra inferior expandida. O percurso passou em 36,049 s. Os botões principais ocuparam os pontos 622 a 670 e os separadores começaram no 687. A margem de 17 pontos foi igual à do iPhone 18 Pro (402 × 874).
+
+O Safari ocupou um lugar de cada vez em salas com oito jogadores. Os restantes participantes usaram WSS. A galeria local em `output/safari-qa/guiao-20261213/index.html` compara cinco momentos de duas partidas públicas. As capturas e os resultados do XCTest ficam fora do Git. Não testámos num iPhone físico.
+
+**Cobertura adicional.** O [teste de interface](../tests/ui/guide-flow.mjs) verifica o centro e as quatro extremidades de cada botão, a altura mínima de 44 px e a posição em relação ao texto e aos separadores. Inclui a Menina, o consenso, a ajuda expandida, a troca de separador, o temporizador, a eleição da Insígnia, a votação e a noite seguinte. Passou em Chromium e WebKit locais e em WebKit contra o Azure. Usa áreas de 320 × 568, 402 × 710, 844 × 332 e 1024 × 768. O ensaio horizontal é em WebKit, fora do simulador iOS.
+
+Com o servidor de teste local em execução e os navegadores do Playwright instalados, repetir com os comandos seguintes.
+
+```sh
+QA_BROWSER=webkit BASE_URL=http://127.0.0.1:3018 node tests/ui/guide-flow.mjs
+QA_BROWSER=chromium BASE_URL=http://127.0.0.1:3018 node tests/ui/guide-flow.mjs
+```
+
 ## Safari no Azure em 13 de dezembro de 2026
 
-Testámos a [versão publicada `2b53342`](DEPLOYMENT.md#estado-publicado-em-13-de-dezembro-de-2026) em Safari no simulador iOS 27.2, em retrato. O XCTest interagiu com os controlos da página pública. Os três percursos passaram.
+Este é o registo histórico da [versão `2b53342`](DEPLOYMENT.md#histórico-da-publicação-integral-2b53342-de-13-de-dezembro-de-2026), anterior à correção do guião. Testámos em Safari no simulador iOS 27.2, em retrato. O XCTest interagiu com os controlos da página pública. Os três percursos passaram.
 
 | Dispositivo simulado | Percurso | Duração | Capturas |
 | --- | --- | ---: | ---: |
