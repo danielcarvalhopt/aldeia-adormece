@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cartas em jogo · A Aldeia Adormece</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f6edda;
+        --gold: #e7bb7f;
+        --blue: #8eb2c7;
+        --line: #25394b;
+        --serif: Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        width: min(1280px, 94%);
+        background:
+          radial-gradient(ellipse at 32% 5%, #182a3b, transparent 70%) no-repeat,
+          #08121e;
+        color: var(--ink);
+        font:
+          16px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        min-height: 100vh;
+      }
+      header,
+      footer,
+      .bar,
+      .collection,
+      .actions,
+      .track,
+      nav a,
+      .counter {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .bar,
+      .collection {
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        height: 74px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 20px;
+      }
+      .brand {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 650;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .counter {
+        gap: 14px;
+        color: #c5d2dd;
+        font: 15px var(--serif);
+      }
+      .counter span {
+        color: var(--gold);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(285px, 25vw, 365px);
+        gap: clamp(20px, 3vw, 52px);
+        align-items: start;
+      }
+      section {
+        min-width: 0;
+      }
+      h1 {
+        font: 500 clamp(26px, 3vw, 40px)/1.12 var(--serif);
+        text-wrap: balance;
+      }
+      h2 {
+        font: 500 25px var(--serif);
+      }
+      .bar,
+      .collection {
+        min-height: 58px;
+        margin-bottom: 10px;
+      }
+      video {
+        background: #040b13;
+        display: block;
+        width: 100%;
+        aspect-ratio: 4/3;
+        max-height: 72vh;
+        border-radius: 12px;
+        border: 1px solid #344250;
+        box-shadow: 0 12px 32px #0003;
+      }
+      button,
+      select,
+      a {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button {
+        background: none;
+        text-align: left;
+        border: none;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      video:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: -2px;
+      }
+      a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+      .actions {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .actions button,
+      .actions a {
+        display: grid;
+        place-items: center;
+        min-height: 44px;
+        min-width: 44px;
+        border: 1px solid #385061;
+        border-radius: 50%;
+        font-size: 21px;
+        color: var(--gold);
+      }
+      .actions button:hover,
+      .actions a:hover,
+      .track:hover,
+      nav a:hover {
+        background: #23394a;
+      }
+      .actions a {
+        border: none;
+        margin-right: 5px;
+      }
+      .collection {
+        border-bottom: 1px solid var(--line);
+      }
+      .collection span {
+        font-size: 13px;
+        color: var(--blue);
+        font-variant-numeric: tabular-nums;
+      }
+      nav {
+        display: grid;
+        gap: 3px;
+        max-height: calc(72vh + 112px);
+        overflow-y: auto;
+        scrollbar-color: #466078 transparent;
+        scrollbar-width: thin;
+        padding-right: 4px;
+        overscroll-behavior: contain;
+      }
+      nav a {
+        gap: 16px;
+        padding: 8px 13px 8px 9px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        color: var(--ink);
+        font: 18px var(--serif);
+      }
+      nav a[aria-current] {
+        background: linear-gradient(100deg, #44372e, #24272c);
+        border-color: #806348;
+        color: var(--gold);
+      }
+      nav img {
+        display: block;
+        width: 40px;
+        height: 53px;
+        object-fit: contain;
+        filter: drop-shadow(0 3px 4px #0006);
+      }
+      nav time {
+        margin-left: auto;
+        color: #adc2d1;
+        font:
+          13px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      nav a[aria-current] time {
+        color: var(--gold);
+      }
+      #chapters {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        padding: 16px 0 6px;
+        scrollbar-width: thin;
+      }
+      .track {
+        font-size: 14px;
+        min-height: 55px;
+        flex: 1;
+        align-items: flex-start;
+        justify-content: flex-start;
+        flex-direction: column;
+        line-height: 1.2;
+        gap: 6px;
+        padding: 8px 10px;
+        border-top: 2px solid #385061;
+        border-radius: 0 0 5px 5px;
+        color: #d0dee8;
+      }
+      .track time {
+        font-size: 12px;
+        color: var(--blue);
+        font-variant-numeric: tabular-nums;
+      }
+      .track[aria-current] {
+        background: #eeb7760d;
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+      .track[aria-current] time {
+        color: var(--gold);
+      }
+      #note {
+        margin: 6px 0;
+        font-size: 16px;
+        color: #cfdae1;
+        min-height: 3em;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin: 24px 0;
+        padding: 16px 0;
+        color: #a6bbc9;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+      select {
+        display: none;
+      }
+      #error {
+        color: var(--gold);
+        padding: 10px;
+      }
+      #views {
+        display: none;
+      }
+      @media (max-width: 850px) {
+        main {
+          display: block;
+        }
+        aside {
+          display: none;
+        }
+        select {
+          display: block;
+          width: 100%;
+          min-height: 44px;
+          padding: 10px;
+          font-size: 16px;
+          margin-bottom: 10px;
+          border: 1px solid #385061;
+          border-radius: 7px;
+          background: #142332;
+          color: var(--gold);
+        }
+        header {
+          height: 58px;
+          margin-bottom: 12px;
+        }
+        .bar {
+          min-height: 46px;
+        }
+        #chapters {
+          padding-top: 12px;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+        }
+        .track {
+          font-size: 13px;
+          padding: 6px;
+          min-height: 44px;
+          overflow-wrap: anywhere;
+        }
+        video {
+          max-height: none;
+        }
+        #views {
+          display: flex;
+          gap: 2px;
+          padding: 3px;
+          margin-bottom: 10px;
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          background: #08121e;
+        }
+        #views button {
+          flex: 1;
+          text-align: center;
+          font-size: 14px;
+          min-height: 44px;
+          border-radius: 9px;
+          color: #b6cadd;
+        }
+        #views [aria-pressed="true"] {
+          background: #263b4e;
+          color: var(--gold);
+        }
+        /* Crop to one 460px column of the 1440 × 1080 master.
+           Both crops play the original file on its existing timeline. */
+        video[data-screen]:not([data-screen="both"]):not(:fullscreen) {
+          width: min(100%, max(210px, 34svh));
+          margin-inline: auto;
+          aspect-ratio: 460 / 1080;
+          object-fit: cover;
+          object-position: var(--focus, 50.4%) center;
+        }
+        video[data-screen="player"]:not(:fullscreen) {
+          --focus: 98.16%;
+        }
+      }
+      @media (max-width: 520px) {
+        .brand {
+          font-size: 11px;
+          letter-spacing: 0.09em;
+          gap: 6px;
+        }
+        .counter {
+          font-size: 13px;
+          gap: 5px;
+        }
+        .counter span,
+        .counter b {
+          display: none;
+        }
+        .bar {
+          gap: 5px;
+        }
+        .actions {
+          gap: 2px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        #note {
+          font-size: 15px;
+        }
+        footer {
+          margin-top: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 28 28"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M13 3A11 11 0 1 0 25 17 10 10 0 0 1 13 3Z" />
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M21 0Q21 7 28 7Q21 7 21 14Q21 7 14 7Q21 7 21 0Z"
+          /></svg
+        >A Aldeia Adormece
+      </div>
+      <div class="counter">
+        19 vídeos <span aria-hidden="true">✦</span><b id="total"></b>
+      </div>
+    </header>
+    <main>
+      <section>
+        <select id="choose" aria-label="Escolher uma carta"></select>
+        <div class="bar">
+          <h1 id="title"></h1>
+          <div class="actions">
+            <a
+              id="save"
+              download
+              aria-label="Guardar o vídeo"
+              title="Guardar o vídeo"
+              ><svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3V16M6 10l6 6 6-6M3 16v5h18v-5" /></svg
+            ></a>
+            <button id="back" aria-label="Carta anterior">←</button
+            ><button id="next" aria-label="Carta seguinte">→</button>
+          </div>
+        </div>
+        <div id="views" role="group" aria-label="Ampliar um ecrã">
+          <button data-view="both" aria-pressed="true">Ambos</button>
+          <button data-view="host" aria-pressed="false">Narrador</button>
+          <button data-view="player" aria-pressed="false">Jogador</button>
+        </div>
+        <video
+          id="film"
+          controls
+          playsinline
+          preload="auto"
+          aria-labelledby="title"
+        ></video>
+        <p id="error" hidden>
+          O navegador não conseguiu abrir o vídeo. Guarda o MP4 para o veres num
+          leitor local.
+        </p>
+        <div id="chapters" role="group" aria-label="Momentos do vídeo"></div>
+        <p id="note"></p>
+      </section>
+      <aside>
+        <div class="collection">
+          <h2>Cartas em jogo</h2>
+          <span id="position"></span>
+        </div>
+        <nav id="cards" aria-label="Escolher uma carta"></nav>
+      </aside>
+    </main>
+    <footer>
+      <span
+        >Adaptação digital independente · Coordenação e grafismo de André do
+        Estaminé · Música de João Neves</span
+      ><a href="../../../CREDITOS.md">Créditos completos ↗</a>
+    </footer>
+    <script>
+      const data = /* catalogue */ [];
+      const $ = (id) => document.getElementById(id);
+      const film = $("film"),
+        picker = $("choose"),
+        list = $("cards"),
+        chapters = $("chapters");
+      let current = -1,
+        step = -1;
+      function clock(s) {
+        return (
+          Math.floor(s / 60) + "∶" + String(Math.floor(s % 60)).padStart(2, "0")
+        );
+      }
+      $("total").textContent = clock(
+        Math.round(data.reduce((sum, c) => sum + c[2], 0)),
+      );
+      data.forEach(([key, name, duration], i) => {
+        const link = document.createElement("a");
+        link.href = "#" + key;
+        const img = new Image();
+        img.src = "../../../public/assets/" + key + ".webp";
+        img.alt = "";
+        const time = document.createElement("time");
+        time.textContent = clock(Math.round(duration));
+        link.append(img, document.createTextNode(name), time);
+        list.append(link);
+        picker.add(
+          new Option(i + 1 + " / " + data.length + "  ·  " + name, key),
+        );
+      });
+      function progress(t) {
+        const moments = data[current][3];
+        let idx = 0;
+        while (idx + 1 < moments.length && moments[idx + 1][0] <= t) idx++;
+        if (step === idx) return;
+        step = idx;
+        for (const b of chapters.children) b.removeAttribute("aria-current");
+        chapters.children[idx].setAttribute("aria-current", "step");
+        $("note").textContent = moments[idx][2];
+      }
+      function show() {
+        const idx = Math.max(
+          0,
+          data.findIndex((c) => c[0] === location.hash.slice(1)),
+        );
+        if (idx === current) return;
+        const resume = !film.paused && !film.ended;
+        current = idx;
+        step = -1;
+        const [key, name, , moments] = data[idx];
+        $("title").textContent = name;
+        document.title = name + " · A Aldeia Adormece";
+        $("position").textContent =
+          String(idx + 1).padStart(2, "0") + " / " + data.length;
+        picker.value = key;
+        for (const link of list.children) link.removeAttribute("aria-current");
+        const active = list.children[idx];
+        active.setAttribute("aria-current", "page");
+        const b = active.getBoundingClientRect(),
+          l = list.getBoundingClientRect();
+        if (b.top < l.top || b.bottom > l.bottom)
+          list.scrollTop += b.top - l.top - (l.height - b.height) / 2;
+        $("error").hidden = true;
+        $("save").href = film.src = key + ".mp4";
+        chapters.replaceChildren();
+        moments.forEach(([t, caption]) => {
+          const btn = document.createElement("button");
+          btn.className = "track";
+          const time = document.createElement("time");
+          time.textContent = clock(t);
+          btn.append(time, document.createTextNode(caption));
+          btn.onclick = () => {
+            film.currentTime = t;
+            progress(t);
+            film.play().catch(() => {});
+            // After scrolling down to the chapters, the enlarged mobile
+            // screen may be outside the viewport.
+            const rect = film.getBoundingClientRect();
+            if (rect.top < 0 || rect.bottom > innerHeight)
+              film.scrollIntoView({ block: "nearest" });
+          };
+          chapters.append(btn);
+        });
+        progress(0);
+        if (resume) film.play().catch(() => {});
+      }
+      film.ontimeupdate = () => progress(film.currentTime);
+      film.onerror = () => {
+        $("error").hidden = false;
+      };
+      $("next").onclick = () =>
+        (location.hash = data[(current + 1) % data.length][0]);
+      $("back").onclick = () =>
+        (location.hash = data[(current + data.length - 1) % data.length][0]);
+      picker.onchange = () => (location.hash = picker.value);
+      for (const button of $("views").children) {
+        button.onclick = () => {
+          film.dataset.screen = button.dataset.view;
+          for (const other of $("views").children)
+            other.setAttribute("aria-pressed", String(other === button));
+          if (film.getBoundingClientRect().bottom > innerHeight)
+            $("views").scrollIntoView({ block: "start" });
+        };
+      }
+      window.onhashchange = show;
+      show();
+    </script>
+  </body>
+</html>

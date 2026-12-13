@@ -37,7 +37,12 @@ try {
     code = await p.locator(".room-code strong").innerText();
   }
   const [host, ...players] = pages;
-  const advance = () => tap(host, "Concluir e continuar");
+  const advance = () =>
+    host
+      .getByRole("button", {
+        name: /^(Concluir e continuar|Já li · continuar)$/,
+      })
+      .tap();
   await host.getByRole("button", { name: /Normal Segredos/ }).tap();
   await host.locator(".special-picker summary").click();
   for (const label of await host.locator(".special-picker label").all()) {
@@ -78,28 +83,55 @@ try {
   );
   const target = async (p, name) =>
     p.locator(".pack-targets").getByRole("button", { name, exact: true }).tap();
-  for (const name of people.slice(0, 2)) await target(cupid, name);
+  const pair = people.slice(0, 2);
+  for (const name of pair) await target(cupid, name);
   await tap(cupid, "Rever a minha escolha");
+  const review = cupid.locator(".power-review");
   assert.equal(
-    await animation(cupid.locator(".cupid-thread"), "::before"),
+    await animation(review.locator(".cupid-thread"), "::before"),
     "draw-thread",
   );
+  assert.equal(await review.locator(".cupid-pair.bound").count(), 0);
   await tap(cupid, "Voltar à escolha");
-  assert.equal(await cupid.locator(".cupid-thread").count(), 0);
+  assert.equal(await review.count(), 0);
   await tap(cupid, "Rever a minha escolha");
   assert.equal(
     await cupid.locator(".confirm-target").innerText(),
-    people.slice(0, 2).join(" e "),
+    pair.join(" e "),
   );
   await cupid
     .getByRole("button", { name: /^Confirmar escolha definitiva/ })
     .tap();
+  const receipt = cupid.locator(".power-receipt");
+  await receipt.locator(".cupid-pair.bound").waitFor();
+  assert.equal(
+    await animation(receipt.locator(".cupid-thread svg")),
+    "bond-seal",
+  );
+  assert.equal(await animation(host.locator(".host-pair svg")), "bond-seal");
+  assert.equal(
+    await receipt.locator(".confirmed-choice").innerText(),
+    pair.join(" e "),
+  );
   await cupid.getByText("A aguardar o narrador").waitFor();
   assert.equal(await cupid.getByText("É a tua vez").count(), 0);
   assert.equal(await cupid.locator(".power-action > p").count(), 0);
   await advance();
-  for (const name of people.slice(0, 2))
-    await tap(pages[Number(name.split(" ")[1])], "Compreendi");
+  for (const [index, name] of pair.entries()) {
+    const player = pages[Number(name.split(" ")[1])];
+    const action = player.locator(".power-action");
+    const partner = action.locator(".lover-reveal strong");
+    await button(action, "Revelar o meu par").waitFor();
+    assert.equal(await partner.isVisible(), false);
+    await tap(action, "Revelar o meu par");
+    assert.equal(await partner.innerText(), pair[1 - index]);
+    assert.equal(await animation(partner), "bond-name");
+    assert.equal(
+      await animation(action.locator(".cupid-thread svg")),
+      "bond-seal",
+    );
+    await tap(action, "Compreendi");
+  }
   await advance();
   await host.locator(".pack-panel").waitFor();
   const wolves = players.filter((_, i) => roles[i] === "Lobeco");
@@ -122,7 +154,7 @@ try {
     await witch
       .getByRole("button", { name: /^Confirmar escolha definitiva/ })
       .tap();
-    await witch.locator(".elixir.poured").waitFor();
+    await witch.locator(".elixir.cura.poured").waitFor();
     await advance();
     await witch.locator(".cure-note").waitFor();
     assert((await witch.locator(".cure-note").innerText()).includes(victim));
@@ -139,7 +171,7 @@ try {
     await witch
       .getByRole("button", { name: /^Confirmar escolha definitiva/ })
       .tap();
-    await witch.locator(".elixir.poured").waitFor();
+    await witch.locator(".elixir.veneno.poured").waitFor();
     await advance();
     await button(host, "Abrir votação").waitFor();
     assert.match(await host.locator(".table-shortcut").innerText(), /7 vivos/);
@@ -174,11 +206,9 @@ try {
       await witch
         .getByRole("button", { name: /^Confirmar escolha definitiva/ })
         .tap();
-      checkPotion(
-        action,
-        names,
-        options,
+      assert.equal(
         await witch.locator(".confirmed-choice").innerText(),
+        "Poção guardada",
       );
       await host.getByText("Poção guardada", { exact: true }).waitFor();
       await advance();

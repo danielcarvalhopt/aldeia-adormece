@@ -1,0 +1,491 @@
+.secret-mail,
+.chapter,
+.final-moment {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.secret-mail {
+  margin-bottom: 18px;
+  padding: 16px 12px;
+  border: 1px solid #dcb78468;
+  border-radius: 12px;
+  color: #edc58b;
+  background: radial-gradient(ellipse at 50% 40%, #264566, #101f31 80%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.secret-mail > span,
+.final-moment span,
+.final-moment strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.secret-mail > button {
+  color: #132839;
+  background: #ddaf79;
+  min-height: 46px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  touch-action: manipulation;
+}
+.secret-mail.brief {
+  background: #122637;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.secret-mail.brief > span {
+  font-size: 12px;
+  text-align: left;
+}
+.secret-mail.brief > button {
+  background: none;
+  color: #b9daf2;
+  min-height: 44px;
+  padding: 6px;
+  font-size: 13px;
+}
+/* Keep the Médium's private call separate from the inline lobby .waiting row. */
+.secret-mail.waiting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 10px;
+  padding-block: 22px;
+  color: #edc58b;
+}
+.secret-mail.waiting strong {
+  font: 500 clamp(20px, 6vw, 24px)/1.2 var(--display);
+  color: var(--ink);
+  text-wrap: balance;
+}
+.secret-mail.waiting small {
+  color: #bfd2df;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 28ch;
+  text-wrap: balance;
+}
+.sealed-letter,
+.message-orbit {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 1px solid #f4c8885c;
+  color: #edc58b;
+  outline: 1px dashed #efc68b51;
+  outline-offset: 5px;
+  margin: 6px auto;
+}
+.sealed-letter > span {
+  position: absolute;
+  top: 43%;
+  background: #913932;
+  border: 1px solid #eeae71;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  line-height: 24px;
+}
+.message-orbit {
+  margin-block: 28px 20px;
+  width: 98px;
+  height: 98px;
+  background: #4466992a;
+}
+.private-reply .message-text h2 {
+  font: 500 25px/1.13 var(--display);
+  color: var(--ink);
+  margin: 8px 0;
+}
+.private-reply .message-text p {
+  font:
+    400 14px/1.43 "DM Sans",
+    sans-serif;
+  color: #c5d8e6;
+  text-wrap: balance;
+  margin: 8px auto 16px;
+}
+.turn-card {
+  width: 106px;
+  aspect-ratio: 0.655;
+  perspective: 700px;
+  margin: 18px auto;
+}
+.turn-card > div {
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+.turn-card img,
+.turn-card span {
+  border-radius: 8px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  box-shadow: 0 6px 16px #091a2aba;
+}
+.turn-card span {
+  transform: rotateY(180deg);
+  background: #294668;
+  color: #ecce99;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  box-shadow:
+    inset 0 0 0 4px #385177,
+    inset 0 0 0 5px #edc58b8a;
+}
+.turn-card img {
+  object-fit: cover;
+}
+.letter-fold {
+  margin: 12px auto;
+  width: 156px;
+  height: 147px;
+  position: relative;
+  color: #14314a;
+}
+.letter-fold div {
+  position: absolute;
+  top: 9px;
+  inset-inline: 11px;
+  height: 120px;
+  background: #f2dec0;
+  border-radius: 6px;
+  font: 500 56px/1.5 var(--display);
+  box-shadow:
+    inset 0 0 0 5px #f4e7d5,
+    inset 0 0 0 6px #b9935f;
+}
+.letter-fold span {
+  position: absolute;
+  inset: auto 0 0;
+  height: 68px;
+  clip-path: polygon(0 0, 50% 49%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(150deg, #365a80 48%, #51769c 49%, #34587b 79%);
+  border-radius: 6px;
+}
+.chapter {
+  margin-bottom: 15px;
+}
+.chapter h2 {
+  font-size: 27px;
+  margin: 9px 0;
+}
+.chapter p {
+  font-size: 14px;
+  color: #c8d6dd;
+  line-height: 1.55;
+  text-wrap: balance;
+  margin: 10px 0;
+}
+.chapter .chapter-result {
+  font: 500 19px/1.3 var(--display);
+  color: #f4c88a;
+  margin-block: 12px 16px;
+}
+.chapter .fact {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  border-block-start: 1px solid #cfa7704d;
+  padding: 12px 6px;
+  line-height: 1.4;
+  font-size: 14px;
+}
+.fact svg {
+  flex: none;
+  color: #ebc591;
+}
+.fact.immune svg,
+.fact.boar svg {
+  color: #9fe0c6;
+}
+.fact.shot svg,
+.fact.jail svg,
+.fact.infection svg {
+  color: #f3a899;
+}
+.horizon {
+  margin: 0 auto;
+  width: 170px;
+  height: 58px;
+  position: relative;
+  color: #e5b87c;
+  overflow: hidden;
+}
+.horizon > span {
+  position: absolute;
+  inset: auto 66px 13px;
+  height: 38px;
+  overflow: hidden;
+}
+.horizon > span svg {
+  display: block;
+}
+.horizon > svg {
+  position: absolute;
+  inset: auto 0 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.narrator-script blockquote.spoken-event {
+  color: #f5ca95;
+  border-left: 2px solid #ecc18b;
+  padding-left: 9px;
+}
+.badge-passage {
+  color: #f6cb90;
+  font-size: 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  gap: 14px 8px;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto 4px;
+  max-width: 360px;
+  overflow-wrap: anywhere;
+}
+.badge-passage small {
+  grid-column: 1 / -1;
+  color: #c7d7e3;
+  font-size: 13px;
+}
+.badge-passage span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 44px;
+}
+.badge-passage svg:last-child {
+  position: absolute;
+  top: 0;
+  left: 41px;
+}
+.final-moment {
+  margin: 8px auto 16px;
+  max-width: 500px;
+  color: #edc48b;
+}
+.final-moment p {
+  font-size: 16px;
+  margin-block: 8px;
+  line-height: 1.5;
+}
+.final-moment strong {
+  color: #c7d7e3;
+  font-size: 16px;
+}
+.final-moment strong.victory {
+  color: #b6dfcf;
+}
+.player-events > .chapter + .large-icon {
+  width: 21px;
+  height: 21px;
+  margin: 0 8px 0 0;
+  vertical-align: text-bottom;
+}
+.player-events > .chapter + .large-icon + h2 {
+  display: inline;
+  font-size: 21px;
+}
+.player-events > .chapter + .large-icon + h2 + p {
+  margin-top: 8px;
+}
+.day-candidates button:disabled {
+  opacity: 0.68;
+}
+.player-events .vote-feedback p:has(svg) {
+  color: #afe2cd;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sealed-letter > span {
+    animation: mark-receipt 350ms ease-out;
+  }
+  .turn-card > div {
+    animation: inherit-face 620ms cubic-bezier(0.25, 0.65, 0.25, 1) backwards;
+  }
+  .message-text {
+    animation: chapter-ink 280ms 140ms backwards;
+  }
+  .turn-card + .message-text {
+    animation-delay: 340ms;
+  }
+  .letter-fold div {
+    animation: letter-lift 500ms ease-out both;
+  }
+  .message-orbit {
+    animation: message-seal 380ms ease-out;
+  }
+  .horizon > span svg {
+    animation: new-dawn 620ms ease-out backwards;
+  }
+  .chapter .fact,
+  .narrator-script blockquote.spoken-event,
+  .final-moment strong {
+    animation: chapter-ink 360ms ease-out calc(100ms + var(--i, 0) * 55ms)
+      backwards;
+  }
+  .badge-passage svg:last-child {
+    animation: pass-crown 700ms var(--motion-ease) backwards;
+  }
+  .vote-feedback:has(svg) {
+    animation: chapter-ink 240ms ease-out;
+  }
+}
+@keyframes chapter-ink {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes message-seal {
+  from {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(-22deg);
+  }
+}
+@keyframes new-dawn {
+  from {
+    opacity: 0;
+    transform: translateY(32px) rotate(-35deg);
+  }
+}
+@keyframes letter-lift {
+  from {
+    opacity: 0;
+    transform: translateY(46px) scale(0.8) rotate(-5deg);
+  }
+}
+@keyframes inherit-face {
+  0%,
+  15% {
+    transform: rotateY(180deg);
+  }
+  70% {
+    transform: rotateY(-6deg);
+  }
+  100% {
+    transform: rotateY(0);
+  }
+}
+@keyframes pass-crown {
+  0% {
+    transform: translate(-42px, 8px);
+  }
+  50% {
+    transform: translate(-21px, -12px) rotate(15deg);
+  }
+}
+@media (max-height: 680px), (max-width: 370px) {
+  .player-events .chapter h2 {
+    font-size: 22px;
+  }
+  .chapter .chapter-result {
+    font-size: 17px;
+  }
+  .horizon {
+    height: 51px;
+  }
+  .player-events > .chapter + .large-icon + h2 {
+    font-size: 18px;
+  }
+  .secret-mail {
+    padding: 10px;
+    gap: 6px;
+  }
+  .sealed-letter {
+    width: 80px;
+    height: 80px;
+  }
+  .sealed-letter svg {
+    width: 56px;
+  }
+  .private-reply .message-text h2 {
+    font-size: 21px;
+  }
+  .turn-card {
+    width: 82px;
+    margin: 10px auto;
+  }
+  .chapter .fact {
+    font-size: 13px;
+    padding: 9px 2px;
+  }
+  .ending .ending-emblem {
+    margin-bottom: 8px;
+    width: 58px;
+    height: 58px;
+  }
+  .ending .ending-emblem svg {
+    width: 32px;
+  }
+  .room-shell .ending h2 {
+    font-size: 26px;
+    text-wrap: balance;
+  }
+  .ending .end-roster {
+    margin-top: 15px;
+  }
+}
+@media (max-height: 680px) {
+  /* Leave the day's result in view even before opening the message. */
+  .secret-mail:has(> .sealed-letter) {
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 6px 12px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .secret-mail > .sealed-letter {
+    grid-row: 1 / 3;
+    width: 46px;
+    height: 46px;
+    outline-offset: 3px;
+  }
+  .secret-mail .sealed-letter svg {
+    width: 36px;
+    height: 36px;
+  }
+  .sealed-letter > span {
+    width: 14px;
+    height: 14px;
+    font-size: 11px;
+    line-height: 12px;
+  }
+  .secret-mail:has(> .sealed-letter) > button {
+    width: 100%;
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  .secret-mail:has(> .sealed-letter) > span {
+    font-size: 12px;
+    gap: 4px;
+    text-wrap: balance;
+  }
+}
+.player-news summary {
+  cursor: pointer;
+  padding: 13px 0;
+  color: #e7bc86;
+  font-size: 13px;
+  min-height: 44px;
+}

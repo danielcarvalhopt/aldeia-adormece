@@ -45,7 +45,7 @@ npm --ignore-scripts=false run package:azure
 bash scripts/test-azure-package.sh
 ```
 
-A última validação local teve **116 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
+A última validação local teve **143 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
 
 O [CI](.github/workflows/ci.yml) corre em Linux nos pushes para `master` e nas pull requests. Compila, testa e produz o artefacto `azure-app` (`aldeia.zip`), retido durante 7 dias; **não publica automaticamente**.
 
@@ -54,7 +54,11 @@ A revisão mobile cobriu narrador e jogadores em Chromium e, separadamente, Safa
 ## Experiência
 
 - A fase ocupa uma linha fixa no cabeçalho. A votação distingue a seleção pendente do voto confirmado e mantém o resumo junto do botão.
-- O Cupido vê a ligação entre os dois nomes na revisão. A alcateia acompanha a linha alterada e as confirmações em falta. O Caçador recebe um selo depois de confirmar. Os estados são legíveis também com movimento reduzido.
+- O [Cupido e os Apaixonados](output/video/Cupido-e-Apaixonados.mp4) têm quatro perspetivas sincronizadas no vídeo. O Cupido pode consultar as cartas sem perder a escolha. O coração fecha quando o servidor aceita o par. Cada Apaixonado revela o nome em privado e confirma. Só o narrador vê o progresso das duas respostas. [Ensaios com 8 e 25 jogadores](docs/UI-MOTION-QA.md#cupido-e-apaixonados).
+- A [Bruxa](output/video/A-Bruxa.mp4) vê os dois frascos e revê a escolha antes de confirmar. Usar uma poção esvazia o frasco. Guardá-la coloca a rolha e conserva o líquido. A carta pessoal mostra o que resta. O narrador vê o resultado separado da fala a ler. [Testes das poções](docs/UI-MOTION-QA.md#bruxa).
+- A [Vidente](output/video/A-Vidente.mp4) escolhe a pessoa a investigar e confirma o nome. Quando o narrador termina a chamada, o olho continua fechado até a Vidente tocar em «Revelar a visão». O guião só assinala a entrega. O resultado fica disponível em privado para consulta posterior. [Vídeo e testes com 8 e 25 jogadores](docs/UI-MOTION-QA.md#vidente).
+- A [galeria das restantes 18 cartas e da Insígnia](output/video/cartas/index.html) mostra o ecrã do narrador ao lado de cada jogador. Inclui trocas com a carta tapada, o olho da Raposa, a letra do Médium, a última decisão do Caçador e a passagem da Insígnia. As mensagens privadas ficam disponíveis para consulta. [Vídeos individuais e instruções para repetir os 19 cenários](docs/UI-MOTION-QA.md#restantes-cartas-e-insígnia).
+- Na [votação da alcateia](output/video/A-Alcateia.mp4), o narrador e os Lobos vivos veem o acordo, as confirmações anuladas e o bloqueio final. O guião assinala a frase de fecho com «Lê agora». [Teste local com 25 jogadores](docs/UI-MOTION-QA.md#votação-da-alcateia).
 
 - Entrada por código ou convite; nomes únicos; 8–25 jogadores, sem contar o narrador.
 - Modos iniciante, normal e avançado, com escolha de personagens e validações de composição.
@@ -65,7 +69,7 @@ A revisão mobile cobriu narrador e jogadores em Chromium e, separadamente, Safa
 - Alcateia com votos visíveis em direto apenas aos Lobos vivos e ao narrador. Todos escolhem o mesmo alvo e confirmam; mudar de alvo anula as confirmações anteriores. O servidor só bloqueia a decisão após confirmação de todos.
 - Mesa privada permanente do narrador: personagens, vivos/eliminados, causas e responsáveis pelas mortes, poderes disponíveis/usados e histórico por noite.
 - Poderes privados com seleção, revisão e confirmação no dispositivo do jogador. Inclui os dois apaixonados do Cupido, disparo do Caçador mesmo depois de eliminado, sucessão da Insígnia, reservas do Ladrão, poções, investigação, conversões e herança. O narrador aguarda as respostas e conclui a etapa; não pode substituir escolhas de jogadores online.
-- Resultados da Vidente/Raposa e letra do Médium entregues em informações secretas. A pessoa eliminada pela aldeia no dia anterior envia a letra pela app.
+- Visões da Vidente guardadas por noite. Resultados da Raposa e letra do Médium entregues em informações secretas. A pessoa eliminada pela aldeia no dia anterior envia a letra pela app.
 - A Bruxa pode curar-se e usar ambas as poções na mesma noite. Interpretamos «outro jogador» como um alvo diferente da pessoa curada nessa noite (livro de regras, pp. 11 e 23). O lembrete é privado e o servidor valida a escolha.
 - Em mobile, a mesa completa abre pelo atalho do narrador ou pelo separador «A mesa». A votação indica o progresso e quem falta votar. O desempate identifica os candidatos e exige uma escolha nova.
 - Debate, temporizador, votação em duas colunas, eleição digital da Insígnia, imunidade e prisão. O narrador vê os dois mais votados, pode abrir a contagem completa e saltar para o botão de fecho sem encerrar a votação.

@@ -201,7 +201,9 @@ try {
   await action.getByRole("button", { name: /Rever/ }).click();
   await pp.screenshot({ path: output + "/03-player-tiebreak-review.png" });
   await action.getByRole("button", { name: /Confirmar/ }).click();
-  await hp.getByRole("button", { name: "Concluir e continuar" }).click();
+  await hp
+    .getByRole("button", { name: /^(Concluir e continuar|Já li · continuar)$/ })
+    .click();
   await hp.screenshot({ path: output + "/04-host-after-tiebreak.png" });
   // Complete this disposable game through its authenticated protocol to test export.
   while (host.state.phase !== "ended") {

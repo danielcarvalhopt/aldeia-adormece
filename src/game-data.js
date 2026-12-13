@@ -214,7 +214,7 @@ export const STEP_INFO = {
   ],
   vidente: [
     "A Vidente acorda.",
-    "Escolhe um jogador. Indica apenas se é Lobo ou Aldeão.",
+    "Aguarda a escolha. A resposta fica disponível quando avançares. Se a Vidente estiver sem telemóvel, consulta a resposta em privado e indica-lhe apenas se é Lobo ou Aldeão.",
   ],
   raposa: [
     "A Raposa acorda.",
@@ -339,7 +339,7 @@ export const STEP_SCRIPT = {
   "lobo-vermelho": {
     say: [
       "O Lobo Vermelho acorda.",
-      "Se ainda tens o teu poder, escolhe em silêncio uma vítima que não seja Lobo.",
+      "Se ainda tens o teu poder, escolhe em silêncio outra vítima que não seja Lobo.",
     ],
     close: "O Lobo Vermelho volta a adormecer.",
   },
@@ -353,7 +353,7 @@ export const STEP_SCRIPT = {
   cura: {
     say: [
       "A Bruxa acorda.",
-      "No teu telemóvel estão as vítimas que podes salvar. Se ainda tens a poção curativa, podes salvar uma delas ou guardar a poção.",
+      "Se ainda tens a poção curativa, podes salvar uma das vítimas da alcateia ou guardar a poção.",
     ],
     close: "A Bruxa mantém os olhos abertos.",
   },
@@ -366,7 +366,7 @@ export const STEP_SCRIPT = {
   vidente: {
     say: [
       "A Vidente acorda.",
-      "Escolhe uma pessoa no telemóvel. Receberás em segredo se é Lobo ou Aldeão, quando eu concluir a etapa.",
+      "Escolhe quem queres investigar. Quando eu avançar, podes consultar em privado se é Lobo ou Aldeão.",
     ],
     close: "A Vidente volta a adormecer.",
   },

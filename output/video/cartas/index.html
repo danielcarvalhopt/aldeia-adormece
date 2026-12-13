@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cartas em jogo · A Aldeia Adormece</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f6edda;
+        --gold: #e7bb7f;
+        --blue: #8eb2c7;
+        --line: #25394b;
+        --serif: Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        width: min(1280px, 94%);
+        background:
+          radial-gradient(ellipse at 32% 5%, #182a3b, transparent 70%) no-repeat,
+          #08121e;
+        color: var(--ink);
+        font:
+          16px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        min-height: 100vh;
+      }
+      header,
+      footer,
+      .bar,
+      .collection,
+      .actions,
+      .track,
+      nav a,
+      .counter {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer,
+      .bar,
+      .collection {
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        height: 74px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 20px;
+      }
+      .brand {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 650;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .counter {
+        gap: 14px;
+        color: #c5d2dd;
+        font: 15px var(--serif);
+      }
+      .counter span {
+        color: var(--gold);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(285px, 25vw, 365px);
+        gap: clamp(20px, 3vw, 52px);
+        align-items: start;
+      }
+      section {
+        min-width: 0;
+      }
+      h1 {
+        font: 500 clamp(26px, 3vw, 40px)/1.12 var(--serif);
+        text-wrap: balance;
+      }
+      h2 {
+        font: 500 25px var(--serif);
+      }
+      .bar,
+      .collection {
+        min-height: 58px;
+        margin-bottom: 10px;
+      }
+      video {
+        background: #040b13;
+        display: block;
+        width: 100%;
+        aspect-ratio: 4/3;
+        max-height: 72vh;
+        border-radius: 12px;
+        border: 1px solid #344250;
+        box-shadow: 0 12px 32px #0003;
+      }
+      button,
+      select,
+      a {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button {
+        background: none;
+        text-align: left;
+        border: none;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      video:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: -2px;
+      }
+      a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+      .actions {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .actions button,
+      .actions a {
+        display: grid;
+        place-items: center;
+        min-height: 44px;
+        min-width: 44px;
+        border: 1px solid #385061;
+        border-radius: 50%;
+        font-size: 21px;
+        color: var(--gold);
+      }
+      .actions button:hover,
+      .actions a:hover,
+      .track:hover,
+      nav a:hover {
+        background: #23394a;
+      }
+      .actions a {
+        border: none;
+        margin-right: 5px;
+      }
+      .collection {
+        border-bottom: 1px solid var(--line);
+      }
+      .collection span {
+        font-size: 13px;
+        color: var(--blue);
+        font-variant-numeric: tabular-nums;
+      }
+      nav {
+        display: grid;
+        gap: 3px;
+        max-height: calc(72vh + 112px);
+        overflow-y: auto;
+        scrollbar-color: #466078 transparent;
+        scrollbar-width: thin;
+        padding-right: 4px;
+        overscroll-behavior: contain;
+      }
+      nav a {
+        gap: 16px;
+        padding: 8px 13px 8px 9px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        color: var(--ink);
+        font: 18px var(--serif);
+      }
+      nav a[aria-current] {
+        background: linear-gradient(100deg, #44372e, #24272c);
+        border-color: #806348;
+        color: var(--gold);
+      }
+      nav img {
+        display: block;
+        width: 40px;
+        height: 53px;
+        object-fit: contain;
+        filter: drop-shadow(0 3px 4px #0006);
+      }
+      nav time {
+        margin-left: auto;
+        color: #adc2d1;
+        font:
+          13px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      nav a[aria-current] time {
+        color: var(--gold);
+      }
+      #chapters {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        padding: 16px 0 6px;
+        scrollbar-width: thin;
+      }
+      .track {
+        font-size: 14px;
+        min-height: 55px;
+        flex: 1;
+        align-items: flex-start;
+        justify-content: flex-start;
+        flex-direction: column;
+        line-height: 1.2;
+        gap: 6px;
+        padding: 8px 10px;
+        border-top: 2px solid #385061;
+        border-radius: 0 0 5px 5px;
+        color: #d0dee8;
+      }
+      .track time {
+        font-size: 12px;
+        color: var(--blue);
+        font-variant-numeric: tabular-nums;
+      }
+      .track[aria-current] {
+        background: #eeb7760d;
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+      .track[aria-current] time {
+        color: var(--gold);
+      }
+      #note {
+        margin: 6px 0;
+        font-size: 16px;
+        color: #cfdae1;
+        min-height: 3em;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin: 24px 0;
+        padding: 16px 0;
+        color: #a6bbc9;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+      select {
+        display: none;
+      }
+      #error {
+        color: var(--gold);
+        padding: 10px;
+      }
+      #views {
+        display: none;
+      }
+      @media (max-width: 850px) {
+        main {
+          display: block;
+        }
+        aside {
+          display: none;
+        }
+        select {
+          display: block;
+          width: 100%;
+          min-height: 44px;
+          padding: 10px;
+          font-size: 16px;
+          margin-bottom: 10px;
+          border: 1px solid #385061;
+          border-radius: 7px;
+          background: #142332;
+          color: var(--gold);
+        }
+        header {
+          height: 58px;
+          margin-bottom: 12px;
+        }
+        .bar {
+          min-height: 46px;
+        }
+        #chapters {
+          padding-top: 12px;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+        }
+        .track {
+          font-size: 13px;
+          padding: 6px;
+          min-height: 44px;
+          overflow-wrap: anywhere;
+        }
+        video {
+          max-height: none;
+        }
+        #views {
+          display: flex;
+          gap: 2px;
+          padding: 3px;
+          margin-bottom: 10px;
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          background: #08121e;
+        }
+        #views button {
+          flex: 1;
+          text-align: center;
+          font-size: 14px;
+          min-height: 44px;
+          border-radius: 9px;
+          color: #b6cadd;
+        }
+        #views [aria-pressed="true"] {
+          background: #263b4e;
+          color: var(--gold);
+        }
+        /* Crop to one 460px column of the 1440 × 1080 master.
+           Both crops play the original file on its existing timeline. */
+        video[data-screen]:not([data-screen="both"]):not(:fullscreen) {
+          width: min(100%, max(210px, 34svh));
+          margin-inline: auto;
+          aspect-ratio: 460 / 1080;
+          object-fit: cover;
+          object-position: var(--focus, 50.4%) center;
+        }
+        video[data-screen="player"]:not(:fullscreen) {
+          --focus: 98.16%;
+        }
+      }
+      @media (max-width: 520px) {
+        .brand {
+          font-size: 11px;
+          letter-spacing: 0.09em;
+          gap: 6px;
+        }
+        .counter {
+          font-size: 13px;
+          gap: 5px;
+        }
+        .counter span,
+        .counter b {
+          display: none;
+        }
+        .bar {
+          gap: 5px;
+        }
+        .actions {
+          gap: 2px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        #note {
+          font-size: 15px;
+        }
+        footer {
+          margin-top: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 28 28"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M13 3A11 11 0 1 0 25 17 10 10 0 0 1 13 3Z" />
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M21 0Q21 7 28 7Q21 7 21 14Q21 7 14 7Q21 7 21 0Z"
+          /></svg
+        >A Aldeia Adormece
+      </div>
+      <div class="counter">
+        19 vídeos <span aria-hidden="true">✦</span><b id="total"></b>
+      </div>
+    </header>
+    <main>
+      <section>
+        <select id="choose" aria-label="Escolher uma carta"></select>
+        <div class="bar">
+          <h1 id="title"></h1>
+          <div class="actions">
+            <a
+              id="save"
+              download
+              aria-label="Guardar o vídeo"
+              title="Guardar o vídeo"
+              ><svg
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3V16M6 10l6 6 6-6M3 16v5h18v-5" /></svg
+            ></a>
+            <button id="back" aria-label="Carta anterior">←</button
+            ><button id="next" aria-label="Carta seguinte">→</button>
+          </div>
+        </div>
+        <div id="views" role="group" aria-label="Ampliar um ecrã">
+          <button data-view="both" aria-pressed="true">Ambos</button>
+          <button data-view="host" aria-pressed="false">Narrador</button>
+          <button data-view="player" aria-pressed="false">Jogador</button>
+        </div>
+        <video
+          id="film"
+          controls
+          playsinline
+          preload="auto"
+          aria-labelledby="title"
+        ></video>
+        <p id="error" hidden>
+          O navegador não conseguiu abrir o vídeo. Guarda o MP4 para o veres num
+          leitor local.
+        </p>
+        <div id="chapters" role="group" aria-label="Momentos do vídeo"></div>
+        <p id="note"></p>
+      </section>
+      <aside>
+        <div class="collection">
+          <h2>Cartas em jogo</h2>
+          <span id="position"></span>
+        </div>
+        <nav id="cards" aria-label="Escolher uma carta"></nav>
+      </aside>
+    </main>
+    <footer>
+      <span
+        >Adaptação digital independente · Coordenação e grafismo de André do
+        Estaminé · Música de João Neves</span
+      ><a href="../../../CREDITOS.md">Créditos completos ↗</a>
+    </footer>
+    <script>
+      const data = [
+ [
+  "raposa",
+  "Raposa",
+  18.83,
+  [
+   [
+    0.0,
+    "A chamada",
+    "A Raposa investiga três pessoas. Tiago escolhe apenas o lugar central."
+   ],
+   [
+    3.17,
+    "A escolha",
+    "O trio inclui Tiago, Marta e Duarte. Só contam vizinhos vivos."
+   ],
+   [
+    7.05,
+    "Confirmação",
+    "Tiago confirma o trio. Se não houver um Lobo, perde o faro."
+   ],
+   [
+    10.24,
+    "Ao amanhecer",
+    "O narrador recebe apenas a confirmação de entrega. A resposta continua fechada."
+   ],
+   [
+    13.02,
+    "O faro da Raposa",
+    "O trio contém pelo menos um Lobo. Tiago conserva o poder sem saber quem é."
+   ]
+  ]
+ ],
+ [
+  "medium",
+  "Médium",
+  15.12,
+  [
+   [
+    0.0,
+    "A segunda noite",
+    "Marta saiu na votação de ontem. Pode enviar uma única letra ao Médium."
+   ],
+   [
+    3.5,
+    "Uma só letra",
+    "Marta confirma a mensagem no seu telemóvel. O Médium ainda não a pode ler."
+   ],
+   [
+    6.5,
+    "Resposta entregue",
+    "Ao terminar a chamada, o narrador faz chegar a pista a Tiago."
+   ],
+   [
+    9.32,
+    "A pista",
+    "Tiago abre a carta. A letra pode orientar a discussão, mas não prova uma identidade."
+   ]
+  ]
+ ],
+ [
+  "javali",
+  "Javali",
+  12.48,
+  [
+   [
+    0.0,
+    "Na primeira noite",
+    "O narrador reconhece o lugar de Tiago. O faro depende dos vizinhos vivos."
+   ],
+   [
+    4.55,
+    "A caçada",
+    "Os Lobos escolhem não atacar esta noite."
+   ],
+   [
+    9.18,
+    "Ao amanhecer",
+    "Há pelo menos um Lobo junto ao Javali. A aldeia ouve o aviso sem conhecer o nome."
+   ]
+  ]
+ ],
+ [
+  "menina",
+  "Menina",
+  20.8,
+  [
+   [
+    0.0,
+    "Na primeira noite",
+    "A Menina pode espreitar quando os Lobos acordam. Se for vista, paga com a vida."
+   ],
+   [
+    4.55,
+    "A caçada",
+    "A alcateia chega a acordo e confirma Marta como vítima."
+   ],
+   [
+    9.48,
+    "Foi vista",
+    "O narrador regista que a Menina foi descoberta. A vítima muda."
+   ],
+   [
+    12.0,
+    "Ao amanhecer",
+    "Tiago morre no lugar de Marta. O motivo fica numa mensagem privada."
+   ],
+   [
+    14.87,
+    "Em segredo",
+    "Tiago consulta a consequência e volta a ocultá-la."
+   ]
+  ]
+ ],
+ [
+  "ratazana",
+  "Ratazana",
+  28.14,
+  [
+   [
+    0.0,
+    "A vítima",
+    "A alcateia escolheu Tiago. A Ratazana vai deixar um último efeito na mesa."
+   ],
+   [
+    7.43,
+    "O contágio",
+    "O primeiro Lobo à esquerda fica infetado. A sua identidade continua em segredo."
+   ],
+   [
+    13.32,
+    "O fim do dia",
+    "A aldeia abstém-se. O narrador precisa de confirmar o fecho sem votos."
+   ],
+   [
+    20.04,
+    "Na noite seguinte",
+    "O Lobo infetado já não participa na caçada. Só Leonor vota."
+   ],
+   [
+    24.72,
+    "Segundo amanhecer",
+    "O narrador anuncia o efeito da infeção. Duarte morreu durante a noite."
+   ]
+  ]
+ ],
+ [
+  "menino-selvagem",
+  "Menino Selvagem",
+  22.34,
+  [
+   [
+    0.0,
+    "O Modelo",
+    "Na primeira noite, Tiago escolhe uma pessoa cujo destino mudará o seu."
+   ],
+   [
+    2.31,
+    "Uma ligação",
+    "Enquanto jogar pela aldeia, Tiago não pode votar em Marta."
+   ],
+   [
+    6.17,
+    "Modelo escolhido",
+    "Se Marta morrer, Tiago passa a jogar pela alcateia."
+   ],
+   [
+    9.18,
+    "A caçada",
+    "A alcateia chega a acordo e confirma Marta como vítima."
+   ],
+   [
+    13.71,
+    "Ao amanhecer",
+    "A aldeia sabe que Marta morreu. Só Tiago recebe a mensagem sobre o seu Modelo."
+   ],
+   [
+    16.54,
+    "Mudança de lado",
+    "Tiago descobre que, na próxima caçada, vai acordar com os Lobos."
+   ]
+  ]
+ ],
+ [
+  "ladrao",
+  "Ladrão",
+  22.13,
+  [
+   [
+    0.0,
+    "A chamada",
+    "No turno preliminar, só o Ladrão pode consultar as duas reservas."
+   ],
+   [
+    3.18,
+    "Em privado",
+    "Tiago revela as duas reservas. Pode manter a carta ou escolher uma das duas."
+   ],
+   [
+    6.26,
+    "Uma nova carta",
+    "Tiago escolhe ficar com o Lobeco."
+   ],
+   [
+    10.27,
+    "Confirmação",
+    "Tiago confirma a troca. O narrador vê que vai trocar de carta, sem revelar qual."
+   ],
+   [
+    13.52,
+    "A caçada",
+    "O narrador chama a alcateia. Tiago já participa nesta caçada."
+   ],
+   [
+    16.29,
+    "Atrás do dorso",
+    "A mensagem privada confirma a carta do Lobeco."
+   ]
+  ]
+ ],
+ [
+  "careto",
+  "Careto",
+  19.73,
+  [
+   [
+    0.0,
+    "A chamada",
+    "O Careto pode trocar duas cartas uma vez. Pode incluir a sua."
+   ],
+   [
+    3.17,
+    "A escolha",
+    "Tiago escolhe trocar de carta com Duarte."
+   ],
+   [
+    8.09,
+    "Confirmação",
+    "A troca está confirmada. As novas identidades continuam tapadas."
+   ],
+   [
+    11.17,
+    "Ao amanhecer",
+    "O narrador pede a todos que confirmem a carta sem identificar quem trocou."
+   ],
+   [
+    13.93,
+    "Atrás do dorso",
+    "Tiago abre a mensagem e só então vê a nova carta."
+   ]
+  ]
+ ],
+ [
+  "herdeira",
+  "Herdeira",
+  18.96,
+  [
+   [
+    0.0,
+    "A chamada",
+    "A aldeia votou em Marta. A Herdeira decide antes da revelação da carta."
+   ],
+   [
+    3.19,
+    "A escolha",
+    "Tiago aceita herdar uma identidade que ainda não conhece."
+   ],
+   [
+    7.08,
+    "Confirmação",
+    "A decisão foi recebida. A carta permanece tapada até à resolução."
+   ],
+   [
+    10.31,
+    "O desfecho",
+    "A Herdeira pode consultar a nova carta em privado."
+   ],
+   [
+    13.14,
+    "Atrás do dorso",
+    "Tiago abre a mensagem e só então vê a nova carta."
+   ]
+  ]
+ ],
+ [
+  "lobeco",
+  "Lobeco",
+  14.46,
+  [
+   [
+    0.0,
+    "Dois Lobos",
+    "Tiago e Marta participam na caçada. Cada um pode ver o voto do outro."
+   ],
+   [
+    5.63,
+    "Todos de acordo",
+    "Tiago e Marta votaram em Duarte. Agora, cada um tem de confirmar."
+   ],
+   [
+    8.87,
+    "Decisão fechada",
+    "Depois das duas confirmações, o alvo fica bloqueado e o narrador pode avançar."
+   ],
+   [
+    11.54,
+    "A aldeia acorda",
+    "A aldeia conhece a vítima. Os votos dos Lobos permanecem em segredo."
+   ]
+  ]
+ ],
+ [
+  "lobo-alfa",
+  "Lobo Alfa",
+  13.53,
+  [
+   [
+    0.0,
+    "A chamada",
+    "A alcateia escolheu Marta. Tiago pode poupar a vítima e convertê-la em Lobo."
+   ],
+   [
+    3.17,
+    "A escolha",
+    "A maldição só pode ser usada uma vez na partida."
+   ],
+   [
+    7.02,
+    "Confirmação",
+    "Tiago confirma. Marta só recebe a mensagem quando o narrador avançar."
+   ],
+   [
+    10.09,
+    "Ao amanhecer",
+    "Marta sobrevive. A conversão é privada e o guião não revela a mudança."
+   ]
+  ]
+ ],
+ [
+  "lobo-judas",
+  "Lobo Judas",
+  13.4,
+  [
+   [
+    0.0,
+    "A chamada",
+    "Tiago quer ser o último sobrevivente e pode trair a própria alcateia."
+   ],
+   [
+    3.16,
+    "A escolha",
+    "O único alvo possível é o outro Lobo, Marta."
+   ],
+   [
+    7.02,
+    "Confirmação",
+    "O Lobo Judas confirma a traição. Só o narrador vê a escolha."
+   ],
+   [
+    10.09,
+    "Ao amanhecer",
+    "A aldeia sabe que Marta morreu. O guião não identifica o responsável."
+   ]
+  ]
+ ],
+ [
+  "lobo-vermelho",
+  "Lobo Vermelho",
+  13.39,
+  [
+   [
+    0.0,
+    "A chamada",
+    "A alcateia escolheu Marta. Enquanto nenhum Lobo morrer, há uma segunda caçada."
+   ],
+   [
+    3.17,
+    "A escolha",
+    "Marta já foi escolhida pela alcateia. Tiago escolhe Bruno como segunda vítima."
+   ],
+   [
+    7.01,
+    "Confirmação",
+    "A escolha de Bruno fica fechada. O resto da aldeia continua a dormir."
+   ],
+   [
+    10.07,
+    "Ao amanhecer",
+    "O narrador anuncia as duas vítimas da noite. Os atacantes ficam em segredo."
+   ]
+  ]
+ ],
+ [
+  "policia",
+  "Polícia",
+  22.89,
+  [
+   [
+    0.0,
+    "A chamada",
+    "O Polícia tem dois poderes independentes. Pode usar cada um uma vez."
+   ],
+   [
+    3.17,
+    "A escolha",
+    "Marta ficará sem falar nem votar no dia seguinte."
+   ],
+   [
+    7.05,
+    "Confirmação",
+    "A prisão está confirmada. O narrador mantém o Polícia acordado."
+   ],
+   [
+    10.35,
+    "Imunidade",
+    "O segundo poder protege uma pessoa da votação, sem a impedir de votar."
+   ],
+   [
+    12.58,
+    "A segunda escolha",
+    "Tiago decide proteger Duarte."
+   ],
+   [
+    16.46,
+    "Proteção confirmada",
+    "Ambos os poderes foram usados. Só o narrador vê as escolhas antes do dia."
+   ],
+   [
+    19.56,
+    "Ao amanhecer",
+    "Ao amanhecer, a aldeia ouve quem não vota e quem não pode receber votos."
+   ]
+  ]
+ ],
+ [
+  "inquisidor",
+  "Inquisidor",
+  14.47,
+  [
+   [
+    0.0,
+    "A chamada",
+    "Há dois Lobos nesta partida. Para salvar a aldeia, Tiago tem de encontrar ambos."
+   ],
+   [
+    3.18,
+    "A escolha",
+    "Tiago revê os dois suspeitos. Se falhar, morre."
+   ],
+   [
+    8.08,
+    "Confirmação",
+    "A acusação fica fechada. O narrador termina a chamada."
+   ],
+   [
+    11.15,
+    "O desfecho",
+    "Tiago acertou nos dois Lobos. A aldeia vence de imediato."
+   ]
+  ]
+ ],
+ [
+  "cacador",
+  "Caçador",
+  15.81,
+  [
+   [
+    0.0,
+    "A última escolha",
+    "A alcateia escolheu Tiago. Antes de sair, o Caçador ainda tem uma decisão."
+   ],
+   [
+    2.39,
+    "A chamada",
+    "O Caçador escolhe imediatamente quem leva consigo."
+   ],
+   [
+    5.56,
+    "A escolha",
+    "Tiago escolhe Duarte. Não há discussão nem defesa."
+   ],
+   [
+    9.4,
+    "Confirmação",
+    "O selo confirma a escolha. O narrador já pode anunciar o resultado."
+   ],
+   [
+    12.49,
+    "Ao amanhecer",
+    "O narrador anuncia as duas mortes e a consequência do último disparo."
+   ]
+  ]
+ ],
+ [
+  "aldeao",
+  "Aldeão",
+  11.77,
+  [
+   [
+    0.0,
+    "A primeira votação",
+    "Sete pessoas já votaram. Tiago ainda pode influenciar o resultado."
+   ],
+   [
+    5.1,
+    "Mudar de ideias",
+    "Tiago muda a suspeita de Marta para Duarte. Só a confirmação substitui o voto."
+   ],
+   [
+    7.91,
+    "O veredicto",
+    "O narrador fecha os votos. A aldeia elimina Duarte."
+   ]
+  ]
+ ],
+ [
+  "bebado",
+  "Bêbado",
+  8.89,
+  [
+   [
+    0.0,
+    "A primeira votação",
+    "Se for o mais votado no primeiro dia, o Bêbado vence sozinho."
+   ],
+   [
+    5.06,
+    "O veredicto",
+    "A aldeia escolheu Tiago. Ao eliminá-lo, deu-lhe a vitória."
+   ]
+  ]
+ ],
+ [
+  "insignia",
+  "Insígnia",
+  13.52,
+  [
+   [
+    0.0,
+    "A sucessão",
+    "Tiago foi eliminado. Antes de sair, escolhe quem vai receber a Insígnia."
+   ],
+   [
+    3.16,
+    "A escolha",
+    "Marta terá voto duplo e será responsável pelos desempates."
+   ],
+   [
+    7.02,
+    "Confirmação",
+    "A sucessão fica decidida. O narrador termina o anúncio."
+   ],
+   [
+    10.14,
+    "O desfecho",
+    "A Insígnia passa publicamente de Tiago para Marta."
+   ]
+  ]
+ ]
+];
+      const $ = (id) => document.getElementById(id);
+      const film = $("film"),
+        picker = $("choose"),
+        list = $("cards"),
+        chapters = $("chapters");
+      let current = -1,
+        step = -1;
+      function clock(s) {
+        return (
+          Math.floor(s / 60) + "∶" + String(Math.floor(s % 60)).padStart(2, "0")
+        );
+      }
+      $("total").textContent = clock(
+        Math.round(data.reduce((sum, c) => sum + c[2], 0)),
+      );
+      data.forEach(([key, name, duration], i) => {
+        const link = document.createElement("a");
+        link.href = "#" + key;
+        const img = new Image();
+        img.src = "../../../public/assets/" + key + ".webp";
+        img.alt = "";
+        const time = document.createElement("time");
+        time.textContent = clock(Math.round(duration));
+        link.append(img, document.createTextNode(name), time);
+        list.append(link);
+        picker.add(
+          new Option(i + 1 + " / " + data.length + "  ·  " + name, key),
+        );
+      });
+      function progress(t) {
+        const moments = data[current][3];
+        let idx = 0;
+        while (idx + 1 < moments.length && moments[idx + 1][0] <= t) idx++;
+        if (step === idx) return;
+        step = idx;
+        for (const b of chapters.children) b.removeAttribute("aria-current");
+        chapters.children[idx].setAttribute("aria-current", "step");
+        $("note").textContent = moments[idx][2];
+      }
+      function show() {
+        const idx = Math.max(
+          0,
+          data.findIndex((c) => c[0] === location.hash.slice(1)),
+        );
+        if (idx === current) return;
+        const resume = !film.paused && !film.ended;
+        current = idx;
+        step = -1;
+        const [key, name, , moments] = data[idx];
+        $("title").textContent = name;
+        document.title = name + " · A Aldeia Adormece";
+        $("position").textContent =
+          String(idx + 1).padStart(2, "0") + " / " + data.length;
+        picker.value = key;
+        for (const link of list.children) link.removeAttribute("aria-current");
+        const active = list.children[idx];
+        active.setAttribute("aria-current", "page");
+        const b = active.getBoundingClientRect(),
+          l = list.getBoundingClientRect();
+        if (b.top < l.top || b.bottom > l.bottom)
+          list.scrollTop += b.top - l.top - (l.height - b.height) / 2;
+        $("error").hidden = true;
+        $("save").href = film.src = key + ".mp4";
+        chapters.replaceChildren();
+        moments.forEach(([t, caption]) => {
+          const btn = document.createElement("button");
+          btn.className = "track";
+          const time = document.createElement("time");
+          time.textContent = clock(t);
+          btn.append(time, document.createTextNode(caption));
+          btn.onclick = () => {
+            film.currentTime = t;
+            progress(t);
+            film.play().catch(() => {});
+            // After scrolling down to the chapters, the enlarged mobile
+            // screen may be outside the viewport.
+            const rect = film.getBoundingClientRect();
+            if (rect.top < 0 || rect.bottom > innerHeight)
+              film.scrollIntoView({ block: "nearest" });
+          };
+          chapters.append(btn);
+        });
+        progress(0);
+        if (resume) film.play().catch(() => {});
+      }
+      film.ontimeupdate = () => progress(film.currentTime);
+      film.onerror = () => {
+        $("error").hidden = false;
+      };
+      $("next").onclick = () =>
+        (location.hash = data[(current + 1) % data.length][0]);
+      $("back").onclick = () =>
+        (location.hash = data[(current + data.length - 1) % data.length][0]);
+      picker.onchange = () => (location.hash = picker.value);
+      for (const button of $("views").children) {
+        button.onclick = () => {
+          film.dataset.screen = button.dataset.view;
+          for (const other of $("views").children)
+            other.setAttribute("aria-pressed", String(other === button));
+          if (film.getBoundingClientRect().bottom > innerHeight)
+            $("views").scrollIntoView({ block: "start" });
+        };
+      }
+      window.onhashchange = show;
+      show();
+    </script>
+  </body>
+</html>

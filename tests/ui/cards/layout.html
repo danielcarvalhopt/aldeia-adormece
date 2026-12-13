@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-PT">
+  <meta charset="utf-8" />
+  <title>A Aldeia Adormece — Cartas em jogo</title>
+  <style>
+    @font-face {
+      font-family: Fraunces;
+      src: url(../../../node_modules/@fontsource/fraunces/files/fraunces-latin-500-normal.woff2);
+    }
+    @font-face {
+      font-family: DM;
+      src: url(../../../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2);
+    }
+    @font-face {
+      font-family: DM;
+      src: url(../../../node_modules/@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2);
+      font-weight: bold;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #f8eedc;
+      font: 26px DM;
+    }
+    main {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 16% 34%, var(--sky) 0%, transparent 34%),
+        radial-gradient(ellipse at 74% 8%, var(--sky), transparent 59%),
+        linear-gradient(125deg, #0f1b30, #070f1c);
+    }
+    section {
+      position: absolute;
+      top: 44px;
+      left: 48px;
+      width: 406px;
+      height: 992px;
+    }
+    .brand {
+      font: bold 18px DM;
+      letter-spacing: 3.5px;
+      color: #ebc486;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 {
+      font: 68px/1.05 Fraunces;
+      letter-spacing: -0.04em;
+      margin: 19px 0;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .cover {
+      position: absolute;
+      top: 159px;
+      left: 0;
+      width: 400px;
+      height: 345px;
+      display: grid;
+      place-items: center;
+    }
+    .cover:before,
+    .cover:after {
+      content: "";
+      position: absolute;
+      border-radius: 100%;
+      width: 310px;
+      height: 310px;
+      border: 1px solid #eac17d68;
+    }
+    .cover:after {
+      width: 333px;
+      height: 333px;
+      border: 1px dashed #eac17d4d;
+    }
+    .cover img {
+      position: relative;
+      z-index: 2;
+      width: 188px;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px #020e19ab;
+      transform: rotate(-8deg);
+    }
+    .spark {
+      position: absolute;
+      color: #e2b87b;
+      left: 18px;
+      top: 155px;
+    }
+    .spark:last-child {
+      left: auto;
+      right: 18px;
+    }
+    .progress {
+      position: absolute;
+      top: 549px;
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .progress i {
+      height: 4px;
+      flex: auto;
+      background: #7392a450;
+      border-radius: 3px;
+    }
+    .progress i.done {
+      background: var(--tone);
+    }
+    .num {
+      font: bold 18px DM;
+      letter-spacing: 2px;
+      color: var(--tone);
+      margin-bottom: 15px;
+    }
+    .description {
+      position: absolute;
+      top: 582px;
+      left: 0;
+      width: 100%;
+      overflow-wrap: anywhere;
+    }
+    h2 {
+      font: 43px/1.08 Fraunces;
+      letter-spacing: -0.035em;
+      margin: 0 0 18px;
+      text-wrap: balance;
+    }
+    p {
+      font-size: 26px;
+      line-height: 1.39;
+      color: #dfebf1;
+      margin: 0;
+      text-wrap: pretty;
+    }
+    .credits {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      border-top: 1px solid #405461;
+      padding-top: 20px;
+      font: 17px/1.6 DM;
+      color: #a6becb;
+    }
+    .credits b {
+      font-weight: 400;
+      color: #dce1dc;
+    }
+    .window {
+      position: absolute;
+      top: 94px;
+      width: 428px;
+      height: 926px;
+      box-shadow:
+        0 0 0 3px #162432,
+        0 0 0 4px #a887595c,
+        0 8px 36px #0006;
+      border-radius: 18px;
+    }
+    .tag {
+      position: absolute;
+      bottom: calc(100% + 24px);
+      width: 100%;
+      text-align: center;
+      letter-spacing: -0.025em;
+      font: 32px/1.25 Fraunces;
+      white-space: nowrap;
+    }
+    .tag span {
+      color: #ebc486;
+      font: 0.78em DM;
+      letter-spacing: 0;
+    }
+    #hit {
+      display: none;
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      left: 11px;
+      top: 11px;
+      border-radius: 50%;
+      border: 2px solid #ffefcdd9;
+      background: #f8c67930;
+      box-shadow:
+        0 0 0 5px #f4c77833,
+        0 0 9px #23190945;
+    }
+    .foot {
+      position: absolute;
+      bottom: 13px;
+      font-size: 16px;
+      left: 510px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 428px;
+      color: #a4bfcd;
+    }
+    .foot i {
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid #ffefcdd9;
+      background: #f8c67930;
+      border-radius: 50%;
+    }
+  </style>
+  <body>
+    <main>
+      <section>
+        <div class="brand">
+          <svg width="33" height="33" viewBox="0 0 32 32">
+            <path
+              d="M25 21A12 12 0 1 1 12 5A11 11 0 0 0 25 21Z"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+            />
+            <path
+              d="M22 1Q22 9 30 9Q22 9 22 17Q22 9 14 9Q22 9 22 1"
+              fill="currentColor"
+            /></svg
+          >A Aldeia Adormece
+        </div>
+        <h1></h1>
+        <div class="cover">
+          <span class="spark">✦</span><img alt="" /><span class="spark">✦</span>
+        </div>
+        <div class="progress"></div>
+        <div class="description">
+          <div class="num"></div>
+          <h2></h2>
+          <p></p>
+        </div>
+        <div class="credits">
+          Coordenação e grafismo · <b>André do Estaminé</b><br />Banda sonora ·
+          <b>João Neves</b>
+        </div>
+      </section>
+      <div class="window" style="left: 510px">
+        <div class="tag">Narrador</div>
+      </div>
+      <div class="window" style="left: 978px">
+        <div class="tag" id="actor"></div>
+      </div>
+      <div class="foot"><i></i> Toque no ecrã</div>
+      <div class="foot" style="left: 978px">Dois ecrãs da mesma partida</div>
+    </main>
+    <div id="hit"></div>
+    <script>
+      const $ = (q) => document.querySelector(q);
+      let path = "M0 0 H1440 V1080 H0Z";
+      for (let x of [510, 978])
+        path +=
+          " M" +
+          (x + 18) +
+          " 94h392q18 0 18 18v890q0 18 -18 18h-392q-18 0 -18 -18v-890q0 -18 18 -18Z";
+      $("main").style.clipPath = 'path(evenodd, "' + path + '")';
+      const themes = {
+        wolves: ["#602836", "#ffb79b"],
+        forest: ["#164339", "#93e8c4"],
+        spirits: ["#402e60", "#dec0ff"],
+        ember: ["#5b3324", "#f8c687"],
+        ice: ["#184163", "#a1d9ff"],
+        gold: ["#584127", "#f9d487"],
+        rose: ["#5e3046", "#ffb8cb"],
+      };
+      const byRole = {
+        lobeco: "wolves",
+        "lobo-judas": "wolves",
+        "lobo-alfa": "gold",
+        "lobo-vermelho": "wolves",
+        "menino-selvagem": "forest",
+        menina: "rose",
+        javali: "forest",
+        cacador: "ember",
+        ladrao: "ice",
+        medium: "spirits",
+        herdeira: "rose",
+        policia: "ice",
+        careto: "ember",
+        ratazana: "forest",
+        inquisidor: "gold",
+        raposa: "ember",
+        bebado: "rose",
+        aldeao: "ice",
+        insignia: "gold",
+      };
+      async function setup({ id, role, people, shots }) {
+        const [sky, tone] = themes[byRole[id] || "ice"];
+        $("main").style.setProperty("--tone", tone);
+        $("main").style.setProperty("--sky", sky);
+        $("h1").textContent = role;
+        const player = document.createElement("span");
+        player.textContent = " · " + people[1];
+        $("#actor").replaceChildren(role, player);
+        $(".progress").replaceChildren(
+          ...shots.map(() => document.createElement("i")),
+        );
+        $("img").src = "../../../public/assets/" + id + ".webp";
+        await Promise.all([document.fonts.ready, $("img").decode()]);
+        const h = $("h1"),
+          a = $("#actor");
+        h.style.fontSize =
+          Math.min(
+            68,
+            Math.floor((68 * 403) / h.getBoundingClientRect().width),
+          ) + "px";
+        if (a.scrollWidth > 425)
+          a.style.fontSize = Math.floor((32 * 425) / a.scrollWidth) + "px";
+        if (a.scrollWidth > 430 || h.clientWidth > 407)
+          throw Error("A legenda ou o nome excede a coluna");
+      }
+      function slide({ n, max, head, copy }) {
+        $(".num").textContent =
+          "MOMENTO " +
+          String(n + 1).padStart(2, "0") +
+          " DE " +
+          String(max).padStart(2, "0");
+        [...$(".progress").children].forEach((el, i) =>
+          el.classList.toggle("done", i <= n),
+        );
+        $("h2").textContent = head;
+        $("p").textContent = copy;
+        const space = () =>
+          $(".credits").getBoundingClientRect().top -
+          $(".description").getBoundingClientRect().bottom;
+        for (let reduce = 0; reduce <= 7; reduce++) {
+          $("h2").style.fontSize = 43 - 1.6 * reduce + "px";
+          $("p").style.fontSize = 26 - reduce + "px";
+          if (space() >= 16) return;
+        }
+        throw Error("Legenda demasiado longa: " + head);
+      }
+    </script>
+  </body>
+</html>

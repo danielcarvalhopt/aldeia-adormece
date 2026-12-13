@@ -1,0 +1,521 @@
+/* Cupido e Apaixonados */
+.guided-call,
+.bond-action {
+  --thread: #edc58b;
+  --rose: #eea396;
+  --ack: #b4e1c4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bond-action .bond-label,
+.guided-call .bond-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--thread);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.bond-action h2 {
+  font-size: 26px;
+  margin: 8px 0;
+}
+.bond-action > p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #c0d0da;
+}
+.bond-action .pack-targets {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+.bond-action .pack-targets button {
+  min-width: 0;
+  scroll-margin-bottom: 136px;
+  gap: 4px;
+  padding: 10px;
+}
+.bond-action .pack-targets button span {
+  min-width: 0;
+}
+.bond-action .pack-targets button:disabled {
+  opacity: 0.55;
+}
+.bond-action .pack-targets button i {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid #ffffff3b;
+  display: grid;
+  place-items: center;
+  font:
+    600 11px/1 "DM Sans",
+    sans-serif;
+  color: var(--panel);
+}
+.bond-action .pack-targets i:before {
+  content: attr(data-order);
+}
+.bond-action .pack-targets button.selected i {
+  background: var(--thread);
+}
+.cupid-draft {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--panel);
+  padding-block: 8px 5px;
+}
+.cupid-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  position: relative;
+  margin-bottom: 8px;
+}
+.cupid-slots > * {
+  text-align: center;
+  padding: 5px 8px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px dashed #ffffff30;
+  border-radius: 6px;
+  color: #aabdc8;
+  font-size: 13px;
+}
+.cupid-slots button {
+  color: var(--thread);
+  border: 1px solid #dfb47665;
+  background: #d3956c14;
+  justify-content: space-between;
+}
+.cupid-slots button span {
+  min-width: 0;
+}
+.cupid-draft .primary {
+  min-height: 46px;
+}
+.bond-action .bond-result {
+  display: flex;
+  gap: 0;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 22px 14px;
+  margin: 0;
+  width: 100%;
+  border: 1px solid #d5ab6959;
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 50% 32%, #452d3861, transparent 58%), #112532;
+  animation: none;
+}
+.bond-action .bond-result p {
+  text-wrap: balance;
+  line-height: 1.5;
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #c2d2db;
+}
+.bond-action .bond-result h2,
+.bond-result .lover-reveal strong {
+  font: 500 27px/1.18 var(--display);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.bond-result .lover-reveal {
+  font-size: 14px;
+  color: #d5bfac;
+  max-width: 100%;
+}
+.bond-result .lover-reveal strong {
+  display: block;
+  margin: 4px 0 8px;
+  color: #ffe0ae;
+}
+.bond-result .text-button {
+  margin-top: 8px;
+  min-height: 44px;
+}
+.bond-result .primary {
+  margin-top: 20px;
+  height: auto;
+  padding: 12px;
+}
+.bond-result .primary span {
+  min-width: 0;
+}
+.bond-result .confirm-target {
+  font-weight: 500;
+  font-size: 12px;
+}
+.bond-wait {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ack);
+  font-size: 13px;
+  margin: 20px 0 0;
+}
+.cupid-pair {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  color: var(--thread);
+}
+.cupid-thread {
+  --emblem: min(124px, 42%);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.cupid-thread svg {
+  grid-area: 1/1;
+  width: var(--emblem);
+  overflow: visible;
+}
+.cupid-thread::before,
+.cupid-thread::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: calc(50% - var(--emblem) * 0.38);
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, currentColor 70%);
+  left: 0;
+  transform-origin: left;
+}
+.cupid-thread::after {
+  left: auto;
+  right: 0;
+  background: linear-gradient(-90deg, transparent 0%, currentColor 70%);
+  transform-origin: right;
+}
+.heart-wings path {
+  fill: transparent;
+  transform-origin: 62px 70px;
+  transition:
+    transform 340ms var(--motion-ease),
+    fill 260ms ease;
+}
+.heart-wings path:first-child {
+  transform: translateX(-4px) rotate(-8deg);
+}
+.heart-wings path:last-child {
+  transform: translateX(4px) rotate(8deg);
+}
+.heart-sparks {
+  opacity: 0;
+}
+.bound .heart-wings path {
+  transform: none;
+  fill: #ba5e5d;
+}
+.bound .heart-sparks {
+  opacity: 1;
+}
+.bound .cupid-thread svg {
+  filter: drop-shadow(0 0 9px #fd956343);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawing .cupid-thread::before,
+  .drawing .cupid-thread::after {
+    animation: draw-thread 260ms ease-out;
+  }
+  .tying .cupid-thread svg {
+    animation: bond-seal 380ms ease-out;
+  }
+  .tying .heart-sparks {
+    animation: bond-glint 460ms ease-out;
+  }
+  .lover-reveal strong {
+    animation: bond-name 300ms ease-out;
+  }
+  .bond-action .pack-targets button.selected i {
+    animation: seal-in 180ms ease-out;
+  }
+}
+@keyframes draw-thread {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes bond-seal {
+  0% {
+    transform: scale(0.88);
+  }
+  60% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes bond-glint {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+    transform-origin: center;
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.12);
+    transform-origin: center;
+  }
+}
+@keyframes bond-name {
+  from {
+    opacity: 0.3;
+    transform: translateY(4px);
+  }
+}
+/* Progress stays beside the script even when the narrator scrolls. */
+.bond-progress {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #182e3f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  min-height: 64px;
+  gap: 8px;
+  border: 1px solid #d4ae7359;
+  box-shadow:
+    0 -10px var(--panel),
+    0 6px var(--panel);
+  border-radius: 9px;
+  overflow: hidden;
+  color: var(--thread);
+}
+.bond-progress [role="status"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.bond-progress strong {
+  display: block;
+}
+.bond-progress strong + span {
+  font-size: 12px;
+  color: #ccdae2;
+}
+.bond-counter {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #d7b7837a;
+  font-weight: 600;
+  background: #112332;
+  font-variant-numeric: tabular-nums;
+}
+.bond-progress.ready {
+  color: var(--ack);
+  background: #193635;
+}
+.bond-progress.ready .bond-counter {
+  border-color: currentColor;
+}
+.bond-progress > i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 320ms var(--motion-ease);
+}
+.bond-progress button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 48px;
+  font-size: 12px;
+  flex: none;
+}
+.guided-call .narrator-script {
+  margin: 10px 0;
+}
+.guided-call #bond-close,
+.guided-call #bond-monitor,
+.guided-call details summary {
+  scroll-margin-top: 82px;
+}
+.guided-call .script-close {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #ffffff06;
+  border: none;
+  transition: background-color 250ms;
+}
+.guided-call .script-close.ready {
+  background: #9cd8b91c;
+}
+.guided-call .script-close.ready > span {
+  color: var(--ack);
+  font-weight: 600;
+}
+.guided-call .script-close blockquote {
+  margin: 4px 0 0;
+  color: #b6c3cc;
+  transition: color 250ms;
+}
+.guided-call .script-close.ready blockquote {
+  color: var(--ink);
+}
+.guided-call .script-next {
+  margin-top: 7px;
+  padding-top: 7px;
+}
+.guided-call .step-footer {
+  margin: 10px 0 0;
+  padding: 0;
+  border: none;
+  justify-content: flex-end;
+}
+.guided-call .step-footer button:disabled {
+  opacity: 1;
+  color: #bfd0db;
+  background: #243847;
+  box-shadow: none;
+}
+.bond-record {
+  padding: 8px 12px;
+  background: #142535;
+  border-radius: 8px;
+}
+.bond-record .bond-label {
+  margin-bottom: 3px;
+}
+.bond-record p {
+  color: #b4c6cf;
+  font-size: 12px;
+}
+.bond-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 35px;
+  gap: 8px;
+  font-size: 14px;
+  padding: 4px 0;
+}
+.bond-person small {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  font-size: 12px;
+  flex: none;
+  color: #b8c5cb;
+}
+.bond-person + .bond-person {
+  border-top: 1px solid var(--line);
+}
+.bond-person.acknowledged small {
+  color: var(--ack);
+}
+.host-pair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--thread);
+  font-size: 15px;
+}
+.host-pair .cupid-pair {
+  width: 80px;
+  flex: none;
+  margin: 0;
+}
+.host-pair .cupid-thread {
+  --emblem: 54px;
+}
+@media (max-width: 700px) {
+  .guided-call.panel,
+  .player-events.panel:has(> .bond-action) {
+    padding: 12px;
+  }
+  .guided-call .narrator-script {
+    padding: 10px 12px;
+  }
+  .guided-call .narrator-script > blockquote {
+    margin: 6px 0;
+  }
+  .guided-call .narrator-script blockquote {
+    font-size: 16px;
+    line-height: 1.38;
+  }
+  .guided-call .narrator-script .script-intro {
+    font-size: 14px;
+    padding-bottom: 7px;
+  }
+  .bond-progress {
+    top: -10px;
+  }
+  .cupid-draft {
+    bottom: -28px;
+  }
+}
+@media (max-width: 370px), (max-height: 680px) {
+  .bond-result .cupid-pair {
+    margin: 6px 0;
+  }
+  .bond-result .cupid-thread {
+    --emblem: 76px;
+  }
+  .bond-action .bond-result {
+    padding: 10px;
+  }
+  .bond-action .bond-result h2,
+  .bond-result .lover-reveal strong {
+    font-size: 21px;
+  }
+  .bond-action .bond-result p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .bond-result .primary {
+    margin-top: 10px;
+    padding: 8px;
+  }
+  .bond-result .text-button {
+    margin-top: 0;
+    font-size: 12px;
+  }
+  .bond-progress [role="status"] {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .bond-progress strong + span {
+    font-size: 11px;
+  }
+  .bond-progress button {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .guided-call.panel,
+  .player-events.panel:has(> .bond-action) {
+    padding: 9px;
+  }
+}
+@media (max-height: 510px) {
+  .cupid-draft,
+  .bond-progress {
+    position: static;
+  }
+}

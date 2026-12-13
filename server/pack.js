@@ -9,18 +9,24 @@ const emptyBallot = (g) => ({
   version: 0,
   votes: {},
   confirmations: [],
+  revokedCount: 0,
   locked: false,
   target: null,
 });
 export const resetPack = (g) => {
   g.pack = emptyBallot(g);
 };
+function consensusTarget(voters, votes) {
+  const first = votes[voters[0].id];
+  return first && voters.every((p) => votes[p.id] === first) ? first : null;
+}
 export function packState(g) {
   const ballot = g.pack?.round === g.round ? g.pack : emptyBallot(g);
   const voters = packVoters(g);
   if (!voters.length)
     return {
       ...ballot,
+      revokedCount: 0,
       locked: true,
       target: "none",
       consensus: false,
@@ -29,14 +35,10 @@ export function packState(g) {
       targets: [],
       empty: true,
     };
-  const allVoted = voters.length > 0 && voters.every((p) => ballot.votes[p.id]);
-  const target =
-    allVoted &&
-    voters.every((p) => ballot.votes[p.id] === ballot.votes[voters[0].id])
-      ? ballot.votes[voters[0].id]
-      : null;
+  const target = consensusTarget(voters, ballot.votes);
   return {
     ...ballot,
+    revokedCount: ballot.revokedCount ?? 0,
     consensus: !!target,
     consensusTarget: target,
     voters: voters.map((p) => ({
@@ -67,6 +69,11 @@ export function packAction(g, playerId, kind, data = {}) {
       ), "A alcateia só pode escolher um jogador vivo que não seja Lobo.");
     if (g.pack.votes[playerId] !== data.target) {
       g.pack.votes[playerId] = data.target;
+      // Keep the reason for the reset across further split votes and reconnects.
+      if (g.pack.confirmations.length)
+        g.pack.revokedCount = g.pack.confirmations.length;
+      else if (consensusTarget(state.voters, g.pack.votes))
+        g.pack.revokedCount = 0;
       g.pack.confirmations = [];
       g.pack.version++;
     }

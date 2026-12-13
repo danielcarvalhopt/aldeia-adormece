@@ -1,0 +1,526 @@
+/* The glass and the two liquid surfaces have independent transforms. */
+.cura {
+  --shine: #9ffce0;
+  --brew: #28cd9c;
+  --deep: #087965;
+  --aura: #2acfa536;
+}
+.veneno {
+  --shine: #dfc0ff;
+  --brew: #b380ff;
+  --deep: #5e32b6;
+  --aura: #a965ff38;
+}
+.potions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+.potion {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  flex: 1 1 50%;
+  min-width: 0;
+  position: relative;
+  max-width: 192px;
+}
+.potion span {
+  color: #b9c9d3;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+.potion.active span {
+  color: var(--shine);
+  font-weight: 600;
+}
+.elixir {
+  width: 100%;
+  max-width: 174px;
+  display: block;
+  overflow: visible;
+  background: radial-gradient(closest-side, var(--aura), transparent);
+}
+.elixir:not(.current) {
+  opacity: 0.72;
+}
+.elixir.poured:not(.animating) {
+  background: none;
+}
+.vial-turn,
+.vial-level {
+  transform-origin: 80px 85px;
+  transform-box: view-box;
+}
+.poured .vial-liquid {
+  transform: translateY(88px);
+}
+.vial-mist {
+  opacity: 0.66;
+}
+.vial-stream {
+  opacity: 0;
+  stroke-dasharray: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .current:not(.poured, .sealed) .vial-wave {
+    animation: slosh 3.5s ease-in-out infinite alternate;
+  }
+  .current:not(.poured, .sealed) .vial-bubble {
+    animation: rise 2.45s ease-out infinite;
+  }
+  .current .vial-bubble:nth-child(2) {
+    animation-delay: -0.95s;
+  }
+  .current .vial-bubble:nth-child(3) {
+    animation-delay: -1.85s;
+  }
+  .vial-mist {
+    animation: waft 2.8s ease-in-out infinite;
+  }
+  .poured.animating .vial-turn {
+    animation: tip 1100ms ease-in-out both;
+  }
+  .poured.animating .vial-level {
+    animation: level 1100ms ease-in-out both;
+  }
+  .poured.animating .vial-liquid {
+    animation: drain 1100ms ease-in-out both;
+  }
+  .vial-stream {
+    animation: stream 1100ms linear both;
+  }
+  .sealed.animating .vial-cork {
+    animation: stopper 640ms ease-in-out both;
+  }
+  .sealed.animating .vial-wave {
+    animation: ripple 420ms ease-out 310ms both;
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.84;
+  }
+  88%,
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+}
+@keyframes slosh {
+  from {
+    transform: translateX(-11px);
+  }
+  to {
+    transform: translateX(33px);
+  }
+}
+@keyframes waft {
+  0% {
+    transform: translate(1px, 4px);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(-5px, -6px);
+    opacity: 0;
+  }
+}
+@keyframes tip {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: translateY(-7px) rotate(-8deg);
+  }
+  43%,
+  70% {
+    transform: translateY(-10px) rotate(128deg);
+  }
+  92% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes level {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: rotate(8deg);
+  }
+  43%,
+  70% {
+    transform: rotate(-128deg);
+  }
+  92% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes drain {
+  0%,
+  28% {
+    transform: none;
+  }
+  41% {
+    transform: translateY(13px);
+  }
+  68%,
+  100% {
+    transform: translateY(60px);
+  }
+}
+@keyframes stream {
+  0%,
+  41% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  43% {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+  53%,
+  58% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  68%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes stopper {
+  0% {
+    opacity: 0;
+    transform: translate(-7px, -24px) rotate(-6deg);
+  }
+  33% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(2px);
+  }
+  83% {
+    transform: translateY(-1px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes ripple {
+  0%,
+  100% {
+    transform: none;
+  }
+  32% {
+    transform: translateY(4px);
+  }
+  65% {
+    transform: translateY(-2px);
+  }
+}
+:is(.witch-action, .seer-action),
+:is(.witch-monitor, .seer-monitor) {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+:is(.witch-heading, .seer-heading) {
+  text-align: center;
+}
+:is(.witch-heading, .seer-heading) > span {
+  color: #e7bc86;
+  font-size: 12px;
+  font-weight: 600;
+}
+:is(.witch-heading, .seer-heading) h2 {
+  margin: 4px 0 0;
+  font-size: 27px;
+  line-height: 1.15;
+}
+.witch-action .potions,
+.my-role .potions {
+  margin: 12px 0;
+  padding: 6px 6px 12px;
+  border-block: 1px solid #dcb88635;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #061a29a8 16%,
+    #0818299c 84%,
+    transparent
+  );
+}
+:is(.witch-action, .seer-action) > p {
+  margin: 0;
+  line-height: 1.45;
+  font-size: 14px;
+  color: #c7d7e1;
+  text-align: center;
+  text-wrap: balance;
+}
+.witch-action .cure-note strong {
+  color: #9ffce0;
+}
+:is(.witch-action, .seer-action) .pack-targets {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 14px 0 0;
+  gap: 8px;
+}
+:is(.witch-action, .seer-action) .pack-targets button {
+  min-width: 0;
+  padding: 10px;
+  scroll-margin-bottom: 86px;
+}
+:is(.witch-action, .seer-action) .pack-targets button:only-child {
+  grid-column: 1/-1;
+}
+:is(.witch-action, .seer-action) .pack-targets button.selected {
+  color: var(--shine);
+  border-color: var(--shine);
+  background: var(--aura);
+}
+:is(.witch-action, .seer-action) .pack-targets button span {
+  min-width: 0;
+}
+:is(.witch-action, .seer-action) .pack-targets button svg {
+  flex: none;
+}
+:is(.potion-options, .seer-options) {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  padding: 10px 0 6px;
+  background: var(--panel);
+}
+:is(.potion-options, .seer-options) button {
+  padding: 9px 7px;
+  line-height: 1.2;
+  flex: 1;
+  min-height: 48px;
+  height: auto;
+  font-size: 13px;
+}
+:is(.potion-options, .seer-options) .primary:disabled {
+  opacity: 1;
+  background: #2a4051;
+  color: #beccd8;
+}
+:is(.potion-options, .seer-options) button.primary {
+  flex: 1.18;
+}
+.witch-action .potion-decision {
+  text-align: center;
+  display: block;
+  background: none;
+  padding: 2px 0;
+  margin: 0;
+  border: 0;
+  animation: none;
+}
+.potion-decision > strong {
+  display: block;
+  font: 500 24px/1.2 var(--display);
+  text-wrap: balance;
+}
+.witch-action .potion-decision .confirmed-choice {
+  color: var(--shine);
+}
+.witch-action .potion-decision p {
+  margin: 5px 0 0;
+  color: #c3d2db;
+  line-height: 1.45;
+  font-size: 14px;
+}
+.potion-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #b4e1c4;
+  margin: 18px 0 6px;
+}
+.potion-decision .primary {
+  margin-top: 16px;
+  height: auto;
+  padding: 12px 8px;
+}
+.potion-decision .primary span {
+  min-width: 0;
+}
+.potion-decision .confirm-target {
+  font-size: 12px;
+  font-weight: 500;
+}
+.potion-decision .text-button {
+  margin-top: 5px;
+  min-height: 44px;
+}
+:is(.witch-monitor, .seer-monitor) {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 82px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid #dcaf7159;
+  background: #132839;
+  box-shadow:
+    0 -10px var(--panel),
+    0 5px var(--panel);
+}
+.witch-monitor .potions {
+  max-width: 114px;
+  flex: 0 0 34%;
+}
+.witch-monitor .potion span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:is(.witch-monitor, .seer-monitor) [role="status"] {
+  flex: auto;
+  line-height: 1.3;
+  font-size: 13px;
+  min-width: 0;
+  color: #d5e0e5;
+}
+:is(.witch-monitor, .seer-monitor) [role="status"] span {
+  font-size: 11px;
+  display: block;
+  color: #e5ba86;
+}
+:is(.witch-monitor, .seer-monitor) span svg {
+  vertical-align: -2px;
+}
+:is(.witch-monitor, .seer-monitor) strong {
+  display: block;
+  color: var(--shine);
+  font-size: 15px;
+  margin-top: 3px;
+}
+:is(.witch-monitor, .seer-monitor) button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 12px;
+  color: var(--ack);
+  flex: none;
+}
+:is(.witch-monitor, .seer-monitor).ready {
+  border-color: #a6e4bc85;
+}
+.witch-host #witch-close,
+.witch-host details summary {
+  scroll-margin-top: 106px;
+}
+@media (max-width: 700px) {
+  .player-events.panel:has(> :is(.witch-action, .seer-action)) {
+    padding: 14px;
+  }
+  .witch-action:has(.pack-targets button:nth-child(3)) .elixir {
+    max-width: clamp(72px, calc(100dvh - 714px), 165px);
+  }
+  :is(.witch-monitor, .seer-monitor) {
+    top: -10px;
+  }
+  :is(.potion-options, .seer-options) {
+    bottom: -28px;
+  }
+}
+@media (max-width: 370px), (max-height: 680px) {
+  .player-events.panel:has(> :is(.witch-action, .seer-action)) {
+    padding: 9px;
+  }
+  .witch-action .potions {
+    margin: 6px 0;
+    padding: 0 0 5px;
+  }
+  .witch-action .elixir {
+    max-width: 85px;
+  }
+  :is(.witch-heading, .seer-heading) > span {
+    font-size: 11px;
+  }
+  :is(.witch-heading, .seer-heading) h2 {
+    margin-top: 0;
+    font-size: 21px;
+  }
+  .potion span {
+    font-size: 11px;
+  }
+  :is(.witch-action, .seer-action) > p,
+  .witch-action .potion-decision p {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  :is(.potion-options, .seer-options) button {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  :is(.witch-action, .seer-action) .pack-targets {
+    margin-top: 8px;
+  }
+  :is(.witch-action, .seer-action) .pack-targets button {
+    padding: 7px;
+    min-height: 44px;
+  }
+  .witch-action .potion-decision p {
+    margin-top: 3px;
+  }
+  .potion-decision > strong {
+    font-size: 19px;
+  }
+  .potion-decision .primary {
+    margin-top: 9px;
+    padding: 8px;
+  }
+  .potion-decision .text-button {
+    margin-top: 0;
+    font-size: 12px;
+  }
+  :is(.witch-monitor, .seer-monitor) {
+    min-height: 72px;
+    gap: 6px;
+    padding: 6px;
+  }
+  .witch-monitor .potions {
+    flex-basis: 30%;
+  }
+  :is(.witch-monitor, .seer-monitor) button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  :is(.witch-monitor, .seer-monitor) [role="status"] {
+    font-size: 12px;
+  }
+  :is(.witch-monitor, .seer-monitor) strong {
+    font-size: 13px;
+  }
+}
+@media (max-height: 510px) {
+  :is(.witch-monitor, .seer-monitor),
+  :is(.potion-options, .seer-options) {
+    position: static;
+  }
+}

@@ -1,4 +1,5 @@
 import React from "react";
+import { PrivateNotes } from "./Seer";
 import { Users, EyeOff, Skull, Heart, Shield, ScrollText } from "lucide-react";
 import { role, POWER_LABELS } from "./game-data";
 export function causeText(c) {
@@ -12,6 +13,8 @@ export function causeText(c) {
 }
 export function HostTable({ state, onCard, compact = false }) {
   const living = state.players.filter((p) => p.alive),
+    fallen = state.players.length - living.length,
+    wolves = living.filter((p) => p.team === "lobos").length,
     roles = [...new Set(state.players.map((p) => p.role).filter(Boolean))];
   return (
     <section
@@ -25,14 +28,14 @@ export function HostTable({ state, onCard, compact = false }) {
       </div>
       <div className="table-totals">
         <span>
-          <strong>{living.length}</strong> vivos
+          <strong>{living.length}</strong>{" "}
+          {living.length === 1 ? "vivo" : "vivos"}
         </span>
         <span>
-          <strong>{state.players.length - living.length}</strong> eliminados
+          <strong>{fallen}</strong> {fallen === 1 ? "eliminado" : "eliminados"}
         </span>
         <span>
-          <strong>{living.filter((p) => p.team === "lobos").length}</strong>{" "}
-          Lobos vivos
+          <strong>{wolves}</strong> {wolves === 1 ? "Lobo vivo" : "Lobos vivos"}
         </span>
       </div>
       <details className="table-deck">
@@ -42,8 +45,9 @@ export function HostTable({ state, onCard, compact = false }) {
             <button key={id} onClick={() => onCard(role(id))}>
               {role(id)?.name}
               <span>
+                Vivos ·{" "}
                 {state.players.filter((p) => p.role === id && p.alive).length} /{" "}
-                {state.players.filter((p) => p.role === id).length} vivos
+                {state.players.filter((p) => p.role === id).length}
               </span>
             </button>
           ))}
@@ -163,6 +167,7 @@ export function HostTable({ state, onCard, compact = false }) {
                 ))}
               </div>
             )}
+            {!compact && <PrivateNotes player={p} state={state} />}
           </article>
         ))}
       </div>

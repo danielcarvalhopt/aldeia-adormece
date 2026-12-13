@@ -11,6 +11,8 @@ test-results/
 *.log
 # Cópia local do vídeo; a versão publicada fica em output/video/.
 /A-Aldeia-Adormece-Apresentacao.mp4
+# A galeria e os vídeos individuais já estão em output/video/cartas/.
+/output/video/Cartas-em-jogo.zip
 
 /output/deploy/
 /infra/*.json

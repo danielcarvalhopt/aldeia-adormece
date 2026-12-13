@@ -40,6 +40,21 @@ function threatened(g, id, seen = new Set()) {
 const wolf = (p) => p?.team === "lobos";
 const log = (g, text) =>
   g.log.unshift({ text, round: g.round, phase: g.phase });
+// Results are snapshots, not references to players whose cards can change.
+// The note index lets newer clients avoid displaying the same secret twice.
+function notice(g, recipient, kind, details = {}, note) {
+  const entry = { kind, round: g.round, ...details };
+  if (note) entry.noteIndex = recipient.notes.push(note) - 1;
+  (recipient.notices ??= []).push(entry);
+}
+function changedCard(g, recipient, kind) {
+  notice(g, recipient, kind, { role: recipient.role, team: recipient.team });
+}
+function feedback(g, recipient, text) {
+  g.feedback = text;
+  g.feedbackFor = recipient.name;
+  g.feedbackOffline = !!recipient.offline;
+}
 export function createGame(code, name) {
   const game = {
     code,
@@ -175,9 +190,19 @@ const actorRole = (s) =>
     prisao: "policia",
     imunidade: "policia",
   })[s] || s;
+function letterSenders(g) {
+  return g.players.filter(
+    (p) =>
+      p.death?.phase === "day" &&
+      p.death.round === g.round - 1 &&
+      p.death.causes.some((c) => c.kind === "aldeia"),
+  );
+}
 function available(g, s) {
   const p = holder(g, actorRole(s));
   if (!p) return false;
+  if (s === "alfa" && !g.bites?.length) return false;
+  if (s === "medium" && !letterSenders(g).length) return false;
   if (
     [
       "vidente",
@@ -238,6 +263,10 @@ export function stepDetails(g) {
   let targets = alive(g);
   if (s === "alcateia" || s === "lobo-vermelho")
     targets = targets.filter((p) => !wolf(p));
+  // Livro, p. 9. A segunda caçada exige outra vítima. A primeira
+  // continua viva até ao amanhecer, pelo que alive(g) ainda a inclui.
+  if (s === "lobo-vermelho")
+    targets = targets.filter((p) => !g.bites?.includes(p.id));
   if (s === "lobo-judas")
     targets = targets.filter((p) => wolf(p) && p.role !== "lobo-judas");
   if (s === "cura")
@@ -277,7 +306,11 @@ export function stepDetails(g) {
     total: g.nightPlan?.length,
     nextTitle:
       STEP_INFO[g.queue[1]]?.[0] ||
-      (g.voted ? "A aldeia volta a adormecer." : "A aldeia acorda."),
+      (g.phase === "verdict"
+        ? "Resolver a eliminação."
+        : g.voted
+          ? "A aldeia volta a adormecer."
+          : "A aldeia acorda."),
     canAdvance: s !== "alcateia" || packState(g).locked,
     count:
       targets.length === 0 && ["cacador", "sucessor"].includes(s) ? 0 : count,
@@ -285,6 +318,9 @@ export function stepDetails(g) {
     targets: enabled ? targets.map((p) => p.id) : [],
     actor:
       s === "sucessor" ? find(g, g.badge)?.name : holder(g, actorRole(s))?.name,
+    ...(s === "herdeira" || (s === "alfa" && enabled)
+      ? { victimName: find(g, s === "alfa" ? g.bites[0] : g.verdict)?.name }
+      : {}),
     reserve: s === "ladrao" ? g.reserve : undefined,
     mandatory:
       ["cupido", "menino-selvagem", "cacador", "sucessor"].includes(s) &&
@@ -354,7 +390,13 @@ function convertWild(g) {
         targets: [p.id],
         detail: "O Modelo morreu.",
       });
-      p.notes.push("O teu Modelo morreu. A partir de agora és Lobo.");
+      notice(
+        g,
+        p,
+        "conversao",
+        {},
+        "O teu Modelo morreu. A partir de agora és Lobo.",
+      );
     }
 }
 export function winner(g) {
@@ -394,14 +436,38 @@ function checkEnd(g) {
   }
 }
 function announce(g) {
-  for (const id of g.deaths) find(g, id).revealed = true;
+  // Only announce resolved deaths. In particular an infected wolf dies before
+  // the next hunt, but the village learns of this only at dawn (pp. 15, 26).
+  const morning = (g.morning ??= {
+    round: g.round,
+    deaths: [],
+    shots: [],
+    infections: [],
+    verdict: null,
+  });
+  for (const id of g.deaths) {
+    const p = find(g, id);
+    p.revealed = true;
+    if (p.death.phase === "night") morning.deaths.push({ id, name: p.name });
+    for (const source of p.death.causes) {
+      if (source.kind === "cacador" && source.actors[0])
+        morning.shots.push({
+          hunter: source.actors[0].name,
+          target: p.name,
+          phase: p.death.phase,
+        });
+      if (source.kind === "ratazana") morning.infections.push(p.name);
+    }
+    if (p.death.causes.some((c) => c.caught)) notice(g, p, "menina");
+    if (g.players.some((q) => q.infectedBy === id)) notice(g, p, "ratazana");
+  }
   for (const name of g.loveDeaths || [])
     log(g, `${name} morreu de desgosto pelo seu amor.`);
   g.loveDeaths = [];
   if (g.deaths.length)
     log(
       g,
-      `${g.deaths.map((id) => find(g, id).name).join(", ")} ${g.deaths.length === 1 ? "morreu" : "morreram"}.`,
+      `${new Intl.ListFormat("pt-PT").format(g.deaths.map((id) => find(g, id).name))} ${g.deaths.length === 1 ? "morreu" : "morreram"}.`,
     );
   else if (g.phase === "night") log(g, "A aldeia acordou sem vítimas.");
   convertWild(g);
@@ -424,19 +490,27 @@ function dawn(g) {
   if (boar) {
     const a = alive(g),
       i = a.indexOf(boar);
+    g.morning.boar =
+      a.length > 1 &&
+      (wolf(a[(i + 1) % a.length]) || wolf(a[(i + a.length - 1) % a.length]));
     log(
       g,
-      a.length > 1 &&
-        (wolf(a[(i + 1) % a.length]) || wolf(a[(i + a.length - 1) % a.length]))
+      g.morning.boar
         ? "O Javali fareja o perigo!"
         : "O Javali não fareja o perigo.",
     );
   }
   for (const p of alive(g)) {
-    if (p.jailed) log(g, `${p.name} está preso: não fala nem vota hoje.`);
+    if (p.jailed) log(g, `${p.name} não pode falar nem votar hoje.`);
     if (p.immune) log(g, `${p.name} tem imunidade nesta votação.`);
   }
   checkEnd(g);
+}
+function clearFeedback(g) {
+  g.feedback = null;
+  g.feedbackFor = null;
+  g.feedbackOffline = false;
+  g.seerFeedback = null;
 }
 export function advance(g, data = {}) {
   assert(
@@ -466,6 +540,7 @@ export function advance(g, data = {}) {
     "Escolhe o número indicado de jogadores.",
   );
   assert(!d.mandatory || ids.length === d.count, "Esta escolha é obrigatória.");
+  clearFeedback(g);
   if (s === "desempate") {
     record(g, s, { actors: [g.tieBreak.actor], targets: ids });
     g.tieBreak = null;
@@ -486,8 +561,6 @@ export function advance(g, data = {}) {
           : [];
   if (s === "alcateia" && packState(g).target !== "none")
     ids.push(packState(g).target);
-  g.feedback = null;
-  g.feedbackFor = null;
   let caughtGirl = false;
   const eventTargets =
     s === "alfa" ? g.bites || [] : s === "herdeira" ? [g.verdict] : ids;
@@ -535,9 +608,13 @@ export function advance(g, data = {}) {
       g.reserve[i] = p.role;
       p.role = r;
       p.team = role(r).team;
+      changedCard(g, p, s);
     }
   }
-  if (s === "menino-selvagem" && ids.length) p.model = ids[0];
+  if (s === "menino-selvagem" && ids.length) {
+    p.model = ids[0];
+    notice(g, p, s, { model: find(g, p.model).name });
+  }
   if (s === "cupido" && ids.length) {
     find(g, ids[0]).lover = ids[1];
     find(g, ids[1]).lover = ids[0];
@@ -555,7 +632,12 @@ export function advance(g, data = {}) {
     assert(victim, "Não há vítima para amaldiçoar.");
     victim.team = "lobos";
     victim.cursed = true;
-    victim.notes.push(
+    if (victim.role === "menino-selvagem") victim.model = null;
+    notice(
+      g,
+      victim,
+      s,
+      {},
       "Foste amaldiçoado pelo Lobo Alfa. És Lobo e conservas o teu poder.",
     );
     cancelDeath(g, victim.id, ["alcateia"]);
@@ -578,23 +660,39 @@ export function advance(g, data = {}) {
   }
   if (s === "vidente" && ids.length) {
     const q = find(g, ids[0]);
-    g.feedback = `${q.name} é ${wolf(q) ? "Lobo" : "Aldeão"}.`;
-    g.feedbackFor = p.name;
+    // Keep what the seer saw that night, even if the target changes sides.
+    const vision = {
+      round: g.round,
+      name: q.name,
+      team: wolf(q) ? "lobos" : "aldeia",
+      noteIndex: p.notes.length,
+    };
+    (p.visions ??= []).push(vision);
+    g.seerFeedback = { ...vision, offline: !!p.offline };
+    feedback(
+      g,
+      p,
+      `${q.name} é ${vision.team === "lobos" ? "Lobo" : "Aldeão"}.`,
+    );
     p.notes.push(g.feedback);
   }
   if (s === "raposa" && ids.length) {
     const a = alive(g),
       i = a.findIndex((q) => q.id === ids[0]);
-    const yes = [
+    const trio = [
       a[(i + a.length - 1) % a.length],
       a[i],
       a[(i + 1) % a.length],
-    ].some(wolf);
-    g.feedback = yes
-      ? "Há pelo menos um Lobo nesse trio."
-      : "Não há Lobos nesse trio. A Raposa perdeu o poder.";
-    g.feedbackFor = p.name;
-    p.notes.push(g.feedback);
+    ];
+    const yes = trio.some(wolf);
+    feedback(
+      g,
+      p,
+      yes
+        ? "Há pelo menos um Lobo nesse trio."
+        : "Não há Lobos nesse trio. A Raposa perdeu o poder.",
+    );
+    notice(g, p, s, { trio: trio.map((q) => q.name), danger: yes }, g.feedback);
     if (!yes) p.used.raposa = true;
     else p.power = (p.power || 0) + 1;
   }
@@ -609,9 +707,10 @@ export function advance(g, data = {}) {
   if (s === "inquisidor" && ids.length) {
     p.used.inquisidor = true;
     const hits = ids.filter((id) => wolf(find(g, id))).length;
-    p.power =
-      (p.power || 0) + (hits >= (g.initialWolves === 1 ? 1 : 2) ? 30 : -3);
-    if (hits >= (g.initialWolves === 1 ? 1 : 2))
+    const success = hits >= (g.initialWolves === 1 ? 1 : 2);
+    notice(g, p, s, { success });
+    p.power = (p.power || 0) + (success ? 30 : -3);
+    if (success)
       g.winner = {
         title: "O Inquisidor salvou a aldeia.",
         team: "aldeia",
@@ -627,6 +726,7 @@ export function advance(g, data = {}) {
     for (const q of [a, b]) {
       q.team = q.cursed ? "lobos" : role(q.role).team;
       q.used = q.role === "careto" ? { careto: true } : {};
+      changedCard(g, q, s);
     }
   }
   if (s === "cacador" && ids.length) {
@@ -646,7 +746,14 @@ export function advance(g, data = {}) {
     log(g, `Leva consigo ${find(g, ids[0]).name}.`);
     convertWild(g);
   }
-  if (s === "sucessor" && ids.length) g.badge = ids[0];
+  if (s === "sucessor" && ids.length) {
+    g.badgeTransfer = {
+      round: g.round,
+      from: find(g, g.badge).name,
+      to: find(g, ids[0]).name,
+    };
+    g.badge = ids[0];
+  }
   if (s === "herdeira") {
     if (data.use) {
       const h = holder(g, "herdeira"),
@@ -656,15 +763,26 @@ export function advance(g, data = {}) {
       h.team = v.team;
       h.used = { ...v.used };
       h.notes = [...v.notes];
+      h.visions = structuredClone(v.visions);
       h.model = v.model;
+      // Private clues pass with the inherited character. Prior identities
+      // and the former player's other personal notifications do not.
+      const clues = (v.notices || []).filter(
+        (n) => n.kind === v.role && ["raposa", "medium"].includes(n.kind),
+      );
+      (h.notices ??= []).push(...structuredClone(clues));
+      changedCard(g, h, s);
     }
     finishVerdict(g);
   }
-  if (s === "medium" && data.letter) {
+  if (s === "medium" && data.letter && d.enabled) {
     const recipient = holder(g, "medium");
-    recipient?.notes.push(
+    feedback(
+      g,
+      recipient,
       `Noite ${g.round}: recebeste a letra «${data.letter}».`,
     );
+    notice(g, recipient, s, { letter: data.letter }, g.feedback);
     record(g, "medium", {
       actors: [recipient.id],
       detail: `Recebeu a letra «${data.letter}».`,
@@ -736,6 +854,7 @@ function finishVerdict(g) {
   ]);
   g.lastExecuted = victim.id;
   announce(g);
+  g.morning.verdict = victim.name;
   g.phase = "day";
   g.voted = true;
 }
@@ -916,13 +1035,15 @@ export function action(g, type, data = {}) {
       g.phase = "night";
       g.timerEnd = null;
       g.round++;
+      g.morning = null;
+      g.badgeTransfer = null;
       g.voted = false;
       g.deathContext = "night";
       g.pending = [];
       g.pendingCauses = {};
       resetPack(g);
       g.bites = [];
-      g.feedback = null;
+      clearFeedback(g);
       for (const p of g.players) {
         p.jailed = false;
         p.immune = false;
@@ -1027,8 +1148,8 @@ export function view(g, token) {
       name: q.name,
       offline: q.offline,
       alive: publicDead(q) ? false : true,
-      jailed: g.phase !== "night" && q.jailed,
-      immune: g.phase !== "night" && q.immune,
+      jailed: (host || g.phase !== "night") && q.jailed,
+      immune: (host || g.phase !== "night") && q.immune,
       ...(host || publicDead(q) || g.phase === "ended"
         ? {
             role: q.role,
@@ -1054,9 +1175,11 @@ export function view(g, token) {
         : {}),
     })),
     badge: g.badge,
+    ...(g.badgeTransfer ? { badgeTransfer: g.badgeTransfer } : {}),
     badgeElection: electionView(g, p?.id, host),
     pendingTieBreak: g.tieBreak || null,
     log: g.log,
+    ...(g.morning ? { morning: g.morning } : {}),
     winner: g.phase === "ended" ? g.winner : null,
     voted: g.voted,
     tally: g.phase === "vote" ? tally(g) : {},
@@ -1078,6 +1201,8 @@ export function view(g, token) {
       })),
       feedback: g.feedback,
       feedbackFor: g.feedbackFor,
+      feedbackOffline: !!g.feedbackOffline,
+      ...(g.seerFeedback ? { seerFeedback: g.seerFeedback } : {}),
       seen: g.seen,
       votes: g.votes,
       verdict: g.verdict,
@@ -1096,6 +1221,16 @@ export function view(g, token) {
     (host || (p?.alive && p.team === "lobos"))
   )
     result.pack = packState(g);
+  // An heir may now hold the same role as an eliminated player. Never expose
+  // the new holder's inventory to the former witch.
+  const witch = host
+    ? (holder(g, "bruxa") ?? g.players.find((q) => q.role === "bruxa"))
+    : p;
+  if (witch?.role === "bruxa")
+    result.potions = {
+      cura: !!witch.used.cura,
+      veneno: !!witch.used.veneno,
+    };
   const turn = powerTurn(g);
   if (host && turn) {
     result.powerTurn = {
@@ -1121,10 +1256,15 @@ export function view(g, token) {
       team: p.team,
       alive: p.alive,
       notes: p.notes,
+      ...(p.notices?.length ? { notices: p.notices } : {}),
+      ...(p.visions?.length ? { visions: p.visions } : {}),
       lover: p.lover ? find(g, p.lover)?.name : null,
       model: p.model ? find(g, p.model)?.name : null,
-      jailed: p.jailed,
-      immune: p.immune,
+      ...(p.alive && p.role === "medium" && turn?.step.id === "medium"
+        ? { awaitingLetter: true }
+        : {}),
+      jailed: g.phase !== "night" && p.jailed,
+      immune: g.phase !== "night" && p.immune,
       vote: g.votes[p.id],
     };
   return result;
@@ -1176,13 +1316,7 @@ export function powerTurn(g) {
     actors = g.players.filter((p) => p.id === g.tieBreak.actor);
   else if (s === "sucessor") actors = g.players.filter((p) => p.id === g.badge);
   else if (s === "apaixonados") actors = alive(g).filter((p) => p.lover);
-  else if (s === "medium")
-    actors = g.players.filter(
-      (p) =>
-        p.death?.phase === "day" &&
-        p.death.round === g.round - 1 &&
-        p.death.causes.some((c) => c.kind === "aldeia"),
-    );
+  else if (s === "medium") actors = letterSenders(g);
   else actors = [holder(g, actorRole(s))].filter(Boolean);
   if (!actors.length) return null;
   const key = `${g.interactionId || "legacy"}:${g.round}:${g.phase}:${s}`;
@@ -1205,6 +1339,7 @@ function personalTurn(g, turn, p) {
       : {}),
     id: s,
     title: turn.step.title,
+    ...(turn.step.victimName ? { victimName: turn.step.victimName } : {}),
     kind:
       s === "medium"
         ? "letter"
@@ -1241,6 +1376,12 @@ export function submitPower(g, playerId, data = {}) {
     targets: Array.isArray(data.targets) ? data.targets : [],
     use: data.use === true,
   };
+  // The engine deduplicates targets. Never store a longer list in the receipt.
+  if (turn.step.id === "cupido")
+    assert(
+      choice.targets.length === 2,
+      "O Cupido tem de escolher duas pessoas diferentes.",
+    );
   if (Number.isInteger(data.reserve)) choice.reserve = data.reserve;
   if (turn.step.id === "medium") {
     const letter = String(data.letter || "")

@@ -10,6 +10,7 @@ export function PhaseMoment({ state }) {
     night: [Moon, "Noite", "A aldeia adormece."],
     day: [Sun, state.voted ? "Resultado" : "Dia", day.title],
     vote: [Vote, state.runoff ? "Desempate" : "Votação", "A aldeia decide."],
+    verdict: [Vote, "Veredicto", "Aguarda o anúncio do narrador."],
     ended: [Sparkles, "Fim da partida", "Os segredos vêm à luz."],
   }[phase];
   const [Icon, label, title] = phaseInfo || [];

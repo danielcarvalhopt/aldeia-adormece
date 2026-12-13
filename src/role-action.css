@@ -1,0 +1,573 @@
+:is(.role-action, .role-monitor) {
+  --glint: #ffda92;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-power="menino-selvagem"] {
+  --glint: #afe9ba;
+}
+[data-power="careto"] {
+  --glint: #73eddb;
+}
+[data-power="raposa"] {
+  --glint: #ffb171;
+}
+[data-power="menina"] {
+  --glint: #9edbff;
+}
+[data-power="cacador"] {
+  --glint: #ffb69e;
+}
+[data-power="medium"] {
+  --glint: #dcadff;
+}
+[data-power="prisao"] {
+  --glint: #b4cbe0;
+}
+[data-power="imunidade"] {
+  --glint: #8bebd9;
+}
+[data-power="herdeira"] {
+  --glint: #ffb6d2;
+}
+[data-power="alfa"] {
+  --glint: #cbacff;
+}
+[data-power="lobo-vermelho"] {
+  --glint: #ff9588;
+}
+[data-power="lobo-judas"] {
+  --glint: #afcdfb;
+}
+[data-power="inquisidor"] {
+  --glint: #ffa979;
+}
+[data-power="ladrao"] {
+  --glint: #a0def6;
+}
+.role-action {
+  text-align: center;
+}
+.role-action .role-heading span {
+  color: #e7bc86;
+  font-size: 12px;
+  font-weight: 600;
+}
+.role-action .role-heading h2 {
+  margin: 4px 0 0;
+  font-size: 26px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.power-action.role-action p,
+.role-action > .role-concealed p {
+  margin: 0 auto;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #d5e0e5;
+  text-wrap: balance;
+}
+.role-action .role-concealed .primary {
+  margin-top: 16px;
+}
+.role-action .role-emblem,
+.role-monitor .role-emblem {
+  display: block;
+  color: var(--glint);
+  width: min(100%, 290px);
+  margin: 12px auto;
+  animation: none;
+}
+.role-action:has(.pack-targets, .reserve-cards) .role-emblem {
+  width: clamp(128px, calc(100dvh - 640px), 218px);
+  margin: 7px auto;
+}
+.role-action .role-buttons,
+.role-action .role-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.role-action .role-summary strong {
+  min-width: 0;
+  font: 500 24px/1.2 var(--display);
+  text-wrap: balance;
+  color: var(--glint);
+}
+.role-action .hunter-seal.restored {
+  animation: none;
+}
+.role-action .power-review,
+.role-action .power-receipt {
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  animation: none;
+}
+.role-action :is(.power-review, .power-receipt) p {
+  margin: 8px auto 12px;
+}
+.role-action .power-review .primary {
+  padding: 11px 6px;
+  height: auto;
+  gap: 6px;
+}
+.role-action .power-review .primary span {
+  min-width: 0;
+}
+.role-action .text-button {
+  min-height: 44px;
+  margin: 4px auto 0;
+}
+.role-action .pack-targets {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 14px 0 0;
+  gap: 8px;
+}
+.role-action .pack-targets button {
+  min-width: 0;
+  padding: 10px;
+  scroll-margin-bottom: 112px;
+  touch-action: manipulation;
+}
+.role-action .pack-targets button span {
+  min-width: 0;
+}
+.role-action .pack-targets button svg {
+  flex: none;
+}
+.role-action .pack-targets button.selected,
+.role-action .reserve-cards button.selected {
+  color: var(--glint);
+  border-color: var(--glint);
+  background: color-mix(in srgb, var(--glint) 10%, var(--panel));
+  box-shadow: inset 0 0 0 1px var(--glint);
+}
+.role-action .role-options {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--panel);
+  padding: 10px 0 6px;
+}
+.role-options .selection-count {
+  margin: 0 0 7px;
+  color: var(--glint);
+}
+.role-action .role-buttons button {
+  flex: 1;
+  font-size: 13px;
+  padding: 9px 7px;
+  line-height: 1.2;
+  min-height: 48px;
+  height: auto;
+}
+.role-action .role-buttons .primary {
+  transition: transform 100ms ease-out;
+  flex: 1.18;
+}
+.role-action .role-buttons .primary:disabled {
+  opacity: 1;
+  background: #2a4051;
+  color: #beccd8;
+}
+.role-action .role-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px;
+  color: #d5e0e5;
+  font-size: 13px;
+  padding-block: 8px;
+}
+.role-options .role-trio {
+  padding-top: 0;
+}
+.role-action .role-trio span:nth-child(2) {
+  color: var(--glint);
+  font-weight: 600;
+  border-inline: 1px solid #d6b98a70;
+}
+.role-action :is(.power-review, .power-receipt) .role-trio {
+  padding-block: 12px;
+  background: color-mix(in srgb, var(--glint) 5%, var(--panel));
+  border-block: 1px solid color-mix(in srgb, var(--glint) 25%, transparent);
+  font-size: 15px;
+}
+.role-action :is(.power-review, .power-receipt) .role-trio span:nth-child(2) {
+  padding-inline: 4px;
+  font: 500 1.18em/1.2 var(--display);
+}
+.role-action .reserve-cards {
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.role-action .reserve-cards button {
+  min-width: 0;
+  padding: 5px;
+  scroll-margin-bottom: 100px;
+}
+.role-action .reserve-cards button img {
+  display: block;
+  margin: auto;
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(76px, calc(100dvh - 608px), 166px);
+  object-fit: contain;
+}
+.role-action .reserve-cards span {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.role-action .letter-field {
+  justify-items: center;
+  margin: 16px 0 0;
+  gap: 6px;
+  color: var(--glint);
+}
+.role-action .letter-field input {
+  text-align: center;
+  padding: 8px;
+  height: 64px;
+  font: 500 32px var(--display);
+  scroll-margin-bottom: 112px;
+}
+.role-monitor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: 80px;
+  background: #132839;
+  border: 1px solid #dcaf7159;
+  padding: 8px 10px;
+  border-radius: 9px;
+  box-shadow:
+    0 -10px var(--panel),
+    0 5px var(--panel);
+}
+.role-monitor .role-emblem {
+  width: 33%;
+  max-width: 120px;
+  margin: 0;
+}
+.role-monitor [role="status"] {
+  flex: auto;
+  min-width: 0;
+  line-height: 1.35;
+}
+.role-monitor [role="status"] span {
+  display: block;
+  color: #e5ba86;
+  font-size: 11px;
+}
+.role-monitor [role="status"] svg {
+  vertical-align: -2px;
+}
+.role-monitor strong {
+  display: block;
+  font-size: 15px;
+  color: var(--glint);
+  margin-top: 3px;
+}
+.role-monitor.ready {
+  border-color: #a6e4bc85;
+}
+.role-monitor.ready strong {
+  color: var(--ack, #b4e1c4);
+}
+.role-monitor button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 4px;
+  color: var(--ack, #b4e1c4);
+  font-size: 12px;
+}
+.guided-call #role-close,
+.guided-call:has(.role-monitor) details summary,
+.guided-call .role-action {
+  scroll-margin-top: var(--monitor-height, 98px);
+}
+
+/* The broken circle is the draft. Only the server receipt draws it shut.
+   Rendering the same choice after returning to the tab skips the animation. */
+.role-orbit {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0.69;
+}
+.checking .role-orbit {
+  stroke-dashoffset: 0.32;
+}
+.sealed .role-orbit {
+  stroke-dashoffset: 0;
+}
+.saved .role-orbit {
+  stroke-dashoffset: 1;
+}
+.saved .role-art {
+  opacity: 0.68;
+}
+.role-emblem
+  :is(
+    .role-mark,
+    .role-rays,
+    .role-scales,
+    .role-luna,
+    .role-deal-left,
+    .role-deal-right
+  ) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sealed .role-letter {
+  transform: translateY(12px);
+}
+.sealed .role-curtain {
+  transform: translateX(6px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .checking.playing .role-orbit {
+    animation: role-draft 225ms ease-out;
+  }
+  .sealed.playing .role-orbit {
+    animation: role-seal 380ms ease-out;
+  }
+  .sealed.playing .role-rays {
+    animation: role-rays 460ms ease-out;
+  }
+  .sealed.playing .role-mark {
+    animation: role-press 340ms ease-out;
+  }
+  .sealed.playing .role-luna {
+    animation: role-moon 450ms ease-out;
+  }
+  .sealed.playing .role-deal-left {
+    animation: role-exchange 420ms ease-out;
+  }
+  .sealed.playing .role-deal-right {
+    animation: role-exchange 420ms ease-out;
+    --side: -1;
+  }
+  .sealed.playing .role-bars {
+    animation: role-lock 360ms ease-out;
+  }
+  .sealed.playing .role-letter {
+    animation: role-mail 400ms ease-in-out;
+  }
+  .sealed.playing .role-curtain {
+    animation: role-peek 420ms ease-out;
+  }
+  .sealed.playing .role-scales {
+    animation: role-balance 470ms ease-in-out;
+  }
+  .role-action .reserve-cards img {
+    animation: role-unseal 280ms ease-out;
+  }
+}
+@keyframes role-draft {
+  from {
+    stroke-dashoffset: 0.69;
+  }
+}
+@keyframes role-seal {
+  from {
+    stroke-dashoffset: 0.32;
+  }
+}
+@keyframes role-rays {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(1.16);
+    opacity: 0.5;
+  }
+}
+@keyframes role-press {
+  0% {
+    opacity: 0.52;
+    transform: scale(1.18);
+  }
+  65% {
+    transform: scale(0.91);
+  }
+}
+@keyframes role-exchange {
+  0% {
+    transform: translateX(calc(24px * var(--side, 1)));
+  }
+  65% {
+    transform: translateX(calc(-8px * var(--side, 1)));
+  }
+}
+@keyframes role-lock {
+  0% {
+    opacity: 0;
+    transform: translateY(-21px);
+  }
+  65% {
+    transform: translateY(3px);
+  }
+}
+@keyframes role-mail {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes role-peek {
+  0% {
+    transform: translateX(-4px);
+  }
+  55% {
+    transform: translateX(14px);
+  }
+}
+@keyframes role-balance {
+  0% {
+    transform: rotate(-18deg);
+  }
+  55% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes role-moon {
+  from {
+    transform: rotate(-115deg) scale(0.8);
+    opacity: 0.3;
+  }
+}
+@media (max-width: 700px) {
+  .player-events.panel:has(> .role-action) {
+    padding: 14px;
+  }
+  .role-action .role-options {
+    bottom: -28px;
+  }
+  .role-monitor {
+    top: -10px;
+  }
+}
+@media (max-width: 370px), (max-height: 680px) {
+  .player-events.panel:has(> .role-action) {
+    padding: 9px;
+  }
+  .role-action .role-heading span {
+    font-size: 11px;
+  }
+  .role-action .role-heading h2 {
+    margin-top: 0;
+    font-size: 21px;
+  }
+  .role-action .role-emblem {
+    width: 160px;
+    margin-block: 6px;
+  }
+  .role-action:has(.pack-targets, .reserve-cards) .role-emblem {
+    width: 113px;
+    margin-block: 4px;
+  }
+  .role-action:has(.reserve-cards) .role-emblem {
+    display: none;
+  }
+  .role-action:has(.reserve-cards) .role-heading {
+    margin-bottom: 6px;
+  }
+  .role-action .role-summary strong {
+    font-size: 18px;
+  }
+  .role-action:has(.role-trio) .role-emblem {
+    width: 112px;
+  }
+  .role-action:has(.power-review) .role-emblem {
+    width: 122px;
+    margin-block: 4px;
+  }
+  .role-action:has(.letter-field) .role-emblem {
+    width: 108px;
+    margin-block: 3px;
+  }
+  .role-action .letter-field {
+    margin: 7px 0 0;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .role-action .letter-field input {
+    height: 48px;
+    font-size: 25px;
+  }
+  .role-action .power-review .role-summary.long-summary {
+    display: none;
+  }
+  .role-action .power-receipt .role-summary.long-summary strong {
+    font-size: 16px;
+  }
+  .role-action .power-review .confirm-target {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .role-action .role-trio {
+    font-size: 11px;
+  }
+  .role-action :is(.power-review, .power-receipt) .role-trio {
+    padding-block: 8px;
+    font-size: 13px;
+  }
+  .power-action.role-action p,
+  .role-action > .role-concealed p {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .role-action :is(.power-review, .power-receipt) p {
+    margin: 5px auto 8px;
+  }
+  .role-action .power-review .primary {
+    padding-block: 7px;
+  }
+  .role-action .power-review .text-button {
+    margin-top: 0;
+  }
+  .role-action .pack-targets {
+    margin-top: 8px;
+  }
+  .role-action .pack-targets button {
+    padding: 7px;
+    min-height: 44px;
+  }
+  .role-action .role-buttons button {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  .role-monitor {
+    min-height: 70px;
+    gap: 6px;
+    padding: 6px;
+  }
+  .role-monitor .role-emblem {
+    width: 26%;
+  }
+  .role-monitor strong {
+    font-size: 13px;
+  }
+  .role-monitor button {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+@media (max-height: 510px) {
+  .role-monitor,
+  .role-action .role-options {
+    position: static;
+  }
+}

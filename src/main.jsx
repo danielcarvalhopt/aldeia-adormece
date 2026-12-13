@@ -35,19 +35,21 @@ import {
   Skull,
   Vote,
   Clock,
+  Crown,
   RotateCcw,
   WifiOff,
   ExternalLink,
   Search,
   Feather,
-  Flame,
   Sparkles,
 } from "lucide-react";
 import { ROLES, role, wolfCount, MODES, NORMAL } from "./game-data";
-import PackPanel from "./PackPanel";
+import PackPanel, { packReminder } from "./PackPanel";
 import credits from "./credits.json";
 import { readSession, saveSession } from "./session";
-import { PowerAction, PowerMonitor } from "./PowerAction";
+import { PowerAction, PowerMonitor, RoleMonitor } from "./PowerAction";
+import PrivateScreen from "./PrivateScreen";
+import { BondProgress, isBond } from "./Bond";
 import NarratorScript from "./NarratorScript";
 import { HostTable, AuditHistory } from "./HostTable";
 import {
@@ -57,6 +59,19 @@ import {
   clearCardTilt,
 } from "./GameMotion";
 import "./styles.css";
+import "./bond.css";
+import "./witch.css";
+import "./seer.css";
+import { Messages, PublicResult, FinalMoment, Transfer } from "./Chapter";
+import {
+  SeerMonitor,
+  SeerDelivery,
+  SeerAnswer,
+  VisionHistory,
+  PrivateNotes,
+} from "./Seer";
+import { isPotion, Potions } from "./Potions";
+import { WitchMonitor } from "./Witch";
 const img = (id) => `/assets/${id}.webp`;
 function App() {
   useEffect(() => observeKeyboardViewport(window, document), []);
@@ -83,7 +98,6 @@ function App() {
   const pendingPlayerAction =
     !state?.isHost &&
     ((state?.myAction && !state.myAction.submitted) ||
-      (state?.pack && !state.pack.locked) ||
       state?.badgeElection?.canVote ||
       (state?.phase === "vote" &&
         !state.pendingTieBreak &&
@@ -100,6 +114,45 @@ function App() {
           (state?.pack ? `pack:${state.pack.round}` : "")
       : null;
   const lastScreen = useRef(null);
+  const choiceDraft = useRef(null);
+  const callId = state?.isHost ? state.step?.id : state?.myAction?.id;
+  const privateCall = !!callId && callId !== "alcateia";
+  const [lastMessage, setLastMessage] = useState(null);
+  const recent = state?.me?.notices?.at(-1);
+  const messageKey =
+    recent && recent.round === state.round
+      ? [state.code, state.me.id, state.round, state.me.notices.length].join(
+          ":",
+        )
+      : null;
+  const newMessage = !!messageKey && messageKey !== lastMessage;
+  useLayoutEffect(() => {
+    if (!messageKey) setLastMessage(null);
+  }, [messageKey]);
+  const [lastRead, setLastRead] = useState(null);
+  const latest = state?.me?.visions?.at(-1);
+  const vision = latest && latest.round === state.round ? latest : null;
+  const visionKey = vision
+    ? [state.code, state.me.id, vision.round, vision.noteIndex].join(":")
+    : null;
+  const unread = !!vision && lastRead !== visionKey;
+  useLayoutEffect(() => {
+    if (!visionKey) setLastRead(null);
+  }, [visionKey]);
+  const callKey = privateCall ? (state.powerTurn || state.myAction)?.key : null;
+  const choosing =
+    privateCall &&
+    (state.isHost
+      ? state.powerTurn?.actors.some((p) => p.offline && !p.submitted)
+      : !state.myAction.submitted);
+  useLayoutEffect(() => {
+    if (!choosing || choiceDraft.current?.key !== callKey)
+      choiceDraft.current = null;
+  }, [choosing, callKey]);
+  useLayoutEffect(() => {
+    // Close the previous card before exposing a new private call.
+    setDetail(null);
+  }, [state?.pack?.round, callKey, state?.me?.role, state?.me?.team]);
   useLayoutEffect(() => {
     const screen = `${state?.code}:${tab}`;
     const changedScreen = lastScreen.current !== screen;
@@ -107,13 +160,27 @@ function App() {
     const content = document.querySelector(".room-content");
     if (!content) return;
     if (matchMedia("(max-width: 700px)").matches)
-      content.scrollTo({ top: 0, behavior: "instant" });
+      content.scrollTo({
+        top:
+          tab === "game" && choosing && !choiceDraft.current?.review
+            ? choiceDraft.current?.top || 0
+            : 0,
+        behavior: "instant",
+      });
     else
       (changedScreen
         ? document.querySelector(".room-tabs")
         : content
       )?.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [tab, state?.code, state?.phase, state?.round, visibleTurn]);
+  }, [
+    tab,
+    state?.code,
+    state?.phase,
+    state?.round,
+    visibleTurn,
+    messageKey,
+    state?.me?.awaitingLetter,
+  ]);
   const paused = useRef(false);
   const ws = useRef(),
     sessionRef = useRef(session),
@@ -232,6 +299,8 @@ function App() {
         .catch(() => setToast(text));
     else setToast(text);
   }
+  const livingCount = state?.players.filter((p) => p.alive).length;
+  const deadCount = state?.players.length - livingCount;
   const showCards = () => {
     setTab("cards");
     if (!state) setModal({ type: "catalogue" });
@@ -385,12 +454,39 @@ function App() {
               <span>{state.isHost ? "A mesa" : "A aldeia"}</span>
             </button>
           </div>
-          {tab !== "game" && pendingPlayerAction && (
-            <button className="turn-reminder" onClick={() => setTab("game")}>
-              <span>É a tua vez · tens uma ação na partida</span>
-              <ArrowRight size={17} />
-            </button>
+          {((tab === "game" &&
+            (state.pack ||
+              privateCall ||
+              state.me?.visions?.length > 0 ||
+              state.me?.notices?.length > 0 ||
+              state.feedback)) ||
+            (state.isHost &&
+              (privateCall || tab === "village" || tab === "notes"))) && (
+            <PrivateScreen />
           )}
+          {tab !== "game" &&
+            (pendingPlayerAction ||
+              unread ||
+              newMessage ||
+              state.pack ||
+              (privateCall && state.isHost)) && (
+              <button className="turn-reminder" onClick={() => setTab("game")}>
+                <span>
+                  {state.pack
+                    ? packReminder(state)
+                    : state.isHost
+                      ? state.powerTurn?.ready
+                        ? "Respostas recebidas · voltar ao guião"
+                        : "Chamamento em curso · voltar ao guião"
+                      : newMessage && !pendingPlayerAction
+                        ? "Mensagem privada · voltar à partida"
+                        : unread && !pendingPlayerAction
+                          ? "Tens uma resposta · voltar à partida"
+                          : "É a tua vez · tens uma ação na partida"}
+                </span>
+                <ArrowRight size={17} />
+              </button>
+            )}
           <div className="room-content">
             {state.isHost &&
               tab === "game" &&
@@ -402,8 +498,8 @@ function App() {
                   <Users size={16} />
                   <span>Estado completo da mesa</span>
                   <strong>
-                    {state.players.filter((p) => p.alive).length} vivos ·{" "}
-                    {state.players.filter((p) => !p.alive).length} eliminados
+                    {livingCount} {livingCount === 1 ? "vivo" : "vivos"} ·{" "}
+                    {deadCount} {deadCount === 1 ? "eliminado" : "eliminados"}
                   </strong>
                   <ChevronRight size={15} />
                 </button>
@@ -425,6 +521,7 @@ function App() {
               <End state={state} act={act} onCard={setDetail} />
             ) : state.isHost ? (
               <Narrator
+                choiceDraft={choiceDraft}
                 state={state}
                 act={act}
                 busy={busy}
@@ -432,6 +529,12 @@ function App() {
               />
             ) : (
               <Player
+                messageRead={!newMessage}
+                readMessage={() => setLastMessage(messageKey)}
+                vision={vision}
+                seen={!unread}
+                markSeen={() => setLastRead(visionKey)}
+                choiceDraft={choiceDraft}
                 state={state}
                 send={send}
                 onCard={setDetail}
@@ -1156,187 +1259,143 @@ function Runoff({ state }) {
     </div>
   );
 }
-function Narrator({ state, act, busy, onCard }) {
-  const [targets, setTargets] = useState([]),
-    [reserve, setReserve] = useState(null),
-    [use, setUse] = useState(false);
+function CloseVote({ missing, act, busy }) {
+  const [confirming, setConfirming] = useState(false);
+  function close() {
+    setConfirming(false);
+    act("closeVote");
+  }
+  return (
+    <>
+      <button
+        className="primary full"
+        disabled={busy}
+        id="close-vote"
+        onClick={() => (missing ? setConfirming(true) : close())}
+      >
+        Encerrar votação <ArrowRight size={18} />
+      </button>
+      {confirming && (
+        <Modal title="Encerrar a votação?" onClose={() => setConfirming(false)}>
+          <div className="early-vote">
+            <p role="status">
+              {missing === 0
+                ? "Todos votaram."
+                : missing === 1
+                  ? "Ainda falta um voto."
+                  : `Ainda faltam ${missing} votos.`}{" "}
+              Depois de encerrares, ninguém poderá alterar o resultado.
+            </p>
+            <button
+              className="primary full"
+              onClick={() => setConfirming(false)}
+            >
+              Continuar a votação
+            </button>
+            <button className="secondary full" onClick={close} disabled={busy}>
+              Confirmar fecho
+            </button>
+          </div>
+        </Modal>
+      )}
+    </>
+  );
+}
+
+function Narrator({ state, act, busy, onCard, choiceDraft }) {
   const step = state.step;
+  const bond = isBond(step?.id);
+  const witch = isPotion(step?.id);
+  const seer = step?.id === "vidente";
+  const guided = !!step && step.id !== "alcateia";
+  const otherRole = guided && !bond && !witch && !seer;
   const eligibleVoters = state.players.filter(
     (p) => p.alive && !p.jailed,
   ).length;
-  useEffect(() => {
-    setTargets([]);
-    setReserve(null);
-    setUse(false);
-  }, [step?.id, state.round, state.phase]);
-  const select = (id) =>
-    setTargets((prev) =>
-      prev.includes(id)
-        ? prev.filter((x) => x !== id)
-        : step?.count === 1
-          ? [id]
-          : prev.length < (step?.count || 1)
-            ? [...prev, id]
-            : prev,
-    );
   return (
     <div className="game-grid">
-      <section className="panel narrative-panel">
-        {state.feedback && (
-          <div className="secret-feedback">
-            <EyeOff size={18} />
-            <div>
-              <strong>
-                Resultado enviado em segredo
-                {state.feedbackFor ? ` a ${state.feedbackFor}` : ""}
-              </strong>
-              <p>{state.feedback}</p>
-              <small>
-                O jogador pode consultar o resultado nas suas informações
-                secretas.
-              </small>
-            </div>
-          </div>
+      <section
+        className={
+          "panel narrative-panel" +
+          (bond
+            ? " guided-call bond-host"
+            : witch
+              ? " guided-call witch-host"
+              : seer
+                ? " guided-call seer-host"
+                : otherRole
+                  ? " guided-call role-host"
+                  : "")
+        }
+      >
+        {state.feedback &&
+          (state.phase === "night" ||
+            (state.phase === "day" && !state.voted)) && (
+            <SeerDelivery
+              key={state.round + ":" + (step?.id || state.phase)}
+              state={state}
+            />
+          )}
+        {otherRole && (
+          <RoleMonitor key={state.powerTurn?.key || step.id} state={state} />
         )}
-        <NarratorScript state={state} />
+        {seer && <SeerMonitor state={state} />}
+        {witch && (
+          <WitchMonitor key={state.powerTurn?.key || step.id} state={state} />
+        )}
+        {bond && state.powerTurn && (
+          <BondProgress key={state.powerTurn.key} state={state} />
+        )}
+        {!step && state.phase === "day" && !state.badgeElection && (
+          <Transfer state={state} />
+        )}
+        {step?.id !== "alcateia" && <NarratorScript state={state} />}
         {state.badgeElection ? (
           <BadgeElection state={state} act={act} busy={busy} />
         ) : step ? (
           <>
-            <div className="narration-heading narrator-action-heading">
-              <span className="narration-icon">
-                {step.id === "alcateia" ? (
-                  <Moon size={34} />
-                ) : step.id === "cacador" ? (
-                  <Flame size={34} />
-                ) : (
-                  <Feather size={34} />
-                )}
-              </span>
-              <h2>“{step.title}”</h2>
-              <p>{step.description}</p>
-            </div>
-            {step.actor && (
-              <div className="actor-label">
-                <EyeOff size={15} /> {step.actor}{" "}
-                <span>· Só o narrador vê esta informação</span>
-              </div>
-            )}
             {state.powerTurn ? (
               <PowerMonitor
+                choiceDraft={choiceDraft}
                 turn={state.powerTurn}
                 state={state}
                 act={act}
                 busy={busy}
               />
-            ) : !step.enabled ? null : (
-              <>
-                {step.id === "alcateia" ? (
-                  <PackPanel state={state} act={act} busy={busy} />
-                ) : step.id === "ladrao" ? (
-                  <div className="reserve-cards">
-                    {step.reserve?.map((id, i) => (
-                      <button
-                        key={i}
-                        className={reserve === i ? "selected" : ""}
-                        onClick={() => setReserve(reserve === i ? null : i)}
-                      >
-                        <img src={img(id)} alt={role(id).name} />
-                        <span>{role(id).name}</span>
-                      </button>
-                    ))}
-                  </div>
-                ) : step.targets.length > 0 ? (
-                  <>
-                    <div className="target-title">
-                      {step.mandatory
-                        ? "Escolhe"
-                        : "Escolhe ou passa sem usar o poder"}{" "}
-                      {step.count > 1
-                        ? `${step.count} jogadores`
-                        : "um jogador"}
-                    </div>
-                    <div className="target-grid">
-                      {state.players
-                        .filter((p) => step.targets.includes(p.id))
-                        .map((p) => (
-                          <button
-                            key={p.id}
-                            className={`target ${targets.includes(p.id) ? "selected" : ""}`}
-                            onClick={() => select(p.id)}
-                          >
-                            <span className="avatar">{p.name[0]}</span>
-                            <span>
-                              {p.name}
-                              <small>
-                                {role(p.role)?.name}
-                                {p.team === "lobos" &&
-                                role(p.role)?.team !== "lobos"
-                                  ? " · Lobo"
-                                  : ""}
-                              </small>
-                            </span>
-                            {targets.includes(p.id) && <Check size={16} />}
-                          </button>
-                        ))}
-                    </div>
-                  </>
-                ) : null}
-                {["alfa", "herdeira"].includes(step.id) && (
-                  <label className="check-option">
-                    <input
-                      type="checkbox"
-                      checked={use}
-                      onChange={(e) => setUse(e.target.checked)}
-                    />
-                    {step.id === "alfa"
-                      ? "Usar a maldição do Lobo Alfa"
-                      : "A Herdeira quer herdar a carta"}
-                  </label>
-                )}
-              </>
-            )}
+            ) : step.id === "alcateia" ? (
+              <PackPanel state={state} act={act} busy={busy} />
+            ) : null}
             {["alcateia", "lobo-vermelho", "lobo-judas"].includes(step.id) &&
               state.players.some(
                 (p) => p.role === "menina" && p.alive && p.team !== "lobos",
-              ) && (
+              ) &&
+              (state.seen ? (
+                <div className="girl-seen" role="status">
+                  <Check size={18} />
+                  Registado. A Menina será a vítima.
+                </div>
+              ) : (
                 <button
-                  className="text-button"
-                  disabled={state.seen}
+                  className="secondary full catch-girl"
+                  disabled={busy}
                   onClick={() => act("seen")}
                 >
-                  {state.seen
-                    ? "Registado: a Menina será a vítima"
-                    : "A Menina foi vista a espreitar"}
+                  <Eye size={16} /> A Menina foi vista a espreitar
                 </button>
-              )}
+              ))}
             <div className="step-footer">
-              {step.enabled && (
-                <span>Após a confirmação, lê a frase de fecho e continua.</span>
-              )}
               <button
                 className="primary"
-                disabled={
-                  busy ||
-                  !step.canAdvance ||
-                  (!state.powerTurn &&
-                    step.mandatory &&
-                    targets.length !== step.count) ||
-                  (targets.length > 0 && targets.length !== step.count)
-                }
-                onClick={() => {
-                  act(
-                    "advance",
-                    state.powerTurn ? {} : { targets, reserve, use },
-                  );
-                  setTargets([]);
-                }}
+                disabled={busy || !step.canAdvance}
+                onClick={() => act("advance")}
               >
                 {state.powerTurn && !state.powerTurn.ready
                   ? "À espera dos jogadores"
                   : step.id === "alcateia" && !state.pack?.locked
                     ? "À espera da alcateia"
-                    : "Concluir e continuar"}{" "}
+                    : guided
+                      ? "Já li · continuar"
+                      : "Concluir e continuar"}{" "}
                 <ArrowRight size={18} />
               </button>
             </div>
@@ -1359,9 +1418,11 @@ function Narrator({ state, act, busy, onCard }) {
               value={state.voteCount}
               max={eligibleVoters || 1}
             />
-            {state.voteCount < eligibleVoters && (
+            {state.voteCount < eligibleVoters ? (
               <details className="vote-wait">
-                <summary>Quem falta votar?</summary>
+                <summary>
+                  Quem falta votar? · {eligibleVoters - state.voteCount}
+                </summary>
                 <p>
                   {state.players
                     .filter((p) => p.alive && !p.jailed && !state.votes[p.id])
@@ -1369,8 +1430,13 @@ function Narrator({ state, act, busy, onCard }) {
                     .join(" · ")}
                 </p>
               </details>
+            ) : (
+              <div role="status" className="all-voted">
+                <Check size={16} />
+                Todos votaram. Podes encerrar a votação.
+              </div>
             )}
-            <VoteResults key={String(state.runoff)} state={state} />
+            <VoteResults key={"results:" + state.runoff} state={state} />
             {state.players.some((p) => p.offline && p.alive) && (
               <details className="manual-votes">
                 <summary>Registar votos dos jogadores sem telemóvel</summary>
@@ -1407,65 +1473,32 @@ function Narrator({ state, act, busy, onCard }) {
                   ))}
               </details>
             )}
-            <p className="muted small">
-              {state.voteCount === eligibleVoters
-                ? "Todos votaram. Podes encerrar a votação."
-                : `Ainda faltam votos (${state.voteCount}/${eligibleVoters}). Podes fechar sem esperar por todos.`}
-            </p>
-            <button
-              className="primary full"
-              disabled={busy}
-              id="close-vote"
-              onClick={() => act("closeVote")}
-            >
-              Encerrar votação <ArrowRight size={18} />
-            </button>
+            <CloseVote
+              key={"close:" + state.runoff}
+              missing={eligibleVoters - state.voteCount}
+              act={act}
+              busy={busy}
+            />
           </>
         ) : (
           <>
-            <div className="narration-heading">
-              {state.voted ? <Moon size={36} /> : <Sun size={36} />}
-              <h2>
-                {state.voted
-                  ? "A aldeia volta a adormecer."
-                  : "A aldeia acorda."}
-              </h2>
-              <p>
-                {state.voted
-                  ? "A aldeia tomou a sua decisão. É tempo de voltar a fechar os olhos."
-                  : "Conta o que aconteceu esta noite. Dá espaço à discussão, às suspeitas e às defesas."}
-              </p>
-            </div>
-            <div className="morning-news">
-              {state.log
-                .filter((l) => l.round === state.round)
-                .slice(0, 5)
-                .map((l, i) => (
-                  <p key={i}>{l.text}</p>
-                ))}
-            </div>
             {!state.voted && (
               <div className="debate-timer">
                 <Clock size={20} />
-                <Timer end={state.timerEnd} />
+                {state.timerEnd ? (
+                  <Timer end={state.timerEnd} />
+                ) : (
+                  <strong>Debate</strong>
+                )}
                 <button
                   className="secondary small-button"
                   onClick={() =>
                     act("timer", { minutes: state.timerEnd ? null : 3 })
                   }
                 >
-                  {state.timerEnd ? "Parar" : "3 minutos de debate"}
+                  {state.timerEnd ? "Parar" : "Iniciar 3 minutos"}
                 </button>
               </div>
-            )}
-            {!state.badge && (
-              <button
-                className="secondary full"
-                disabled={busy}
-                onClick={() => act("openBadgeElection")}
-              >
-                <Shield size={18} /> Eleger a Insígnia
-              </button>
             )}
             <button
               className="primary full"
@@ -1476,6 +1509,27 @@ function Narrator({ state, act, busy, onCard }) {
               {state.voted ? "Adormecer a aldeia" : "Abrir votação"}{" "}
               <ArrowRight size={18} />
             </button>
+            {!state.badge && (
+              <button
+                className="secondary full"
+                disabled={busy}
+                onClick={() => act("openBadgeElection")}
+              >
+                <Shield size={18} /> Eleger a Insígnia
+              </button>
+            )}
+            <details
+              className="morning-news"
+              key={state.round + ":" + state.voted}
+            >
+              <summary>Últimos acontecimentos</summary>
+              {state.log
+                .filter((l) => l.round === state.round)
+                .slice(0, 5)
+                .map((l, i) => (
+                  <p key={i}>{l.text}</p>
+                ))}
+            </details>
           </>
         )}
       </section>
@@ -1512,7 +1566,18 @@ function Narrator({ state, act, busy, onCard }) {
     </div>
   );
 }
-function Player({ state, send, onCard, busy }) {
+function Player({
+  state,
+  send,
+  onCard,
+  busy,
+  choiceDraft,
+  vision,
+  seen,
+  markSeen,
+  messageRead,
+  readMessage,
+}) {
   const [revealed, setRevealed] = useState(false),
     [instantHide, setInstantHide] = useState(true),
     [target, setTarget] = useState("");
@@ -1521,7 +1586,14 @@ function Player({ state, send, onCard, busy }) {
     if (inbox.current) inbox.current.open = false;
     setInstantHide(true);
     setRevealed(false);
-  }, [state.me?.role, state.phase, state.myAction?.key, state.pack?.round]);
+  }, [
+    state.me?.role,
+    state.me?.team,
+    state.phase,
+    state.myAction?.key,
+    state.pack?.round,
+    state.me?.notices?.length,
+  ]);
   useEffect(() => {
     const hide = () => {
       if (document.hidden) {
@@ -1548,19 +1620,30 @@ function Player({ state, send, onCard, busy }) {
       (!!state.badgeElection?.canVote ||
         (state.phase === "vote" && !state.pendingTieBreak) ||
         !!state.pack));
-  const eventsFirst = activeAction || !me.alive;
+  const eventsFirst =
+    activeAction ||
+    !me.alive ||
+    !!vision ||
+    state.phase !== "night" ||
+    me.awaitingLetter ||
+    me.notices?.at(-1)?.round === state.round;
+  const previous = (me.visions || []).filter((v) => v !== vision);
+  const visionNotes = new Set(me.visions?.map((v) => v.noteIndex));
+  for (const entry of me.notices || [])
+    if (entry.noteIndex != null) visionNotes.add(entry.noteIndex);
+  const notes = me.notes.filter((_, i) => !visionNotes.has(i));
   const pendingVote = target && target !== me.vote;
   const nameOf = (id) => state.players.find((p) => p.id === id)?.name;
-  const privateInbox = me.notes.length > 0 && (
+  const privateInbox = notes.length > 0 && (
     <details
       ref={inbox}
       className="private-inbox"
-      key={`${me.id}:${me.notes.length}`}
+      key={`${me.id}:${notes.length}`}
     >
       <summary>
-        <EyeOff size={16} /> Informações secretas · {me.notes.length}
+        <EyeOff size={16} /> Informações secretas · {notes.length}
       </summary>
-      {me.notes.map((note, i) => (
+      {notes.map((note, i) => (
         <p key={i}>{note}</p>
       ))}
     </details>
@@ -1640,12 +1723,15 @@ function Player({ state, send, onCard, busy }) {
             {me.team === "lobos" ? "Jogas pela alcateia" : "Jogas pela aldeia"}
           </span>
           <p>{r.description}</p>
+          {state.potions && !isPotion(state.myAction?.id) && (
+            <Potions potions={state.potions} />
+          )}
           {me.team !== r.team && (
             <div className="hint">
               Foste convertido em Lobo. Conservas o poder da tua personagem.
             </div>
           )}
-          {me.lover && (
+          {me.lover && state.myAction?.id !== "apaixonados" && (
             <p className="private-note">
               <Heart size={16} /> Estás apaixonado por {me.lover}.
             </p>
@@ -1653,10 +1739,10 @@ function Player({ state, send, onCard, busy }) {
           {me.model && (
             <p className="private-note">O teu Modelo: {me.model}.</p>
           )}
-          {me.notes.length > 0 && (
+          {notes.length > 0 && (
             <details className="private-notes">
               <summary>As tuas informações secretas</summary>
-              {me.notes.map((n, i) => (
+              {notes.map((n, i) => (
                 <p key={i}>{n}</p>
               ))}
             </details>
@@ -1669,11 +1755,30 @@ function Player({ state, send, onCard, busy }) {
     <div className={`player-layout ${eventsFirst ? "has-action" : ""}`}>
       {!eventsFirst && personalCard}
       <section className="player-events panel">
+        {vision && (
+          <SeerAnswer
+            key={state.phase + ":" + vision.noteIndex}
+            vision={vision}
+            seen={seen}
+            markSeen={markSeen}
+            compact={activeAction || state.voted}
+          />
+        )}
+        {!state.myAction && (
+          <Messages
+            key={state.phase}
+            state={state}
+            read={messageRead}
+            onRead={readMessage}
+          />
+        )}
         {state.phase === "vote" && privateInbox}
         {state.badgeElection && me.alive ? (
           <BadgeElection state={state} send={send} busy={busy} />
         ) : state.myAction ? (
           <PowerAction
+            draft={choiceDraft}
+            potions={state.potions}
             key={state.myAction.key}
             action={state.myAction}
             busy={busy}
@@ -1681,11 +1786,16 @@ function Player({ state, send, onCard, busy }) {
           />
         ) : !me.alive ? (
           <>
+            {state.phase === "day" && <Transfer state={state} />}
+            {state.phase === "day" && <PublicResult state={state} />}
             <Skull className="large-icon" size={32} />
             <h2>A aldeia lembra-se de ti.</h2>
             <p>
-              Foste eliminado. Não comuniques com os outros jogadores. Se o
-              Médium te chamar, podes transmitir uma única letra.
+              Foste eliminado. Não comuniques com os outros jogadores.
+              {state.specials.includes("medium") &&
+                state.voted &&
+                state.morning?.verdict === me.name &&
+                " Se o Médium te chamar na próxima noite, podes enviar uma única letra."}
             </p>
           </>
         ) : state.pack ? (
@@ -1697,6 +1807,12 @@ function Player({ state, send, onCard, busy }) {
             >
               <BookOpen size={16} /> Consultar a minha carta
             </button>
+          </>
+        ) : me.awaitingLetter ? null : state.phase === "verdict" ? (
+          <>
+            <Moon className="large-icon" size={32} />
+            <h2>A aldeia aguarda.</h2>
+            <p>A votação terminou. Espera pelo anúncio do narrador.</p>
           </>
         ) : state.phase === "night" ? (
           <>
@@ -1729,7 +1845,7 @@ function Player({ state, send, onCard, busy }) {
             {state.runoff && <Runoff state={state} />}
             <h2 className="vote-title">De quem desconfias?</h2>
             {me.jailed ? (
-              <p>Estás preso. Hoje não podes falar nem votar.</p>
+              <p>Hoje não podes falar nem votar.</p>
             ) : (
               <>
                 <p>
@@ -1756,12 +1872,22 @@ function Player({ state, send, onCard, busy }) {
                             ? "selected"
                             : ""
                         }
+                        disabled={
+                          me.team !== "lobos" &&
+                          me.role === "menino-selvagem" &&
+                          p.name === me.model
+                        }
                         aria-pressed={
                           target === p.id || (!target && me.vote === p.id)
                         }
                         onClick={() => setTarget(p.id)}
                       >
-                        <span>{p.name}</span>
+                        <span>
+                          {p.name}
+                          {me.team !== "lobos" &&
+                            me.role === "menino-selvagem" &&
+                            p.name === me.model && <small> · Modelo</small>}
+                        </span>
                         {(target === p.id || (!target && me.vote === p.id)) && (
                           <Check size={17} />
                         )}
@@ -1806,16 +1932,9 @@ function Player({ state, send, onCard, busy }) {
           </>
         ) : (
           <>
-            <Sun className="large-icon" size={32} />
-            <h2>A aldeia acorda.</h2>
-            <p>
-              {me.jailed
-                ? "Estás preso. Não podes falar nem votar hoje."
-                : me.immune
-                  ? "Hoje tens imunidade: não podes receber votos."
-                  : "Escuta as notícias. Observa as reações. E escolhe bem em quem confiar."}
-            </p>
-            <Timer end={state.timerEnd} />
+            <Transfer state={state} />
+            <PublicResult state={state} />
+            {!state.voted && <Timer end={state.timerEnd} />}
           </>
         )}
         {activeAction && !state.pack && (
@@ -1826,13 +1945,24 @@ function Player({ state, send, onCard, busy }) {
             <BookOpen size={16} /> Consultar a minha carta
           </button>
         )}
+        {state.myAction && (
+          <Messages
+            key={"messages:" + (state.myAction?.key || state.phase)}
+            state={state}
+            read={messageRead}
+            onRead={readMessage}
+          />
+        )}
+        <Messages state={state} archive />
+        {!!previous.length && <VisionHistory visions={previous} />}
         {state.phase !== "vote" && privateInbox}
         {state.phase !== "night" && (
-          <div className="player-news">
+          <details className="player-news">
+            <summary>Últimos acontecimentos</summary>
             {state.log.slice(0, 5).map((l, i) => (
               <p key={i}>{l.text}</p>
             ))}
-          </div>
+          </details>
         )}
         <div className="player-help">
           <BookOpen size={18} />
@@ -2044,11 +2174,7 @@ function Notes({ state, act }) {
                       .
                     </small>
                   )}
-                  {state.privatePlayers
-                    ?.find((q) => q.id === p.id)
-                    ?.notes.map((n, i) => (
-                      <small key={i}>{n}</small>
-                    ))}
+                  <PrivateNotes player={p} state={state} />
                 </div>
               ))}
             {state.phase === "lobby" && (
@@ -2122,7 +2248,9 @@ function End({ state, act, onCard }) {
   return (
     <section className="ending">
       <div className="ending-emblem">
-        {state.winner?.team === "casal" ? (
+        {state.winner?.team === "bebado" ? (
+          <Crown size={45} />
+        ) : state.winner?.team === "casal" ? (
           <Heart size={45} />
         ) : state.winner?.team === "lobos" ? (
           <Moon size={45} />
@@ -2132,6 +2260,7 @@ function End({ state, act, onCard }) {
       </div>
       <span className="eyebrow">A história chegou ao fim</span>
       <h2>{state.winner?.title}</h2>
+      <FinalMoment state={state} />
       <p>Os segredos já podem sair à luz.</p>
       {lovers.length > 0 && (
         <div className="hint" role="note">
@@ -2150,7 +2279,7 @@ function End({ state, act, onCard }) {
       <div className="end-roster">
         {state.players.map((p, i) => (
           <button
-            style={{ "--reveal-delay": Math.min(i, 12) * 45 + "ms" }}
+            style={{ "--reveal-delay": Math.floor(i / 3) * 50 + "ms" }}
             key={p.id}
             onClick={() => onCard(role(p.role))}
           >

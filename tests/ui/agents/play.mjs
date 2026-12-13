@@ -150,6 +150,45 @@ async function create(i) {
     .tap();
   await p.locator(".room-code strong").waitFor();
 }
+
+// Rebuild the private notes from this player's screen on each ballot. Reading
+// the same night again during a runoff must not double its weight in memory.
+async function readSeerNotes(page) {
+  const notes = [];
+  async function readResult(area, hide) {
+    const result = area.locator(".vision-result");
+    await result.waitFor();
+    const note = (await result.innerText()).replace(/\s+/g, " ").trim();
+    await area.getByRole("button", { name: hide, exact: true }).tap();
+    await result.waitFor({ state: "hidden" });
+    assert.match(note, /\bP\d+\b.* é (Lobo|Aldeão)\b/i);
+    return note;
+  }
+  const history = page.locator(".seer-history");
+  if (await history.count()) {
+    const closed = (await history.getAttribute("open")) === null;
+    if (closed) await history.locator("summary").tap();
+    const nights = history.getByRole("button", { name: /^Noite \d+/ });
+    for (const button of await nights.all()) {
+      const round = Number((await button.innerText()).match(/\d+/)[0]);
+      await button.tap();
+      notes[round] = await readResult(
+        page.getByRole("dialog"),
+        "Ocultar a resposta",
+      );
+    }
+    if (closed) await history.locator("summary").tap();
+  }
+  const answer = page.locator(".seer-answer");
+  if (await answer.count()) {
+    await answer
+      .getByRole("button", { name: /^(Revelar|Rever) a visão$/ })
+      .tap();
+    notes.push(await readResult(answer, "Ocultar a visão"));
+  }
+  return notes.filter(Boolean);
+}
+
 await create(0);
 const h = pages[0],
   code = await h.locator(".room-code strong").innerText();
@@ -364,29 +403,36 @@ async function run() {
     await report(0, title.slice(0, 40), ".narrator-script");
     for (const i of await active(".power-action:not(:has(.power-receipt))")) {
       const p = pages[i],
-        area = p.locator(".power-action"),
-        says = await area.innerText();
-      if (await btn(i, "Compreendi").count()) {
-        s.memory[i].mate = Number(says.match(/par é P(\d+)/)?.[1]);
+        area = p.locator(".power-action");
+      const needsReveal = await area
+        .getByRole("button", {
+          name: "Revelar o meu par",
+          exact: true,
+        })
+        .isVisible();
+      // Older builds show the partner immediately on this same call.
+      const partner = area.locator(".lover-reveal strong");
+      if (needsReveal || (await partner.isVisible())) {
+        if (needsReveal) await click(i, "Revelar o meu par");
+        await partner.waitFor();
+        const mate = names.indexOf((await partner.innerText()).trim());
+        assert(mate > 0 && mate !== i, "Par inválido no ecrã dos Apaixonados");
+        s.memory[i].mate = mate;
         await shot(i, "lover" + i);
         await click(i, "Compreendi");
         continue;
       }
+      const says = await area.innerText();
       const kind = {
         Cupido: "cupid",
         Vidente: "seer",
         Caçador: "hunter",
-        Bruxa: /veneno|envenena/i.test(says) ? "poison" : "heal",
+        Bruxa: /poção venenosa|envenena/i.test(says) ? "poison" : "heal",
       }[role(i)];
       const arr = await options(i);
-      if (kind === "seer" && i !== 6) {
-        assert.equal(
-          await area
-            .locator(".seer-eye")
-            .evaluate((e) => getComputedStyle(e).animationName),
-          "open-eye",
-        );
-        await delay(460);
+      if (kind === "seer") {
+        await p.locator(".seer-action .seer-eye.closed").waitFor();
+        assert.equal(await area.locator(".vision-result").count(), 0);
       }
       save(
         i,
@@ -451,8 +497,14 @@ async function run() {
         .getByRole("button", { name: /^Confirmar escolha definitiva/ })
         .tap();
       await area.locator(".power-receipt").waitFor();
-      if (potion?.type === "use") await delay(680);
-      assert.equal(await area.locator(".confirmed-choice").innerText(), label);
+      if (potion?.type === "use") await delay(1150);
+      const isPotionSaved =
+        potion?.type === "save" &&
+        (await area.locator(".elixir.sealed").count());
+      assert.equal(
+        await area.locator(".confirmed-choice").innerText(),
+        isPotionSaved ? "Poção guardada" : label,
+      );
       assert(!(await area.innerText()).includes("É a tua vez"));
       assert((await area.innerText()).includes("A aguardar o narrador"));
       if (r === 1 || kind === "hunter")
@@ -575,18 +627,27 @@ async function run() {
         voters.map(async (i) => {
           const p = pages[i],
             mem = s.memory[i];
-          if (await p.locator(".player-news").count())
-            mem.news = await p.locator(".player-news").innerText();
+          const news = p.locator(".player-news");
+          if (await news.count()) {
+            const toggle = news.locator("summary");
+            const closed = (await toggle.count()) && (await news.getAttribute("open")) === null;
+            if (closed) await toggle.tap();
+            mem.news = (await news.locator("p").allInnerTexts()).join("\n");
+            if (closed) await toggle.tap();
+          }
+          const notes = [];
           const box = p.locator(".private-inbox");
           if (await box.count()) {
             if ((await box.getAttribute("open")) === null)
               await box.locator("summary").tap();
-            mem.notes = await box.innerText();
+            notes.push(await box.innerText());
             if (r === 1) {
               await shot(i, "inbox" + r);
             }
             await box.locator("summary").tap();
           }
+          if (role(i) === "Vidente") notes.push(...(await readSeerNotes(p)));
+          if (notes.length) mem.notes = notes.join("\n");
           choices[i] = await options(i, ".day-candidates button");
         }),
       );
@@ -762,6 +823,7 @@ async function run() {
     await delay(80);
     let found = false;
     for (const x of [
+      "Já li · continuar",
       "Concluir e continuar",
       "Abrir votação",
       "Adormecer a aldeia",
@@ -792,11 +854,14 @@ async function run() {
     if (!found) {
       await delay(500);
       if (await h.locator(".ending,.vote-title,.pack-panel").count()) continue;
-      if (!(await btn(0, "Concluir e continuar").count()))
+      const next = (await btn(0, "Já li · continuar").count())
+        ? "Já li · continuar"
+        : "Concluir e continuar";
+      if (!(await btn(0, next).count()))
         throw Error(
           (await h.locator(".narrative-panel").innerText()).slice(-450),
         );
-      await click(0, "Concluir e continuar");
+      await click(0, next);
     }
   }
 }
