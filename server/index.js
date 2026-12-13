@@ -2,7 +2,7 @@ import http from "node:http";
 import { openStore } from "./storage.js";
 import os from "node:os";
 import { WebSocketServer } from "ws";
-import { randomInt } from "node:crypto";
+import { createHash, randomInt } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { createReadStream } from "node:fs";
@@ -45,6 +45,37 @@ async function commit(g) {
     throw Error("Não foi possível guardar a jogada. Tenta novamente.");
   }
   rooms.set(g.code, g);
+}
+
+// Called inside the same serial queue as commit. A retry can arrive on a
+// different socket, including while the first write is still in progress.
+async function createOrRecoverRoom({ name, createKey }) {
+  const title =
+    String(name || "")
+      .trim()
+      .slice(0, 40) || "A tua aldeia";
+  let digest;
+  // Older clients send no key. A key is a private recovery credential, never
+  // a room code, a public request ID or a field in a player's projection.
+  if (createKey !== undefined) {
+    if (typeof createKey !== "string" || !/^[0-9a-f]{64}$/.test(createKey))
+      throw Error("Pedido de criação inválido.");
+    digest = createHash("sha256").update(createKey).digest("hex");
+    for (const room of rooms.values()) {
+      if (room.creationHash !== digest) continue;
+      if (room.name !== title) throw Error("O nome da aldeia mudou.");
+      return room;
+    }
+  }
+  if (rooms.size >= 2000) throw Error("O servidor está cheio.");
+  let code;
+  do {
+    code = String(randomInt(100000, 1000000));
+  } while (rooms.has(code));
+  const room = createGame(code, title);
+  if (digest) room.creationHash = digest;
+  await commit(room);
+  return room;
 }
 const vite = production
   ? null
@@ -221,25 +252,15 @@ wss.on("connection", (ws, req) => {
         message: "Demasiados pedidos. Aguarda alguns segundos.",
       });
     operations = operations.then(async () => {
+      let m;
       try {
-        const m = JSON.parse(raw);
+        m = JSON.parse(raw);
         let g;
         if (m.type === "create") {
-          if (rooms.size >= 2000) throw Error("O servidor está cheio.");
-          let code;
-          do {
-            code = String(randomInt(100000, 1000000));
-          } while (rooms.has(code));
-          g = createGame(
-            code,
-            String(m.name || "")
-              .trim()
-              .slice(0, 40),
-          );
-          await commit(g);
-          ws.code = code;
+          g = await createOrRecoverRoom(m);
+          ws.code = g.code;
           ws.token = g.host;
-          send(ws, { type: "session", code, token: g.host });
+          send(ws, { type: "session", code: g.code, token: g.host });
         } else if (m.type === "join") {
           g = structuredClone(rooms.get(String(m.code)));
           if (!g)
@@ -290,7 +311,11 @@ wss.on("connection", (ws, req) => {
         }
         broadcast(g);
       } catch (e) {
-        send(ws, { type: "error", message: e.message });
+        send(ws, {
+          type: "error",
+          message: e.message,
+          ...(m?.type === "resume" && { invalidSession: true }),
+        });
       }
     });
   });

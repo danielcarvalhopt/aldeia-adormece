@@ -682,6 +682,21 @@ summary {
 .modal form > .primary {
   margin-top: 10px;
 }
+.modal form > .primary:disabled {
+  opacity: 1;
+  color: #dce8f2;
+  background: #30495c;
+  box-shadow: none;
+}
+.modal .form-error {
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  color: #ffd2be;
+  background: #482e31;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
 .code-input {
   font-size: 28px;
   letter-spacing: 0.35em;

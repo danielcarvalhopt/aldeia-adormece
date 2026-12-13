@@ -48,6 +48,7 @@ import { ROLES, role, wolfCount, MODES, NORMAL } from "./game-data";
 import PackPanel, { packReminder } from "./PackPanel";
 import credits from "./credits.json";
 import { readSession, saveSession } from "./session";
+import { newCreationKey, openRoomConnection } from "./room-connection.js";
 import { PowerAction, PowerMonitor, RoleMonitor } from "./PowerAction";
 import PrivateScreen from "./PrivateScreen";
 import { BondProgress, isBond } from "./Bond";
@@ -190,93 +191,48 @@ function App() {
     messageKey,
     state?.me?.awaitingLetter,
   ]);
-  const paused = useRef(false);
-  const ws = useRef(),
-    sessionRef = useRef(session),
+  const connection = useRef(),
     audio = useRef(),
     [music, setMusic] = useState(false),
     [volume, setVolume] = useState(0.35);
   useEffect(() => {
-    sessionRef.current = session;
     saveSession(sessionStorage, localStorage, session);
   }, [session]);
   useEffect(() => {
-    let stopped = false,
-      retry;
-    function connect() {
-      const socket = new WebSocket(
-        `${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}/ws`,
-      );
-      ws.current = socket;
-      socket.onopen = () => {
-        setConnected(true);
-        if (sessionRef.current)
-          socket.send(
-            JSON.stringify({ type: "resume", ...sessionRef.current }),
-          );
-      };
-      socket.onmessage = (e) => {
-        const m = JSON.parse(e.data);
-        setBusy(false);
-        if (m.type === "session") {
-          sessionRef.current = { code: m.code, token: m.token };
-          setSession(sessionRef.current);
-          setModal(null);
-          setTab("game");
-        }
-        if (m.type === "state" && !paused.current) setState(m.state);
-        if (m.type === "error") {
-          setError(m.message);
-          if (/Session|Sessão|já não está/.test(m.message)) {
-            setSession(null);
-            setState(null);
-          }
-        }
-        if (m.type === "revoked") {
-          setSession(null);
-          setState(null);
-          setError("O narrador retirou-te desta aldeia.");
-        }
-      };
-      socket.onclose = () => {
-        setConnected(false);
-        setBusy(false);
-        if (!stopped) retry = setTimeout(connect, 2000);
-      };
-    }
-    connect();
-    return () => {
-      stopped = true;
-      clearTimeout(retry);
-      ws.current?.close();
-    };
+    const client = openRoomConnection({
+      initialSession: session,
+      setSession,
+      setConnected,
+      setBusy,
+      setError,
+      setState,
+      onEntry() {
+        setModal(null);
+        setTab("game");
+      },
+    });
+    connection.current = client;
+    return () => client.close();
   }, []);
   useEffect(() => {
     const code = new URLSearchParams(location.search).get("sala");
     if (code && !session) setModal({ type: "join", code });
   }, []);
+  const entryForm = modal?.type === "create" || modal?.type === "join";
   useEffect(() => {
-    if (!error) return;
+    if (!error || entryForm) return;
     const t = setTimeout(() => setError(""), 7000);
     return () => clearTimeout(t);
-  }, [error]);
+  }, [error, entryForm]);
   useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(""), 2500);
     return () => clearTimeout(t);
   }, [toast]);
-  function send(data) {
-    if (["resume", "join", "create"].includes(data.type))
-      paused.current = false;
-    if (ws.current?.readyState !== 1) {
-      setError(
-        "A ligação está a ser restabelecida. Tenta novamente dentro de instantes.",
-      );
-      return;
-    }
-    setBusy(true);
+  const send = (data) => connection.current.send(data);
+  function openForm(type) {
     setError("");
-    ws.current.send(JSON.stringify(data));
+    setModal({ type });
   }
   const act = (action, data = {}) => send({ type: "action", action, data });
   async function toggleMusic() {
@@ -400,8 +356,8 @@ function App() {
       )}
       {!state ? (
         <Landing
-          onCreate={() => setModal({ type: "create" })}
-          onJoin={() => setModal({ type: "join" })}
+          onCreate={() => openForm("create")}
+          onJoin={() => openForm("join")}
           onRules={() => setModal({ type: "rules" })}
           onCard={setDetail}
           onCards={showCards}
@@ -567,7 +523,7 @@ function App() {
           O jogo & os seus autores <ArrowRight size={13} />
         </button>
       </footer>
-      {(error || toast) && (
+      {!entryForm && (error || toast) && (
         <div
           className={`toast ${error ? "error" : ""}`}
           role={error ? "alert" : "status"}
@@ -596,18 +552,24 @@ function App() {
               catalogue: "Quem vive na aldeia?",
             }[modal.type]
           }
-          onClose={() => setModal(null)}
+          onClose={() => {
+            connection.current.cancelEntry();
+            setError("");
+            setModal(null);
+          }}
           wide={modal.type === "catalogue"}
         >
           {modal.type === "create" ? (
             <CreateForm
-              onSubmit={(name) => send({ type: "create", name })}
+              onSubmit={(data) => send({ type: "create", ...data })}
+              error={error}
               busy={busy}
               connected={connected}
             />
           ) : modal.type === "join" ? (
             <JoinForm
               code={modal.code}
+              error={error}
               onSubmit={(data) => send({ type: "join", ...data })}
               busy={busy}
               connected={connected}
@@ -628,7 +590,7 @@ function App() {
               <button
                 className="primary full"
                 onClick={() => {
-                  paused.current = true;
+                  connection.current.pause();
                   setState(null);
                   setModal(null);
                 }}
@@ -868,13 +830,18 @@ function Modal({ title, onClose, children, wide = false }) {
     </dialog>
   );
 }
-function CreateForm({ onSubmit, busy, connected }) {
+function CreateForm({ onSubmit, busy, connected, error }) {
+  const intent = useRef(null);
   const [name, setName] = useState("");
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        onSubmit(name || "A nossa aldeia");
+        if (busy || !connected) return;
+        const title = name.trim() || "A nossa aldeia";
+        if (intent.current?.name !== title)
+          intent.current = { name: title, createKey: newCreationKey() };
+        onSubmit(intent.current);
       }}
     >
       <p>Tu contas a história. Os teus amigos tentam sobreviver-lhe.</p>
@@ -882,6 +849,7 @@ function CreateForm({ onSubmit, busy, connected }) {
         Nome da aldeia
         <input
           autoFocus
+          readOnly={busy}
           maxLength={40}
           placeholder="A nossa aldeia"
           value={name}
@@ -895,13 +863,28 @@ function CreateForm({ onSubmit, busy, connected }) {
           narrador não conta como jogador.
         </span>
       </div>
+      {error && (
+        <div className="form-error" role="alert">
+          {error}
+        </div>
+      )}
       <button className="primary full" disabled={busy || !connected}>
-        Criar aldeia <ArrowRight size={18} />
+        {!connected && <WifiOff size={17} aria-hidden="true" />}
+        <span aria-live="polite">
+          {!connected
+            ? busy
+              ? "A restabelecer a ligação…"
+              : "A ligar…"
+            : busy
+              ? "A criar aldeia…"
+              : "Criar aldeia"}
+        </span>
+        {!busy && connected && <ArrowRight size={18} />}
       </button>
     </form>
   );
 }
-function JoinForm({ code, onSubmit, busy, connected }) {
+function JoinForm({ code, onSubmit, busy, connected, error }) {
   const [room, setRoom] = useState(code || ""),
     [name, setName] = useState("");
   return (
@@ -935,6 +918,11 @@ function JoinForm({ code, onSubmit, busy, connected }) {
           onChange={(e) => setName(e.target.value)}
         />
       </label>
+      {error && (
+        <div className="form-error" role="alert">
+          {error}
+        </div>
+      )}
       <button className="primary full" disabled={busy || !connected}>
         Entrar na aldeia <ArrowRight size={18} />
       </button>

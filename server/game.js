@@ -1096,6 +1096,7 @@ export function action(g, type, data = {}) {
     case "reset": {
       const fresh = createGame(g.code, g.name);
       fresh.host = g.host;
+      if (g.creationHash) fresh.creationHash = g.creationHash;
       fresh.players = g.players.map((p) => ({
         id: p.id,
         token: p.token,
