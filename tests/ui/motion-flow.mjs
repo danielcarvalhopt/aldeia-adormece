@@ -1,11 +1,12 @@
-// Disposable local room. All actions use the same controls as the players.
-import { chromium } from "playwright-core";
+// Disposable room. All actions use the same controls as the players.
+import { chromium, webkit } from "playwright-core";
 import { witchAction, checkPotion } from "./witch.mjs";
 import assert from "node:assert/strict";
 const base = process.env.BASE_URL || "http://127.0.0.1:3018";
-const browser = await chromium.launch({
-  executablePath: process.env.CHROME_PATH,
-});
+const browser =
+  process.env.QA_BROWSER === "webkit"
+    ? await webkit.launch({ executablePath: process.env.QA_WEBKIT })
+    : await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const pages = [];
 const button = (p, name) => p.getByRole("button", { name, exact: true });
 const tap = async (p, name) => button(p, name).tap();

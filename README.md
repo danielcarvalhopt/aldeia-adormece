@@ -49,7 +49,7 @@ A última validação local teve **143 testes Node aprovados**, incluindo regras
 
 O [CI](.github/workflows/ci.yml) corre em Linux nos pushes para `master` e nas pull requests. Compila, testa e produz o artefacto `azure-app` (`aldeia.zip`), retido durante 7 dias; **não publica automaticamente**.
 
-A revisão mobile cobriu narrador e jogadores em Chromium e, separadamente, Safari no simulador iPhone 17e com teclado de software aberto. O teste nativo percorre criação/entrada, notas, pesquisa e detalhe de cartas. Requer macOS, Xcode, runtime iOS e a gem `xcodeproj`; não corre no CI Linux. [Preparação, comando XCTest/simctl e limites da validação](docs/MOBILE-QA.md#safari-ios--teclado-e-formulários-7-de-dezembro-de-2026).
+A revisão mobile cobriu Chromium e WebKit, além do Safari no simulador iOS 27.2. No iPhone 17e verificámos os formulários com teclado aberto, as notas e a consulta de cartas. No iPhone 18 Pro verificámos o guião do narrador, o consenso da alcateia e a mudança do voto pelo jogador. Requer macOS, Xcode, runtime iOS e a gem `xcodeproj`; não corre no CI Linux. [Preparação, comando XCTest/simctl e limites da validação](docs/MOBILE-QA.md#repetir-os-testes-de-safari).
 
 ## Experiência
 
@@ -117,14 +117,9 @@ Coordenação e grafismo: André do Estaminé. Banda sonora: João Neves. Os 23 
 
 A app está publicada no Azure App Service Linux, partilhando o plano B1 existente `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Usa Node 24, HTTPS/WSS, **uma instância e um processo Node**, com dados privados persistentes em `/home/aldeia-data`.
 
-Estado verificado em **12 de dezembro de 2026**.
+A versão de **13 de dezembro de 2026** usa o [commit `2b53342`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/2b53342b5833426f1ab3426007f03f780403605c) no servidor e no cliente. Inclui as [novas interações e animações das cartas](docs/UI-MOTION-QA.md), o consenso da alcateia, a confirmação do fecho antecipado da votação e a correção da segunda vítima do Lobo Vermelho. **Recarregar a página** para receber a atualização.
 
-| Componente | Versão publicada |
-| --- | --- |
-| Interface | `9c621e10863676fa120c770b9f71259f23268f26` |
-| Servidor | `9c621e10863676fa120c770b9f71259f23268f26` |
-
-Publicámos o pacote completo para atualizar a regra das poções e a interface. **Recarregar a página** para receber os novos ficheiros. O [CI da versão](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49029306905) passou 96 testes e duas integrações contra o ZIP. Confirmámos os SHA-256 públicos do HTML, do JavaScript e do CSS, a resposta de saúde e uma partida pública completa com oito jogadores.
+O [CI 49047216371](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49047216371) passou os 143 testes e as duas integrações do pacote. Confirmámos a saúde do serviço, os SHA-256 do HTML, JS e CSS públicos, uma partida completa com oito jogadores e 77 decisões por WSS e os [testes no Safari iOS](docs/MOBILE-QA.md#safari-no-azure-em-13-de-dezembro-de-2026).
 
 A [nova série de 15 partidas](docs/UI-WITCH-QA.md) valida as cinco melhorias. A [série anterior](docs/UI-15-GAMES-QA.md) detalha os resultados por dimensão e a correção da automação da Bruxa. O [ensaio de votação com 20 agentes](docs/UI-MOTION-QA.md) descreve as duas partidas, os cinco estilos de decisão e os testes de interface. O [procedimento Safari](docs/MOBILE-QA.md#teclado-de-software-no-device-hub) explica como ativar o teclado no simulador.
 

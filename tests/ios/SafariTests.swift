@@ -55,7 +55,14 @@ final class SafariTests: XCTestCase {
     capture("04-save-notes-visible")
     safari.buttons["Guardar notas"].tap()
     XCTAssertTrue(safari.buttons["Notas guardadas"].waitForExistence(timeout: 5))
-    if safari.buttons["Done"].exists { safari.buttons["Done"].tap() }
+    // Saving can dismiss the keyboard while Safari still exposes Done.
+    // Let the transition finish before attempting a manual dismissal.
+    let done = safari.buttons["Done"]
+    if !done.waitForNonExistence(timeout: 2) {
+      done.tap()
+      XCTAssertTrue(done.waitForNonExistence(timeout: 5))
+    }
+    XCTAssertTrue(safari.buttons["A partida"].waitForExistence(timeout: 5))
     safari.buttons["A partida"].tap()
     safari.buttons["Bloco de notas"].tap()
     XCTAssertEqual(notes.value as? String, "Nota escrita no Safari com teclado aberto")

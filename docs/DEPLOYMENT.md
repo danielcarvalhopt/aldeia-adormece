@@ -2,7 +2,42 @@
 
 Usa a subscrição Azure existente e partilha o plano Linux B1 `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Branch principal: `master`. App: https://aldeia-adormece-dc.azurewebsites.net.
 
-## Estado publicado — 12 de dezembro de 2026
+## Estado publicado em 13 de dezembro de 2026
+
+A [app no Azure](https://aldeia-adormece-dc.azurewebsites.net) usa a interface e o servidor do [commit `2b53342`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/2b53342b5833426f1ab3426007f03f780403605c) da `master`. Esta publicação inclui o guião e os controlos de votação, as animações e mensagens privadas das cartas, o consenso da alcateia e a correção da segunda vítima do Lobo Vermelho. **Recarregar as páginas que já estavam abertas** para usar a nova interface. A [galeria de vídeos](UI-MOTION-QA.md) fica no repositório, fora do pacote de produção.
+
+O [CI 49047216371](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49047216371) passou os 143 testes e as duas integrações do ZIP em Linux. Repetimos as duas integrações no pacote descarregado. A interface, o servidor e o código de `ws` coincidiram com os do ensaio local. Só diferiram metadados de instalação em `node_modules/ws/package.json`. A versão de `ws` era 8.23.1 em ambos. Publicámos o ZIP do CI sem alterações.
+
+- Pacote arquivado em `output/deploy/ci-49047216371/aldeia.zip`, SHA-256 `e01eae46e98f742f0c7ec955420557e300293be9d5a8ec06e687bb92556d710a`.
+- Operação Azure `313c079a-0de6-4d5d-9d3d-01da18809267`, concluída às 00:45:43 UTC com `status: 4` e `complete: true`.
+- A última escrita em `rooms.json` antes da publicação foi às 21:44:02 UTC de 12 de dezembro. Verificámos apenas a data, que serve de indicador de atividade e não permite contar ligações abertas. Parámos apenas a app às 00:45 UTC e voltámos a iniciá-la após a instalação. Os dados mantiveram-se em `/home/aldeia-data`, sem migração.
+
+| Ficheiro | SHA-256 do pacote e da resposta pública |
+| --- | --- |
+| `index.html` | `73397cb396f6cc33039880a29dd8ab0c1782543c0845e30332eb037ac85cb7c8` |
+| `assets/index-C8OIeL_6.js` | `e782210617bff03bbc854d08f3ca4bf8d07aa95c3722f53d6dba41a6f9ef7bd8` |
+| `assets/index-Zo49ezDJ.css` | `7f048487e34ce8e3da8cc0ffde8e2829235567ba6e34de3235d74f31321b2b2a` |
+
+### Verificação da publicação
+
+O Azure confirmou o arranque às 00:47:01 UTC. Durante o arranque houve uma resposta 503 e pedidos que excederam o limite de oito segundos. Às 00:47:02 UTC, `/health` respondeu HTTP 200 com `{"ok":true}`. Repetimos a sondagem e confirmámos os três ficheiros da tabela. As outras três aplicações estavam em execução antes e depois da publicação.
+
+- Uma sala de teste com narrador e oito clientes WSS chegou ao final com 77 decisões. Verificámos consenso, eleição da Insígnia, desempate, limpeza do temporizador, exportação do histórico e ausência do histórico privado nas respostas aos jogadores.
+- Cinco imagens de cartas coincidiram com os originais. A música respondeu a um pedido parcial com HTTP 206 e os primeiros 128 bytes corretos.
+- O [ensaio no Safari](MOBILE-QA.md#safari-no-azure-em-13-de-dezembro-de-2026) cobriu a criação da sala, as notas privadas, a entrada como jogador e a consulta de cartas, incluindo os teclados de texto e numérico. No iPhone 18 Pro simulado, o narrador acompanhou a alcateia, a Vidente e a votação. Noutra sala, um jogador confirmou o consenso, revelou a carta de Lobeco e mudou o voto. As três execuções em Safari produziram 30 capturas. Dois percursos adicionais em WebKit passaram com as poções da Bruxa, o Caçador e o empate repetido.
+
+### Reversão desta publicação
+
+Se a aplicação não arrancar ou falhar uma operação essencial, confirmar o estado e os logs, guardar o diagnóstico e repor o **pacote integral anterior**. A interface e a lógica do servidor mudaram em conjunto. O ZIP anterior de `9c621e1` foi verificado antes da publicação. A partir da raiz do projeto, validar a cópia arquivada e seguir os passos da publicação integral com esta pasta.
+
+```sh
+CI_DIR=output/deploy/ci-49029306905
+echo "8c3e7631ae15b53960845360a7ab9b886b0b7abb7e89d1d2636160462d9af0c5  $CI_DIR/aldeia.zip" | shasum -a 256 -c -
+```
+
+Não prosseguir se a verificação falhar. Preservar os dados das salas e repetir as verificações de saúde, recursos e jogo com os valores da versão anterior.
+
+## Histórico da publicação integral de 12 de dezembro de 2026
 
 A interface e o servidor correspondem ao commit `9c621e10863676fa120c770b9f71259f23268f26`. O [CI 49029306905](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49029306905) passou os 96 testes e as duas integrações do pacote. A publicação integral incluiu a regra das poções. Não houve migração do armazenamento. O ZIP do CI coincidiu com os diretórios locais `server` e `dist` usados nas [15 partidas](UI-WITCH-QA.md).
 
@@ -143,7 +178,7 @@ Com GitHub CLI autenticado no repositório, descarregar o artefacto do run
 pretendido (o exemplo usa a versão mais recente da interface):
 
 ```sh
-CI_RUN=49029306905
+CI_RUN=49047216371
 CI_DIR="output/deploy/ci-$CI_RUN"
 gh run view "$CI_RUN" --json headSha,status,conclusion
 gh run download "$CI_RUN" --name azure-app --dir "$CI_DIR"
@@ -197,6 +232,8 @@ az deployment group create --resource-group rg-socios-arcum \
   --template-file infra/azure.bicep --parameters infra/azure.bicepparam
 ```
 
+Antes de parar, confirmar o pacote de recuperação e verificar se há partidas em curso. A data da última escrita no ficheiro das salas ajuda a identificar atividade recente. Não é preciso descarregar o ficheiro nem expor os tokens. Se houver atividade, adiar a interrupção até que a mesa termine.
+
 Numa janela sem partidas, publicar o ZIP validado. Parar explicitamente esta
 app evita dois processos escritores durante a substituição da versão:
 
@@ -205,8 +242,11 @@ set -e
 az webapp stop --resource-group rg-socios-arcum --name aldeia-adormece-dc
 az webapp deploy --resource-group rg-socios-arcum --name aldeia-adormece-dc \
   --src-path "$CI_DIR/aldeia.zip" --type zip --clean true --restart false \
-  --enable-kudu-warmup false --track-status false
-# Confirmar sucesso da publicação antes de arrancar:
+  --enable-kudu-warmup false --track-status false \
+  --output json > "$CI_DIR/zip.deploy.json"
+node -e 'const d = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))
+  if (d.status !== 4 || !d.complete || d.site_name !== "aldeia-adormece-dc") process.exit(1)
+  console.log(d.id, d.end_time)' "$CI_DIR/zip.deploy.json"
 az webapp start --resource-group rg-socios-arcum --name aldeia-adormece-dc
 ```
 
@@ -223,7 +263,8 @@ antes de arrancar. Nunca parar nem reiniciar o plano partilhado ou as outras app
 ### Verificar após cada publicação
 
 ```sh
-curl --fail --silent --show-error https://aldeia-adormece-dc.azurewebsites.net/health
+curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 4 --max-time 10 \
+  https://aldeia-adormece-dc.azurewebsites.net/health
 curl --fail --silent --show-error https://aldeia-adormece-dc.azurewebsites.net/ \
   -o "$CI_DIR/published-index.html"
 shasum -a 256 "$CI_DIR/dist/index.html" "$CI_DIR/published-index.html"

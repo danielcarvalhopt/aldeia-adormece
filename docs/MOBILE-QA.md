@@ -1,4 +1,51 @@
-# Verificação mobile — 7 dezembro 2026
+# Verificação em telemóvel
+
+## Safari no Azure em 13 de dezembro de 2026
+
+Testámos a [versão publicada `2b53342`](DEPLOYMENT.md#estado-publicado-em-13-de-dezembro-de-2026) em Safari no simulador iOS 27.2, em retrato. O XCTest interagiu com os controlos da página pública. Os três percursos passaram.
+
+| Dispositivo simulado | Percurso | Duração | Capturas |
+| --- | --- | ---: | ---: |
+| iPhone 17e · 390 × 844 | Formulários nos dois perfis | 46,779 s | 12 |
+| iPhone 18 Pro · 402 × 874 | Narrador em jogo | 37,134 s | 9 |
+| iPhone 18 Pro · 402 × 874 | Jogador com a carta de Lobeco | 36,892 s | 9 |
+
+**Formulários.** Criámos uma aldeia, escrevemos e guardámos notas privadas e confirmámos a persistência ao mudar de separador. O jogador entrou pelo código numérico e nome, procurou a Vidente, abriu o detalhe e regressou à carta. O teclado foi verificado na criação, nas notas, no código, no nome e na pesquisa. Os botões de submissão ficaram acessíveis ao deslocar o formulário.
+
+No primeiro ensaio local, o teste tentou tocar em «Done» quando o Safari já estava a fechar o teclado após guardar as notas. O [teste corrigido](../tests/ios/SafariTests.swift) aguarda o desaparecimento do botão antes de decidir se é preciso tocar. A verificação da altura do teclado mantém-se. O reteste local passou em 43,478 s antes do ensaio no Azure.
+
+**Narrador.** Duas propostas incompatíveis deram lugar ao consenso de não atacar. Verificámos a confirmação pendente, o bloqueio após a segunda confirmação, o guião da Vidente e o amanhecer. Tentámos encerrar a votação sem votos, voltámos à votação e só concluímos depois de receber os oito votos. A aldeia eliminou Marta.
+
+**Jogador.** Noutra sala, o Lobeco escolheu e confirmou «Não atacar nesta noite». O jogador revelou e ocultou a carta, votou em Marta e alterou a seleção para Duarte. Enquanto a alteração estava pendente, a interface indicou que continuava a contar o voto em Marta. Confirmámos no estado do narrador os dois votos sucessivos e a eliminação de Duarte no veredicto.
+
+**Limites.** Nas duas salas de jogo, o Safari ocupou um lugar de cada vez e os outros lugares usaram clientes WSS. Com a barra inferior do Safari expandida, foi preciso deslocar o guião para tocar em «Já li · continuar» e «Abrir votação». Ambos funcionaram. Não testámos iPhone físico, orientação horizontal ou uma mesa inteira de iPhones. As capturas e os resultados XCTest ficam fora do Git. A cópia local da galeria está em `output/safari-qa/azure-20261213/index.html`.
+
+### Repetir os testes de Safari
+
+Usar uma sessão descartável do simulador em inglês com o teclado de software ativo. Seguir a [preparação do XCTest](#safari-ios--teclado-e-formulários-7-de-dezembro-de-2026) e instalar as dependências do projeto. Definir os UUID dos dispositivos iniciados a partir de `xcrun simctl list devices booted`. Os comandos seguintes criam salas no Azure.
+
+```sh
+URL=https://aldeia-adormece-dc.azurewebsites.net
+bash tests/ios/run.sh "$UUID_17E" "$URL"
+bash tests/ios/run-play.sh "$UUID_18_PRO" "$URL"
+```
+
+O [teste de partida](../tests/ios/GameplayTests.swift) usa um [servidor auxiliar local](../tests/ios/relay.mjs) em `127.0.0.1:3192` para coordenar os restantes participantes. O [script](../tests/ios/run-play.sh) encerra o auxiliar e guarda os resultados em `tmp/safari-play-*/`. O sorteio da carta é real e pode produzir um Aldeão, Lobeco ou Vidente. Para ensaiar localmente, servir o pacote de produção em `http://127.0.0.1:3191` com uma pasta de dados descartável e usar esse URL nos dois comandos.
+
+Repetimos o script de partida do repositório contra o ZIP do CI servido localmente. Os dois percursos passaram novamente, em 30,020 s como narrador e 27,605 s como jogador. Nesse sorteio o jogador foi Aldeão.
+
+### Verificação complementar em WebKit
+
+Em duas outras salas no Azure, com narrador e oito jogadores em janelas de 320 × 568, o [teste de interface](../tests/ui/motion-flow.mjs) passou com os dois percursos. Um cobriu Cupido, reconhecimento do par, consenso, poções guardadas, Caçador e dois empates de 3–3. O outro confirmou o uso das duas poções da Bruxa em alvos distintos. O WebKit do Playwright é uma verificação separada do Safari no simulador.
+
+```sh
+npx playwright install webkit
+export BASE_URL=https://aldeia-adormece-dc.azurewebsites.net
+QA_BROWSER=webkit node tests/ui/motion-flow.mjs
+QA_BROWSER=webkit QA_USE_POTIONS=1 node tests/ui/motion-flow.mjs
+```
+
+## Histórico de 7 de dezembro de 2026
 
 App testada: https://aldeia-adormece-dc.azurewebsites.net, sala de teste 400428. Navegador Chromium com viewport de 390 × 844 e 320 × 568. Esta primeira revisão usou emulação, não um iPhone/Android físico. O teclado nativo e o Safari foram posteriormente verificados no simulador iOS, na secção Safari abaixo.
 
