@@ -45,7 +45,7 @@ npm --ignore-scripts=false run package:azure
 bash scripts/test-azure-package.sh
 ```
 
-A última validação local teve **143 testes Node aprovados**, incluindo regras, privacidade, poderes, consenso, reconexão, persistência e integração com narrador e oito clientes WebSocket. As integrações requerem o build, usam as portas 3097 e 3099 e dados temporários. Incluem uma mesa de dez jogadores, eleição da Insígnia, desempate privado, sucessão e recuperação após reinícios. O último comando repete ambas contra o ZIP autónomo destinado ao Azure.
+A última validação local teve **148 testes Node aprovados**. As três integrações usam dados temporários e as portas 3097, 3099 e 3224. Cobrem uma partida de oito jogadores, uma eleição com dez jogadores, recuperação após reinício e criação de sala quando a confirmação se perde. O último comando repete as três contra o ZIP autónomo destinado ao Azure.
 
 O [CI](.github/workflows/ci.yml) corre em Linux nos pushes para `master` e nas pull requests. Compila, testa e produz o artefacto `azure-app` (`aldeia.zip`), retido durante 7 dias; **não publica automaticamente**.
 
@@ -117,9 +117,9 @@ Coordenação e grafismo: André do Estaminé. Banda sonora: João Neves. Os 23 
 
 A app está publicada no Azure App Service Linux, partilhando o plano B1 existente `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Usa Node 24, HTTPS/WSS, **uma instância e um processo Node**, com dados privados persistentes em `/home/aldeia-data`.
 
-A versão de **13 de dezembro de 2026** usa a [interface `a9018e8`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/a9018e82eb18f830590e2fda6c941dc0c8c6375a) com o [servidor `2b53342`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/2b53342b5833426f1ab3426007f03f780403605c). No telemóvel, o narrador pode percorrer o texto do guião sem perder os botões de ação, mesmo com a barra inferior do Safari expandida. **Recarregar a página** se já estava aberta.
+A versão de **13 de dezembro de 2026** usa o [commit `0a64108`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/0a641087b7739d26f08ca100f536f7773f4ee095) na interface e no servidor. Se a ligação cair durante «Criar aldeia», manter o formulário aberto. A app recupera o pedido sem voltar à sala anterior nem duplicar a aldeia. Os [botões do guião](docs/MOBILE-QA.md#guião-no-safari-após-a-correção-de-13-de-dezembro-de-2026) continuam visíveis com a barra inferior do Safari expandida. **Recarregar a página** se já estava aberta antes da atualização.
 
-O [CI 49048708153](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49048708153) passou os 143 testes e as duas integrações do pacote. Publicámos a interface sem reiniciar a app, confirmámos a saúde do serviço e os SHA-256 do HTML, JS e CSS públicos e repetimos os [testes do guião no Safari iOS](docs/MOBILE-QA.md#guião-no-safari-após-a-correção-de-13-de-dezembro-de-2026).
+O [CI 49050282019](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49050282019) passou os 148 testes e as três integrações do pacote. A [análise da falha no Safari](docs/MOBILE-QA.md#criação-de-salas-no-safari-em-13-de-dezembro-de-2026) explica como reproduzir os cortes de ligação e verificar que cada pedido cria uma só sala.
 
 A [nova série de 15 partidas](docs/UI-WITCH-QA.md) valida as cinco melhorias. A [série anterior](docs/UI-15-GAMES-QA.md) detalha os resultados por dimensão e a correção da automação da Bruxa. O [ensaio de votação com 20 agentes](docs/UI-MOTION-QA.md) descreve as duas partidas, os cinco estilos de decisão e os testes de interface. O [procedimento Safari](docs/MOBILE-QA.md#teclado-de-software-no-device-hub) explica como ativar o teclado no simulador.
 

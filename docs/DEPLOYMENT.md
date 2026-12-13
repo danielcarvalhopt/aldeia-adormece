@@ -4,7 +4,27 @@ Usa a subscrição Azure existente e partilha o plano Linux B1 `asp-socios-arcum
 
 ## Estado publicado em 13 de dezembro de 2026
 
-A [app no Azure](https://aldeia-adormece-dc.azurewebsites.net) usa a interface [`a9018e8`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/a9018e82eb18f830590e2fda6c941dc0c8c6375a). O servidor continua na versão [`2b53342`](#histórico-da-publicação-integral-2b53342-de-13-de-dezembro-de-2026). No telemóvel, as ações do guião do narrador ficam numa área própria acima dos separadores, mesmo com a barra inferior do Safari expandida. **Recarregar uma vez as páginas que já estavam abertas.**
+A [app no Azure](https://aldeia-adormece-dc.azurewebsites.net) usa a interface e o servidor do [commit `0a64108`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/0a641087b7739d26f08ca100f536f7773f4ee095). A correção da [criação de salas no Safari](MOBILE-QA.md#criação-de-salas-no-safari-em-13-de-dezembro-de-2026) recupera pedidos interrompidos. O servidor reconhece a repetição do mesmo pedido mesmo após um reinício. **Recarregar uma vez as páginas abertas antes da atualização** para ativar a recuperação no cliente.
+
+O [CI 49050282019](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49050282019) passou os 148 testes e as três integrações do ZIP em Linux. Repetimos as três integrações no pacote descarregado. Os nove percursos da interface e os 19 cenários de cartas passaram localmente. Os pedidos de clientes antigos continuam válidos. A nova chave de recuperação é privada e o servidor guarda apenas o seu resumo SHA-256 nas novas salas. Não foi necessária migração.
+
+- Pacote integral `output/deploy/ci-49050282019/aldeia.zip`, SHA-256 `da77173a17c4cd4f7106196f186c6579582285bd543f9bc62a023f9306162252`.
+- A última escrita nas salas, às 01:09:24 UTC, coincidiu com o ensaio anterior. Esta data não mede ligações abertas. Às 01:18:29 UTC iniciámos a paragem apenas desta aplicação. Mantivemos os dados em `/home/aldeia-data`.
+- O Azure concluiu a operação `1e77be5d-3cae-45a6-b5e2-ab21b0478b5e` às 01:18:55 UTC com `status: 4` e `complete: true`. O pedido de arranque foi aceite às 01:19:03. Durante o arranque houve uma resposta 403, uma falha de ligação e pedidos sem resposta em oito segundos. O Azure confirmou o arranque às 01:20:24. Às 01:20:26, `/health` respondeu HTTP 200 com `{"ok":true}`.
+
+| Ficheiro | SHA-256 do pacote e da resposta pública |
+| --- | --- |
+| `index.html` | `47ae90fd0de7985704dd068c4990b0f34d90d5a3e204949ea168085ebd5d00b1` |
+| `assets/index-LIFbHtI-.js` | `70d6aacfd152913e4cc0cbcb080aa04cfd35ce7a1a4f8e1c260d38a848c50f77` |
+| `assets/index-CW8kCCSt.css` | `14e29105c7e5e866c13426a2f3cb0f15bc1a782f7da62ef3341ac7fbe4bdb91d` |
+
+**Verificação pública.** Criámos três salas consecutivas em Safari no simulador iOS. Em WebKit, quatro pedidos com o mesmo nome produziram quatro salas, incluindo três interrupções controladas no cliente. Uma partida com narrador e oito clientes WSS chegou ao fim com 60 decisões. Confirmámos cinco imagens de cartas e um pedido parcial da música com resposta 206. As quatro apps do grupo estavam em execução antes e depois do deployment.
+
+**Reversão.** Se falhar uma operação essencial, repor o ZIP integral do CI `49048708153` após confirmar o SHA-256 da secção seguinte. Seguir o [procedimento de publicação integral](#publicação-integral-do-servidor-e-interface), preservar as salas e repetir os testes de saúde e de jogo. Recarregar os clientes para que usem o protocolo correspondente ao servidor reposto.
+
+## Histórico da interface a9018e8 de 13 de dezembro de 2026
+
+Publicámos a interface [`a9018e8`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/a9018e82eb18f830590e2fda6c941dc0c8c6375a) com o servidor [`2b53342`](#histórico-da-publicação-integral-2b53342-de-13-de-dezembro-de-2026). No telemóvel, as ações do guião do narrador passaram a ficar numa área própria acima dos separadores, mesmo com a barra inferior do Safari expandida.
 
 O [CI 49048708153](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49048708153) passou os 143 testes e as duas integrações do ZIP em Linux. O pacote arquivado em `output/deploy/ci-49048708153/aldeia.zip` tem SHA-256 `cc2192777be3109c887cadaf8f68d1796a731aea7d74533dd006ce79f2e4f152`. Confirmámos que o servidor, as dependências e o código partilhado no pacote coincidem com os da publicação integral anterior. Publicámos apenas três ficheiros, sem reiniciar a aplicação ou alterar o plano e o armazenamento.
 
@@ -194,7 +214,7 @@ Com GitHub CLI autenticado no repositório, descarregar o artefacto do run
 pretendido (o exemplo usa a versão mais recente da interface):
 
 ```sh
-CI_RUN=49048708153
+CI_RUN=49050282019
 CI_DIR="output/deploy/ci-$CI_RUN"
 gh run view "$CI_RUN" --json headSha,status,conclusion
 gh run download "$CI_RUN" --name azure-app --dir "$CI_DIR"

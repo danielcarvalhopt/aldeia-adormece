@@ -1,8 +1,46 @@
 # Verificação em telemóvel
 
+## Criação de salas no Safari em 13 de dezembro de 2026
+
+**Incidente.** Depois de sair de uma sala como jogador, o utilizador tocou em «Quero narrar» e «Criar aldeia». Ao fim de oito segundos, o formulário continuava aberto. O diagnóstico do XCTest mostra que a ligação WebSocket sofreu um reset às 01:03:42,392 UTC, cerca de 260 ms depois do toque. A nova ligação abriu às 01:03:44,610. A verificação das horas de criação no Azure não encontrou uma nova sala no intervalo da falha. Os registos não permitem atribuir a origem do reset ao Safari, à rede ou ao Azure.
+
+**Causa.** O cliente ainda guardava a sessão anterior para permitir «Regressar à aldeia». Ao enviar o novo pedido, retirava a pausa dessa sessão. Se a ligação caísse antes da confirmação, perdia o pedido e, ao religar, recuperava a mesa anterior por trás do formulário. Se o servidor já tivesse gravado a sala, um segundo toque podia criar um duplicado. Os erros de gravação também podiam ficar escondidos atrás da janela.
+
+**Reprodução e correção.** Em Safari no simulador iPhone 18 Pro com iOS 27.2, um intermediário local interrompeu a ligação 260 ms após o pedido. O pacote anterior voltou a pedir a sessão antiga e falhou na espera pelo bloco de notas. Com a correção, três pedidos criaram três salas distintas em 36,488 s. O primeiro foi normal, o segundo sofreu um corte antes de chegar ao servidor e o terceiro perdeu a resposta depois da gravação. Os dois últimos recuperaram sem outro toque. As [capturas locais](#evidência-local) ficam fora do Git.
+
+| Momento da quebra | Resultado esperado |
+| --- | --- |
+| Antes de gravar | Reenviar o mesmo pedido e entrar na nova sala. |
+| Depois de gravar, antes da confirmação | Recuperar a sessão de narrador da sala já criada, sem duplicar o histórico nem os jogadores. |
+| Depois da confirmação, antes do primeiro estado | Retomar com a nova sessão, sem reenviar a criação. |
+| Ligação indisponível após as tentativas | Mostrar o aviso no formulário e preservar o nome para nova tentativa. |
+
+O [cliente](../src/room-connection.js) aguarda até 10 s por resposta, volta a ligar após 2 s e permite até duas novas tentativas automáticas de criação. A chave aleatória fica em memória enquanto o formulário estiver aberto. Fechar a janela interrompe as repetições futuras. Uma criação já gravada continua a existir. Recarregar a página antes da confirmação perde o pedido pendente. Os votos, os poderes e a entrada de jogadores nunca são reenviados automaticamente.
+
+### Repetir a regressão de criação
+
+Usar a versão de Node indicada em `.node-version`, com as dependências e os navegadores do Playwright instalados. O [teste de interface](../tests/ui/create-flow.mjs) cria o seu próprio servidor local e usa dados temporários. Verifica as três interrupções, força uma falha de escrita e confirma que os erros de criação e de entrada ficam visíveis no formulário.
+
+```sh
+npm --ignore-scripts=false run build
+node --test tests/room-connection.test.js tests/create.integration.test.js
+QA_BROWSER=webkit node tests/ui/create-flow.mjs
+QA_BROWSER=chromium node tests/ui/create-flow.mjs
+```
+
+### Validação no Azure
+
+Na [versão pública `0a64108`](DEPLOYMENT.md#estado-publicado-em-13-de-dezembro-de-2026), criámos três salas consecutivas em Safari no iPhone 18 Pro simulado. Saímos de cada uma e repetimos o percurso com o mesmo nome. O XCTest confirmou três códigos distintos e acesso ao bloco de notas em 31,710 s. A ligação decorreu normalmente.
+
+Noutro ensaio em WebKit contra o Azure, interrompemos apenas a ligação do navegador de teste nos três momentos indicados na tabela. O pedido de controlo e os três pedidos com interrupção deram origem a quatro salas. Confirmámos a contagem no servidor pelo nome único deste ensaio. A sessão nova foi usada em todas as recuperações.
+
+### Evidência local
+
+A comparação no simulador está em `output/safari-qa/criacao-20261213/index.html`. A primeira sequência mostra a falha e a recuperação com corte controlado no servidor local. A segunda mostra as três salas no Azure. As capturas e os diagnósticos ficam fora do Git.
+
 ## Guião no Safari após a correção de 13 de dezembro de 2026
 
-Na [interface `a9018e8` publicada no Azure](DEPLOYMENT.md#estado-publicado-em-13-de-dezembro-de-2026), o texto do guião pode deslizar sem arrastar os botões. As ações ficam acima dos separadores do narrador e fora da área de leitura. No computador continuam junto do texto.
+Na [interface `a9018e8` publicada no Azure](DEPLOYMENT.md#histórico-da-interface-a9018e8-de-13-de-dezembro-de-2026), o texto do guião pode deslizar sem arrastar os botões. As ações ficam acima dos separadores do narrador e fora da área de leitura. No computador continuam junto do texto.
 
 **Como reproduzir.** Em Safari, com a barra inferior expandida, conduzir uma noite com a alcateia e a Vidente. Confirmar o consenso e a escolha da Vidente. Sem deslizar a página, tocar em «Já li · continuar» e em «Abrir votação». Tentar encerrar sem votos, cancelar o fecho, receber os votos e concluir. Usar os [comandos do simulador](#repetir-os-testes-de-safari) para repetir automaticamente.
 
@@ -16,7 +54,7 @@ O [XCTest de partida](../tests/ios/GameplayTests.swift) verifica a presença do 
 | Iniciar 3 minutos, Eleger a Insígnia | 601 | 44 | 645 | 717 |
 | Abrir votação, Encerrar votação, Adormecer a aldeia | 652 | 48 | 700 | 717 |
 
-Na primeira tentativa pública, o formulário de criação ficou aberto após o toque e o teste não encontrou o bloco de notas em oito segundos. A gravação não permite determinar a causa. O percurso do jogador passou nessa tentativa. Repetimos os dois percursos em salas novas.
+Na primeira tentativa pública, o formulário de criação ficou aberto após o toque e o teste não encontrou o bloco de notas em oito segundos. A [investigação posterior](#criação-de-salas-no-safari-em-13-de-dezembro-de-2026) confirmou a interrupção e a recuperação da sessão errada. O percurso do jogador passou nessa tentativa. Repetimos os dois percursos em salas novas.
 
 - O narrador passou em 41,304 s. Acompanhou o desacordo e o consenso da alcateia, a Vidente, o amanhecer, a tentativa de fecho sem votos e o veredicto após os oito votos. Avançou sem deslizar o guião para encontrar os botões.
 - O jogador passou em 34,844 s. Revelou e ocultou a carta de Aldeão, votou em Marta e mudou o voto para Duarte. Confirmámos ambas as escolhas no estado do narrador.
