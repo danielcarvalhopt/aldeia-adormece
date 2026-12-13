@@ -317,7 +317,7 @@ export default function PackPanel({ state, send, act, busy }) {
                   key={p.id}
                   aria-pressed={selected}
                   className={selected ? "selected" : ""}
-                  disabled={busy}
+                  disabled={busy || selected}
                   onClick={() =>
                     send({ type: "packVote", round: pack.round, target: p.id })
                   }

@@ -1,5 +1,6 @@
-// One credential per submission, not per connection. Keep it in the form
-// only. getRandomValues is also available on plain HTTP on a local network.
+import { savePending } from "./pending.js";
+
+// One credential per submission. getRandomValues works on HTTP on a LAN too.
 export function newCreationKey() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) =>
     byte.toString(16).padStart(2, "0"),
@@ -14,6 +15,7 @@ function openSocket() {
 export function openRoomConnection({
   socketFactory = openSocket,
   initialSession,
+  initialPending = null,
   setSession,
   setConnected,
   setBusy,
@@ -22,13 +24,19 @@ export function openRoomConnection({
   onEntry,
 }) {
   let session = initialSession;
-  let socket, reconnect, deadline;
-  let paused = false;
-  let entry = null;
+  let socket, reconnect, deadline, sync;
+  let pending = initialPending;
+  let paused = pending?.data.type === "join";
+  let awaitingState = false;
+  let retries = 0;
+  const entering = () => ["create", "join"].includes(pending?.data.type);
+  const retryable = () =>
+    pending?.data.createKey || pending?.data.joinKey || pending?.data.delivery;
 
-  function finishEntry() {
+  function finish() {
     clearTimeout(deadline);
-    entry = null;
+    if (pending) savePending(null);
+    pending = null;
     setBusy(false);
   }
 
@@ -41,25 +49,74 @@ export function openRoomConnection({
     reconnect = setTimeout(connect, 2000);
   }
 
-  function transmitEntry() {
-    socket.send(JSON.stringify(entry.data));
-    if (entry.data.type !== "create") return;
+  function watch() {
     clearTimeout(deadline);
-    deadline = setTimeout(interrupted, 10000);
+    const remaining = pending ? pending.expires - Date.now() : 10000;
+    deadline = setTimeout(interrupted, Math.min(10000, remaining));
   }
 
   function interrupted() {
     disconnect();
-    if (entry?.data.type === "create" && entry.retriesLeft > 0) {
-      // Only a creation can be replayed. Keep the form busy across reconnects.
-      // Include failed handshakes so a long outage cannot lock the form.
-      entry.retriesLeft--;
-      clearTimeout(deadline);
-      deadline = setTimeout(interrupted, 10000);
+    if (
+      retryable() &&
+      Date.now() < pending.expires &&
+      (pending.data.type !== "create" || retries++ < 2)
+    ) {
+      watch();
       return;
     }
-    if (entry) setError("A ligação foi interrompida. Tenta novamente.");
-    finishEntry();
+    if (pending)
+      setError(
+        entering()
+          ? "A ligação foi interrompida. Tenta novamente."
+          : "Não foi possível confirmar a jogada. Verifica a mesa ao regressar.",
+      );
+    finish();
+  }
+
+  function transmit(data) {
+    if (pending && Date.now() >= pending.expires) return interrupted();
+    if (retryable() || awaitingState) watch();
+    try {
+      socket.send(JSON.stringify(data));
+    } catch {
+      interrupted();
+    }
+  }
+
+  function resume() {
+    paused = false;
+    awaitingState = true;
+    setConnected(false);
+    transmit({ type: "resume", ...session });
+  }
+
+  function receiveState(message) {
+    if (paused || message.state.code !== session?.code) return;
+    const resumed = awaitingState;
+    awaitingState = false;
+    sync = message.sync;
+    setState(message.state);
+    setConnected(true);
+    const command = pending?.data;
+    const receipt = command?.delivery;
+    if (!receipt || sync?.last === receipt.id) return finish();
+
+    // Other players' broadcasts can arrive while our write is still queued.
+    // Only the first fresh snapshot after resuming may trigger a retry.
+    if (!resumed) return;
+    if (
+      !sync ||
+      sync.turn !== receipt.turn ||
+      sync.last !== receipt.last ||
+      (command.type === "packConfirm" &&
+        command.version !== message.state.pack?.version)
+    ) {
+      finish();
+      setError("A mesa mudou durante a interrupção. Revê a tua escolha.");
+      return;
+    }
+    transmit(command);
   }
 
   function connect() {
@@ -67,35 +124,35 @@ export function openRoomConnection({
     socket = current;
     current.onopen = () => {
       if (socket !== current) return;
-      setConnected(true);
-      if (entry) transmitEntry();
-      else if (!paused && session)
-        current.send(JSON.stringify({ type: "resume", ...session }));
+      if (entering()) transmit(pending.data);
+      else if (!paused && session) resume();
+      else setConnected(true);
     };
     current.onmessage = (event) => {
       if (socket !== current) return;
       const message = JSON.parse(event.data);
       if (message.type === "session") {
-        // The new token is enough to resume even if the first state is lost.
         session = { code: message.code, token: message.token };
         setSession(session);
         paused = false;
-        finishEntry();
+        sync = null;
+        finish();
+        awaitingState = true;
+        watch();
         onEntry();
       } else if (message.type === "state") {
-        if (paused || message.state.code !== session?.code) return;
-        setBusy(false);
-        setState(message.state);
+        receiveState(message);
       } else if (message.type === "error" || message.type === "revoked") {
         const revoked = message.type === "revoked";
         if (revoked || message.invalidSession) {
           session = null;
           setSession(null);
           setState(null);
-          // A late rejection of the old session cannot settle a new request.
-          if (entry) return;
+          if (entering()) return;
         }
-        finishEntry();
+        awaitingState = false;
+        setConnected(true);
+        finish();
         setError(
           revoked ? "O narrador retirou-te desta aldeia." : message.message,
         );
@@ -105,34 +162,58 @@ export function openRoomConnection({
       if (socket === current) interrupted();
     };
   }
+  if (pending) {
+    setBusy(true);
+    watch();
+  }
   connect();
   return {
     send(data) {
-      if (entry) return;
-      if (socket?.readyState !== WebSocket.OPEN) {
+      if (pending) return false;
+      const entry = data.type === "create" || data.type === "join";
+      if (
+        socket?.readyState !== WebSocket.OPEN ||
+        (!entry && ((paused && data.type !== "resume") || awaitingState))
+      ) {
         setError(
           "A ligação está a ser restabelecida. Tenta novamente dentro de instantes.",
         );
-        return;
+        return false;
       }
       setBusy(true);
       setError("");
-      if (data.type === "create" || data.type === "join") {
-        // An old table can still broadcast while the dialog is open.
-        paused = true;
-        entry = { data, retriesLeft: 2 };
-        transmitEntry();
-      } else {
-        if (data.type === "resume") paused = false;
-        socket.send(JSON.stringify(data));
+      if (data.type === "resume") {
+        resume();
+        return true;
       }
+      if (entry) {
+        clearTimeout(deadline);
+        awaitingState = false;
+        paused = true;
+        setConnected(true);
+      } else if (sync) {
+        data = { ...data, delivery: { ...sync, id: newCreationKey() } };
+      }
+      retries = 0;
+      pending = {
+        data,
+        expires: Date.now() + 60000,
+        owner: entry ? null : session,
+      };
+      if (data.joinKey || data.delivery) savePending(pending);
+      transmit(data);
+      return true;
     },
     pause() {
       paused = true;
+      awaitingState = false;
+      sync = null;
+      if (pending) disconnect();
+      finish();
     },
     cancelEntry() {
-      if (entry?.data.type !== "create") return;
-      finishEntry();
+      if (!entering()) return;
+      finish();
       disconnect();
     },
     close() {

@@ -1,3 +1,9 @@
+import {
+  alreadyApplied,
+  joinHash,
+  recordReceipt,
+  syncFor,
+} from "./delivery.js";
 import http from "node:http";
 import { openStore } from "./storage.js";
 import os from "node:os";
@@ -200,14 +206,18 @@ server.on("upgrade", (req, socket, head) => {
 const send = (ws, data) => {
   if (ws.readyState === 1) ws.send(JSON.stringify(data));
 };
+function sendState(c, g) {
+  send(c, {
+    type: "state",
+    state: { ...view(g, c.token), inviteBase: c.inviteBase },
+    sync: syncFor(g, c.token),
+  });
+}
 function broadcast(g) {
   for (const c of clients)
     if (c.code === g.code) {
       try {
-        send(c, {
-          type: "state",
-          state: { ...view(g, c.token), inviteBase: c.inviteBase },
-        });
+        sendState(c, g);
       } catch {
         send(c, { type: "revoked" });
         c.code = null;
@@ -265,8 +275,23 @@ wss.on("connection", (ws, req) => {
           g = structuredClone(rooms.get(String(m.code)));
           if (!g)
             throw Error("Não encontrámos essa aldeia. Confirma o código.");
-          const p = addPlayer(g, m.name);
-          await commit(g);
+          const digest = joinHash(m.joinKey);
+          let p = digest && g.players.find((q) => q.joinHash === digest);
+          if (p) {
+            if (
+              p.name !==
+              String(m.name || "")
+                .trim()
+                .slice(0, 24)
+            )
+              throw Error("O nome do jogador mudou.");
+          } else {
+            if (digest && g.removedJoins?.[digest] > Date.now())
+              throw Error("O narrador retirou-te desta aldeia.");
+            p = addPlayer(g, m.name);
+            if (digest) p.joinHash = digest;
+            await commit(g);
+          }
           ws.code = g.code;
           ws.token = p.token;
           send(ws, { type: "session", code: g.code, token: p.token });
@@ -279,6 +304,7 @@ wss.on("connection", (ws, req) => {
         } else {
           g = rooms.get(ws.code);
           if (!g) throw Error("Entra numa aldeia primeiro.");
+          if (alreadyApplied(g, ws.token, m)) return sendState(ws, g);
           const draft = structuredClone(g);
           if (m.type === "action") {
             if (ws.token !== g.host)
@@ -306,6 +332,7 @@ wss.on("connection", (ws, req) => {
             if (!p) throw Error("Só os jogadores podem votar.");
             vote(draft, p.id, m.target);
           } else throw Error("Pedido desconhecido.");
+          recordReceipt(draft, ws.token, m.delivery);
           g = draft;
           await commit(g);
         }

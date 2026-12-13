@@ -48,6 +48,7 @@ import { ROLES, role, wolfCount, MODES, NORMAL } from "./game-data";
 import PackPanel, { packReminder } from "./PackPanel";
 import credits from "./credits.json";
 import { readSession, saveSession } from "./session";
+import { readPending } from "./pending.js";
 import { newCreationKey, openRoomConnection } from "./room-connection.js";
 import { PowerAction, PowerMonitor, RoleMonitor } from "./PowerAction";
 import PrivateScreen from "./PrivateScreen";
@@ -89,9 +90,14 @@ function App() {
         return null;
       }
     }),
+    [recovery] = useState(() =>
+      readPending(session, new URLSearchParams(location.search).get("sala")),
+    ),
     [connected, setConnected] = useState(false),
     [error, setError] = useState(""),
-    [modal, setModal] = useState(null),
+    [modal, setModal] = useState(
+      recovery?.data.type === "join" ? recovery.data : null,
+    ),
     [tab, setTab] = useState("game"),
     [detail, setDetail] = useState(null),
     [busy, setBusy] = useState(false),
@@ -196,11 +202,16 @@ function App() {
     [music, setMusic] = useState(false),
     [volume, setVolume] = useState(0.35);
   useEffect(() => {
-    saveSession(sessionStorage, localStorage, session);
+    try {
+      saveSession(sessionStorage, localStorage, session);
+    } catch {
+      // The current socket still works when browser storage is disabled.
+    }
   }, [session]);
   useEffect(() => {
     const client = openRoomConnection({
       initialSession: session,
+      initialPending: recovery,
       setSession,
       setConnected,
       setBusy,
@@ -216,7 +227,7 @@ function App() {
   }, []);
   useEffect(() => {
     const code = new URLSearchParams(location.search).get("sala");
-    if (code && !session) setModal({ type: "join", code });
+    if (code && !session && !recovery) setModal({ type: "join", code });
   }, []);
   const entryForm = modal?.type === "create" || modal?.type === "join";
   useEffect(() => {
@@ -229,7 +240,22 @@ function App() {
     const t = setTimeout(() => setToast(""), 2500);
     return () => clearTimeout(t);
   }, [toast]);
-  const send = (data) => connection.current.send(data);
+  function send(data) {
+    const sent = connection.current.send(data);
+    if (sent && (data.type === "create" || data.type === "join")) {
+      // An earlier invitation must not take precedence over a new request
+      // when the tab reloads in the middle of recovery.
+      const url = new URL(location.href);
+      if (
+        url.searchParams.has("sala") &&
+        url.searchParams.get("sala") !== data.code
+      ) {
+        url.searchParams.delete("sala");
+        history.replaceState(history.state, "", url);
+      }
+    }
+    return sent;
+  }
   function openForm(type) {
     setError("");
     setModal({ type });
@@ -264,6 +290,7 @@ function App() {
         .catch(() => setToast(text));
     else setToast(text);
   }
+  const blocked = busy || !connected;
   const livingCount = state?.players.filter((p) => p.alive).length;
   const deadCount = state?.players.length - livingCount;
   const showCards = () => {
@@ -349,9 +376,11 @@ function App() {
         </div>
       </header>
       {!connected && (
-        <div className="connection">
-          <WifiOff size={16} /> A ligar à aldeia… As tuas escolhas estão
-          guardadas.
+        <div className="connection" role="status">
+          <WifiOff size={16} />{" "}
+          {busy && state
+            ? "A recuperar a ligação e a confirmar a jogada…"
+            : "A ligar à aldeia…"}
         </div>
       )}
       {!state ? (
@@ -471,29 +500,30 @@ function App() {
             {tab === "cards" ? (
               <Catalogue state={state} onCard={setDetail} />
             ) : tab === "notes" && state.isHost ? (
-              <Notes key={state.code} state={state} act={act} />
+              <Notes busy={blocked} key={state.code} state={state} act={act} />
             ) : tab === "village" ? (
               <>
                 {state.isHost && state.phase !== "lobby" && (
                   <HostTable state={state} onCard={setDetail} />
                 )}
-                <Village state={state} act={act} />
+                <Village busy={blocked} state={state} act={act} />
               </>
             ) : state.phase === "lobby" ? (
-              <Lobby state={state} act={act} busy={busy} copy={copy} />
+              <Lobby state={state} act={act} busy={blocked} copy={copy} />
             ) : state.phase === "ended" ? (
-              <End state={state} act={act} onCard={setDetail} />
+              <End busy={blocked} state={state} act={act} onCard={setDetail} />
             ) : state.isHost ? (
               <Narrator
                 dock={guideDock}
                 choiceDraft={choiceDraft}
                 state={state}
                 act={act}
-                busy={busy}
+                busy={blocked}
                 onCard={setDetail}
               />
             ) : (
               <Player
+                confirming={busy}
                 messageRead={!newMessage}
                 readMessage={() => setLastMessage(messageKey)}
                 vision={vision}
@@ -503,7 +533,7 @@ function App() {
                 state={state}
                 send={send}
                 onCard={setDetail}
-                busy={busy}
+                busy={blocked}
               />
             )}
           </div>
@@ -568,7 +598,7 @@ function App() {
             />
           ) : modal.type === "join" ? (
             <JoinForm
-              code={modal.code}
+              initial={modal}
               error={error}
               onSubmit={(data) => send({ type: "join", ...data })}
               busy={busy}
@@ -884,14 +914,23 @@ function CreateForm({ onSubmit, busy, connected, error }) {
     </form>
   );
 }
-function JoinForm({ code, onSubmit, busy, connected, error }) {
-  const [room, setRoom] = useState(code || ""),
-    [name, setName] = useState("");
+function JoinForm({ initial, onSubmit, busy, connected, error }) {
+  const [room, setRoom] = useState(initial.code || ""),
+    [name, setName] = useState(initial.name || ""),
+    intent = useRef(initial.joinKey ? initial : null);
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        onSubmit({ code: room, name });
+        if (busy || !connected) return;
+        const player = name.trim();
+        if (intent.current?.code !== room || intent.current.name !== player)
+          intent.current = {
+            code: room,
+            name: player,
+            joinKey: newCreationKey(),
+          };
+        onSubmit(intent.current);
       }}
     >
       <p>Pede o código ao narrador. O teu segredo está à espera.</p>
@@ -904,6 +943,7 @@ function JoinForm({ code, onSubmit, busy, connected, error }) {
           required
           maxLength={6}
           placeholder="000000"
+          readOnly={busy}
           value={room}
           onChange={(e) => setRoom(e.target.value.replace(/\D/g, ""))}
         />
@@ -913,6 +953,7 @@ function JoinForm({ code, onSubmit, busy, connected, error }) {
         <input
           required
           maxLength={24}
+          readOnly={busy}
           placeholder="O teu nome"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -924,7 +965,16 @@ function JoinForm({ code, onSubmit, busy, connected, error }) {
         </div>
       )}
       <button className="primary full" disabled={busy || !connected}>
-        Entrar na aldeia <ArrowRight size={18} />
+        <span aria-live="polite">
+          {busy
+            ? connected
+              ? "A entrar…"
+              : "A recuperar a entrada…"
+            : connected
+              ? "Entrar na aldeia"
+              : "A ligar à aldeia…"}
+        </span>
+        {!busy && connected && <ArrowRight size={18} />}
       </button>
     </form>
   );
@@ -981,15 +1031,17 @@ function Lobby({ state, act, busy, copy }) {
             <div className="lobby-person" key={p.id}>
               <span className="avatar">{p.name.slice(0, 1).toUpperCase()}</span>
               <span>{p.name}</span>
-              {state.me?.id === p.id && <small>Tu</small>}
               {state.isHost ? (
                 <button
                   className="icon-button"
+                  disabled={busy}
                   onClick={() => act("remove", { id: p.id })}
                   aria-label={`Remover ${p.name}`}
                 >
                   <X size={14} />
                 </button>
+              ) : state.me?.id === p.id ? (
+                <small>Tu</small>
               ) : (
                 <Check size={14} />
               )}
@@ -1012,10 +1064,7 @@ function Lobby({ state, act, busy, copy }) {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (name.trim()) {
-                  act("add", { name });
-                  setName("");
-                }
+                if (!busy && name.trim() && act("add", { name })) setName("");
               }}
             >
               <input
@@ -1080,6 +1129,7 @@ function Lobby({ state, act, busy, copy }) {
                   <label key={r.id}>
                     <input
                       type="checkbox"
+                      disabled={busy}
                       checked={state.specials.includes(r.id)}
                       onChange={() =>
                         act("configure", {
@@ -1455,6 +1505,7 @@ function Narrator({ state, act, busy, onCard, choiceDraft, dock }) {
                     <label key={p.id}>
                       {p.name}
                       <select
+                        disabled={busy}
                         value={state.votes[p.id] || ""}
                         onChange={(e) => {
                           if (e.target.value)
@@ -1503,6 +1554,7 @@ function Narrator({ state, act, busy, onCard, choiceDraft, dock }) {
                   )}
                   <button
                     className="secondary small-button"
+                    disabled={busy}
                     onClick={() =>
                       act("timer", { minutes: state.timerEnd ? null : 3 })
                     }
@@ -1564,6 +1616,7 @@ function Narrator({ state, act, busy, onCard, choiceDraft, dock }) {
               </p>
               <button
                 className="secondary full"
+                disabled={busy}
                 onClick={() => act("technicalWin")}
               >
                 Confirmar vitória da alcateia
@@ -1579,6 +1632,7 @@ function Narrator({ state, act, busy, onCard, choiceDraft, dock }) {
   );
 }
 function Player({
+  confirming,
   state,
   send,
   onCard,
@@ -1624,6 +1678,7 @@ function Player({
         .querySelector(".runoff-call")
         ?.scrollIntoView({ block: "start", behavior: "instant" });
   }, [state.phase, state.round, state.runoff]);
+  useEffect(() => setTarget(""), [state.me.vote]);
   const me = state.me,
     r = role(me.role);
   const activeAction =
@@ -1885,9 +1940,10 @@ function Player({
                             : ""
                         }
                         disabled={
-                          me.team !== "lobos" &&
-                          me.role === "menino-selvagem" &&
-                          p.name === me.model
+                          busy ||
+                          (me.team !== "lobos" &&
+                            me.role === "menino-selvagem" &&
+                            p.name === me.model)
                         }
                         aria-pressed={
                           target === p.id || (!target && me.vote === p.id)
@@ -1912,7 +1968,18 @@ function Player({
                     aria-atomic="true"
                     className="vote-feedback"
                   >
-                    {!target && !me.vote ? (
+                    {confirming ? (
+                      <p>
+                        {target ? (
+                          <>
+                            A confirmar o voto em{" "}
+                            <strong>{nameOf(target)}</strong>…
+                          </>
+                        ) : (
+                          "A confirmar o voto…"
+                        )}
+                      </p>
+                    ) : !target && !me.vote ? (
                       <p>Seleciona uma pessoa.</p>
                     ) : pendingVote ? (
                       <p>
@@ -2065,7 +2132,7 @@ function Timer({ end }) {
     </strong>
   );
 }
-function Village({ state, act }) {
+function Village({ busy, state, act }) {
   return (
     <section className="panel">
       <div className="section-heading">
@@ -2109,9 +2176,10 @@ function Village({ state, act }) {
         state.phase === "day" &&
         !state.step &&
         (state.badgeElection ? (
-          <BadgeElection state={state} act={act} />
+          <BadgeElection busy={busy} state={state} act={act} />
         ) : !state.badge ? (
           <button
+            disabled={busy}
             className="secondary"
             onClick={() => act("openBadgeElection")}
           >
@@ -2121,7 +2189,7 @@ function Village({ state, act }) {
     </section>
   );
 }
-function Notes({ state, act }) {
+function Notes({ busy, state, act }) {
   const savedText = state.hostNote || "";
   const draftKey = `aldeia-note-draft:${state.code}`;
   const [text, setText] = useState(() =>
@@ -2228,7 +2296,7 @@ function Notes({ state, act }) {
               onClick={() => {
                 act("note", { text });
               }}
-              disabled={saved}
+              disabled={busy || saved}
             >
               <Check size={16} />
               {saved ? "Notas guardadas" : "Guardar notas"}
@@ -2254,7 +2322,7 @@ function Notes({ state, act }) {
     </section>
   );
 }
-function End({ state, act, onCard }) {
+function End({ busy, state, act, onCard }) {
   const [confirm, setConfirm] = useState(false);
   const lovers = state.players.filter((p) => p.lover);
   return (
@@ -2307,10 +2375,11 @@ function End({ state, act, onCard }) {
         ))}
       </div>
       <ExportHistory state={state} />
-      <Scores state={state} act={act} />
+      <Scores busy={busy} state={state} act={act} />
       {state.isHost && (
         <button
           className="primary"
+          disabled={busy}
           onClick={() => (confirm ? act("reset") : setConfirm(true))}
         >
           <RotateCcw size={18} />
@@ -2320,7 +2389,7 @@ function End({ state, act, onCard }) {
     </section>
   );
 }
-function Scores({ state, act }) {
+function Scores({ busy, state, act }) {
   return (
     <details className="scores">
       <summary>Jogar com pontuação · ver resultados</summary>
@@ -2351,6 +2420,7 @@ function Scores({ state, act }) {
                     <input
                       type="number"
                       aria-label={`Pontos de poder de ${state.players.find((p) => p.id === s.id)?.name}`}
+                      disabled={busy}
                       defaultValue={s.power}
                       key={s.power}
                       min="-100"

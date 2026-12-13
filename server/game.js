@@ -989,10 +989,21 @@ export function action(g, type, data = {}) {
       };
       checkEnd(g);
       break;
-    case "remove":
+    case "remove": {
       assert(g.phase === "lobby", "A partida já começou.");
+      const removed = find(g, data.id);
+      if (removed?.joinHash) {
+        // A delayed join must not undo the narrator's removal.
+        const now = Date.now();
+        g.removedJoins ??= {};
+        for (const [digest, expiry] of Object.entries(g.removedJoins))
+          if (expiry < now) delete g.removedJoins[digest];
+        g.removedJoins[removed.joinHash] = now + 120000;
+      }
+      if (removed && g.receipts) delete g.receipts[removed.id];
       g.players = g.players.filter((p) => p.id !== data.id);
       break;
+    }
     case "start":
       start(g);
       break;
@@ -1097,7 +1108,9 @@ export function action(g, type, data = {}) {
       const fresh = createGame(g.code, g.name);
       fresh.host = g.host;
       if (g.creationHash) fresh.creationHash = g.creationHash;
+      if (g.removedJoins) fresh.removedJoins = g.removedJoins;
       fresh.players = g.players.map((p) => ({
+        ...(p.joinHash ? { joinHash: p.joinHash } : {}),
         id: p.id,
         token: p.token,
         offline: p.offline,

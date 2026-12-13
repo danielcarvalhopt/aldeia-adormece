@@ -2,13 +2,16 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { newCreationKey, openRoomConnection } from "../src/room-connection.js";
 
-function setup(t) {
-  t.mock.timers.enable({ apis: ["setTimeout"] });
+import { readPending, savePending } from "../src/pending.js";
+
+function setup(t, initialPending = null) {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: 1000 });
   const session = { code: "111111", token: "old" };
   const ui = { session, busy: false, state: null };
   let active;
   const connection = openRoomConnection({
     initialSession: session,
+    initialPending,
     socketFactory() {
       active = {
         readyState: WebSocket.OPEN,
@@ -123,4 +126,146 @@ test("o tempo de espera da criação não interrompe uma entrada lenta nem repet
   assert.deepEqual(reconnect().sent, [
     { type: "resume", code: join.code, token: "player" },
   ]);
+});
+
+const snapshot = (turn, last = null, extra = {}) => ({
+  type: "state",
+  state: { code: "111111", ...extra },
+  sync: { turn, last },
+});
+
+test("um estado alheio não confirma a ação e a retoma só repete o pedido em falta", (t) => {
+  const { connection, first, ui, reconnect } = setup(t);
+  first.receive(snapshot("dia"));
+  connection.send({ type: "vote", target: "Ana" });
+  const [vote] = first.sent;
+  assert.match(vote.delivery.id, /^[0-9a-f]{64}$/);
+  first.receive(snapshot("dia", null, { voteCount: 3 }));
+  assert.equal(ui.busy, true);
+  connection.send({ type: "vote", target: "Rita" });
+  assert.equal(first.sent.length, 1);
+  first.close();
+  const next = reconnect();
+  assert.equal(ui.connected, false);
+  assert.deepEqual(next.sent, [{ type: "resume", ...ui.session }]);
+  next.receive(snapshot("dia"));
+  next.receive(snapshot("dia"));
+  assert.deepEqual(next.sent.slice(1), [vote]);
+  assert.equal(ui.busy, true);
+  next.close();
+  const final = reconnect();
+  final.receive(snapshot("noite", vote.delivery.id));
+  assert.equal(ui.connected, true);
+  assert.equal(ui.busy, false);
+  assert.equal(ui.error, "");
+  assert.equal(final.sent.length, 1);
+});
+
+for (const [reason, stale] of [
+  ["outra fase", snapshot("noite")],
+  ["voto mais recente", snapshot("dia", "novo")],
+  ["consenso alterado", snapshot("dia", null, { pack: { version: 6 } })],
+]) {
+  test("interrompe a repetição se houver " + reason, (t) => {
+    const { connection, first, ui, reconnect } = setup(t);
+    first.receive(snapshot("dia"));
+    connection.send({ type: "packConfirm", round: 1, version: 4 });
+    first.close();
+    const next = reconnect();
+    next.receive(stale);
+    assert.equal(next.sent.length, 1);
+    assert.equal(ui.busy, false);
+    assert.match(ui.error, /mesa mudou/);
+  });
+}
+
+test("o silêncio do servidor não deixa o guião bloqueado nem avança duas vezes", (t) => {
+  const { connection, first, ui, reconnect } = setup(t);
+  first.receive(snapshot("s1"));
+  connection.send({ type: "action", action: "advance" });
+  t.mock.timers.tick(10000);
+  assert.equal(ui.busy, true);
+  const next = reconnect();
+  const id = first.sent[0].delivery.id;
+  next.receive(snapshot("s2", id));
+  first.receive(snapshot("s1"));
+  assert.equal(next.sent.length, 1);
+  assert.equal(ui.busy, false);
+  assert.equal(ui.connected, true);
+});
+
+test("após 60 segundos a ação expira e uma resposta tardia não a pode reabrir", (t) => {
+  const { connection, first, ui, reconnect } = setup(t);
+  first.receive(snapshot("noite"));
+  connection.send({ type: "powerChoice", key: "k", targets: ["P"] });
+  first.close();
+  t.mock.timers.tick(60000);
+  assert.equal(ui.busy, false);
+  assert.match(ui.error, /confirmar/);
+  const next = reconnect();
+  next.receive(snapshot("noite"));
+  assert.equal(next.sent.length, 1);
+});
+
+test("a escolha só sobrevive ao recarregamento no mesmo separador, sala e sessão", (t) => {
+  const storage = new Map();
+  const prior = Object.getOwnPropertyDescriptor(globalThis, "sessionStorage");
+  Object.defineProperty(globalThis, "sessionStorage", {
+    configurable: true,
+    value: {
+      setItem: (k, v) => storage.set(k, v),
+      getItem: (k) => storage.get(k),
+      removeItem: (k) => storage.delete(k),
+    },
+  });
+  t.after(() => {
+    if (prior) Object.defineProperty(globalThis, "sessionStorage", prior);
+    else delete globalThis.sessionStorage;
+  });
+  const owner = { code: "111111", token: "old" };
+  const request = {
+    expires: 61000,
+    owner,
+    data: {
+      type: "powerChoice",
+      key: "k",
+      targets: ["P"],
+      delivery: { id: "i", last: null, turn: "s1" },
+    },
+  };
+  for (const [session, invite, time] of [
+    [owner, "222222", 1100],
+    [{ ...owner, token: "other" }, null, 1100],
+    [owner, null, 61001],
+  ]) {
+    savePending(request);
+    assert.equal(readPending(session, invite, time), null);
+    assert.equal(storage.size, 0);
+  }
+  savePending(request);
+  const { first, ui } = setup(t, readPending(owner, null, 1100));
+  assert.equal(ui.busy, true);
+  first.receive(snapshot("s1"));
+  assert.deepEqual(first.sent, [request.data]);
+  first.receive(snapshot("s1", "i"));
+  assert.equal(storage.size, 0);
+  assert.equal(ui.busy, false);
+});
+
+test("uma sessão revogada durante um corte não pode voltar a votar", (t) => {
+  const { connection, first, ui, reconnect } = setup(t);
+  first.receive(snapshot("dia"));
+  connection.send({ type: "vote", target: "A" });
+  first.close();
+  const next = reconnect();
+  next.receive({
+    type: "error",
+    invalidSession: true,
+    message: "Sessão inválida",
+  });
+  assert.equal(ui.state, null);
+  assert.equal(ui.session, null);
+  assert.equal(ui.busy, false);
+  next.close();
+  assert.deepEqual(reconnect().sent, []);
 });

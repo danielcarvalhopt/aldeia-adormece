@@ -4,7 +4,7 @@ import { Shield, Check, ArrowRight } from "lucide-react";
 export default function BadgeElection({ state, send, act, busy, dock }) {
   const e = state.badgeElection;
   const [target, setTarget] = useState("");
-  useEffect(() => setTarget(""), [e?.key]);
+  useEffect(() => setTarget(""), [e?.key, e?.myVote]);
   if (!e) return null;
   const candidates = state.players.filter((p) => e.candidates.includes(p.id));
   return (
@@ -34,6 +34,7 @@ export default function BadgeElection({ state, send, act, busy, dock }) {
             <button
               key={p.id}
               className={(target || e.myVote) === p.id ? "selected" : ""}
+              disabled={busy}
               onClick={() => setTarget(p.id)}
             >
               <span>{p.name}</span>
@@ -48,7 +49,7 @@ export default function BadgeElection({ state, send, act, busy, dock }) {
       {!state.isHost && e.canVote && (
         <button
           className="primary full"
-          disabled={busy || !target}
+          disabled={busy || !target || target === e.myVote}
           onClick={() => send({ type: "badgeVote", key: e.key, target })}
         >
           {e.myVote ? "Atualizar escolha" : "Votar para a Insígnia"}
@@ -68,6 +69,7 @@ export default function BadgeElection({ state, send, act, busy, dock }) {
               <label key={p.id}>
                 Voto de {p.name} · sem telemóvel
                 <select
+                  disabled={busy}
                   value={e.votes[p.id] || ""}
                   onChange={(event) =>
                     event.target.value &&
