@@ -45,7 +45,7 @@ npm --ignore-scripts=false run package:azure
 bash scripts/test-azure-package.sh
 ```
 
-A última validação local passou nos **158 testes Node**. As cinco integrações usam dados temporários e as portas 3097, 3099, 3224 e 3233. Cobrem partidas, eleições, reinícios e perda da ligação durante a criação de sala, a entrada e as decisões da mesa. O último comando repete as cinco integrações no ZIP autónomo destinado ao Azure.
+A última validação local passou nos **163 testes Node**. As cinco integrações usam dados temporários e as portas 3097, 3099, 3224 e 3233. Cobrem partidas, eleições, reinícios, a verificação privada da ligação e a recuperação de pedidos interrompidos. O último comando repete as cinco integrações no ZIP autónomo destinado ao Azure.
 
 O [CI](.github/workflows/ci.yml) corre em Linux nos pushes para `master` e nas pull requests. Compila, testa e produz o artefacto `azure-app` (`aldeia.zip`), retido durante 7 dias; **não publica automaticamente**.
 
@@ -53,7 +53,9 @@ A revisão mobile cobriu Chromium e WebKit, além do Safari no simulador iOS 27.
 
 ## Experiência
 
-**Se a ligação cair**, mantém o mesmo separador aberto. O jogador volta ao seu lugar e pode identificá-lo pela marca «Tu». Durante até 60 segundos, a app tenta confirmar uma entrada ou uma jogada pendente. Um voto, poder ou avanço do guião já aceite não volta a ser aplicado. Se a votação ou o consenso tiver mudado, verifica o aviso antes de confirmar uma nova escolha. Se o prazo terminar, confirma o estado da mesa quando a ligação regressar. Ao criar uma sala como narrador, mantém o formulário aberto até receberes o código.
+**Se a ligação cair**, mantém o mesmo separador aberto. Ao mudar de rede ou regressar ao Safari, a app recupera o estado da mesa. Se a ligação parecer aberta mas deixar de receber atualizações, a app verifica se o servidor responde. O jogador volta ao seu lugar e pode identificá-lo pela marca «Tu».
+
+Durante até 60 segundos, a app tenta confirmar uma entrada ou uma jogada pendente. Um voto, poder ou avanço do guião já aceite não volta a ser aplicado. Se a votação ou o consenso tiver mudado, verifica o aviso antes de confirmar uma nova escolha. Se o prazo terminar, confirma o estado da mesa quando a ligação regressar. Ao criar uma sala como narrador, mantém o formulário aberto até receberes o código.
 
 - A fase ocupa uma linha fixa no cabeçalho. A votação distingue a seleção pendente do voto confirmado e mantém o resumo junto do botão.
 - O [Cupido e os Apaixonados](output/video/Cupido-e-Apaixonados.mp4) têm quatro perspetivas sincronizadas no vídeo. O Cupido pode consultar as cartas sem perder a escolha. O coração fecha quando o servidor aceita o par. Cada Apaixonado revela o nome em privado e confirma. Só o narrador vê o progresso das duas respostas. [Ensaios com 8 e 25 jogadores](docs/UI-MOTION-QA.md#cupido-e-apaixonados).
@@ -119,9 +121,9 @@ Coordenação e grafismo: André do Estaminé. Banda sonora: João Neves. Os 23 
 
 A app está publicada no Azure App Service Linux, partilhando o plano B1 existente `asp-socios-arcum`, no grupo `rg-socios-arcum`, em West Europe. Usa Node 24, HTTPS/WSS, **uma instância e um processo Node**, com dados privados persistentes em `/home/aldeia-data`.
 
-A versão de **13 de dezembro de 2026** usa o [commit `cb1a00b`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/cb1a00bf780a7060bc8225532282b03585b298a2) na interface e no servidor. **Recarregar uma vez as páginas que já estavam abertas** para ativar a recuperação de entradas, votações, poderes e ações do narrador.
+A versão de **13 de dezembro de 2026** usa o [commit `dff8760`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/dff876007d53ce633b495da709bed7f33d789c88) na interface e no servidor. **Recarrega uma vez os separadores que já estavam abertos** para ativar as melhorias de reconexão.
 
-O [CI 49051688433](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49051688433) passou os 158 testes e as cinco integrações do pacote. A [verificação de ligação](docs/MOBILE-QA.md#recuperação-de-ligação-em-13-de-dezembro-de-2026) descreve os cortes simulados e como repetir os testes em WebKit e Chromium. A [criação de salas](docs/MOBILE-QA.md#criação-de-salas-no-safari-em-13-de-dezembro-de-2026) e os [botões do guião no Safari](docs/MOBILE-QA.md#guião-no-safari-após-a-correção-de-13-de-dezembro-de-2026) têm ensaios próprios.
+O [CI 49055667050](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49055667050) passou os 163 testes e as cinco integrações do pacote. O [ensaio de Wi-Fi e 5G no iPhone físico](docs/MOBILE-QA.md#wi-fi-e-5g-no-iphone-físico-em-13-de-dezembro-de-2026) inclui os tempos de recuperação do narrador e do jogador. A [verificação de ligação](docs/MOBILE-QA.md#recuperação-de-ligação-em-13-de-dezembro-de-2026) descreve os cortes simulados. A [criação de salas](docs/MOBILE-QA.md#criação-de-salas-no-safari-em-13-de-dezembro-de-2026) e os [botões do guião no Safari](docs/MOBILE-QA.md#guião-no-safari-após-a-correção-de-13-de-dezembro-de-2026) têm ensaios próprios.
 
 A [nova série de 15 partidas](docs/UI-WITCH-QA.md) valida as cinco melhorias. A [série anterior](docs/UI-15-GAMES-QA.md) detalha os resultados por dimensão e a correção da automação da Bruxa. O [ensaio de votação com 20 agentes](docs/UI-MOTION-QA.md) descreve as duas partidas, os cinco estilos de decisão e os testes de interface. O [procedimento Safari](docs/MOBILE-QA.md#teclado-de-software-no-device-hub) explica como ativar o teclado no simulador.
 

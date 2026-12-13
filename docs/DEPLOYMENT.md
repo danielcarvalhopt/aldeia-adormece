@@ -4,7 +4,31 @@ Usa a subscrição Azure existente e partilha o plano Linux B1 `asp-socios-arcum
 
 ## Estado publicado em 13 de dezembro de 2026
 
-A [app no Azure](https://aldeia-adormece-dc.azurewebsites.net) usa a interface e o servidor do [commit `cb1a00b`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/cb1a00bf780a7060bc8225532282b03585b298a2). A [recuperação de ligação](MOBILE-QA.md#recuperação-de-ligação-em-13-de-dezembro-de-2026) abrange a entrada dos jogadores, a votação da aldeia e da Insígnia, o consenso da alcateia, os poderes e os comandos do narrador. **Recarregar as páginas que já estavam abertas** para ativar a nova lógica.
+A [app no Azure](https://aldeia-adormece-dc.azurewebsites.net) usa a interface e o servidor do [commit `dff8760`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/dff876007d53ce633b495da709bed7f33d789c88). **Recarregar uma vez os separadores que já estavam abertos** para que o narrador e os jogadores usem a nova versão.
+
+A app recupera a mesa ao regressar ao Safari e substitui ligações bloqueadas na rede anterior. Se um ecrã ativo ficar oito segundos sem atualizações, o cliente verifica se o servidor responde. Após mais quatro segundos sem resposta tenta uma nova ligação. A verificação é privada e não conta como jogada. O [relatório de Wi-Fi e 5G](MOBILE-QA.md#wi-fi-e-5g-no-iphone-físico-em-13-de-dezembro-de-2026) distingue a medição no iPhone físico da validação do servidor publicado.
+
+O [CI 49055667050](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49055667050) passou os 163 testes e as cinco integrações do pacote em Linux. Repetimos as cinco no ZIP descarregado e comparámos a interface, o servidor e o código partilhado com a versão testada localmente.
+
+- Pacote integral `output/deploy/ci-49055667050/aldeia.zip`, SHA-256 `439c35d7569191ff2656a12e91df0d4af5657db0a4a6b92568e5e6a7c21aa4db`.
+- A última escrita nas salas era das 02:17:56 UTC em duas verificações antes da paragem. Esta data não mede ligações abertas. Às 02:20:09 UTC pedimos a paragem apenas desta aplicação. Mantivemos o plano e os dados em `/home/aldeia-data`.
+- O Azure concluiu a operação `4e93833f-6bcd-40f4-86b3-04362ad0dfb5` às 02:20:49 UTC com `status: 4` e `complete: true`. O pedido de arranque foi aceite às 02:21:00 UTC. Durante o arranque, o primeiro pedido de saúde recebeu HTTP 503 e sete pedidos excederam o limite de oito segundos. Às 02:22:30 UTC já estavam confirmados o HTTP 200 em `/health` e os três ficheiros públicos.
+
+| Ficheiro | SHA-256 do pacote e da resposta pública |
+| --- | --- |
+| `index.html` | `7417a9d58bfa7808d96d7e5646cfe4720854b77105ac170ec98b16c2b1f7400e` |
+| `assets/index-BG4ux73I.js` | `ff69c2cff19d9d24e8a920fc2393183f2a40ea6f1d8d31275464033285d8fe4b` |
+| `assets/index-BvrN5j5S.css` | `9e0e996f2e759cc8ac271617212e2f28fdb07b8756b865df2c6d7553162c63fe` |
+
+**Após o reinício**, retomámos uma sala de teste criada antes da publicação. Tinha os mesmos oito lugares, com a votação aberta e zero votos. Numa sala nova confirmámos que as quatro respostas de verificação só chegaram a quem as pediu. A repetição da entrada manteve um único lugar e um único registo. O narrador e o jogador recuperaram as respetivas sessões.
+
+**Verificação pública.** Em WebKit, as quatro interrupções de entrada deixaram quatro jogadores distintos. As 34 decisões válidas ao longo de duas noites chegaram ao narrador uma única vez, apesar de 11 interrupções e duas ligações silenciosas. Outra partida com oito jogadores chegou ao fim com 75 decisões. Verificámos ainda cinco imagens, o áudio parcial com HTTP 206 e as quatro aplicações do grupo em execução. Ver o [ensaio após a publicação](MOBILE-QA.md#validação-da-reconexão-no-azure-após-a-publicação).
+
+**Reversão.** Os clientes anteriores continuam a funcionar. Não houve migração. Para reverter, confirmar o SHA-256 do ZIP integral do [CI 49051688433](#histórico-da-publicação-integral-cb1a00b-de-13-de-dezembro-de-2026) e seguir a [publicação integral](#publicação-integral-do-servidor-e-interface). Preservar os dados das salas, recarregar os clientes e repetir os testes de saúde e de jogo.
+
+## Histórico da publicação integral cb1a00b de 13 de dezembro de 2026
+
+Publicámos a interface e o servidor do [commit `cb1a00b`](https://github.com/danielcarvalhopt/aldeia-adormece/commit/cb1a00bf780a7060bc8225532282b03585b298a2). A [recuperação de ligação](MOBILE-QA.md#recuperação-de-ligação-em-13-de-dezembro-de-2026) abrange a entrada dos jogadores, a votação da aldeia e da Insígnia, o consenso da alcateia, os poderes e os comandos do narrador. **Recarregar as páginas que já estavam abertas** para ativar a nova lógica.
 
 O [CI 49051688433](https://github.com/danielcarvalhopt/aldeia-adormece/actions/runs/49051688433) passou os 158 testes e as cinco integrações do ZIP em Linux. Repetimos as cinco no pacote descarregado. Validámos localmente nove percursos da interface, 19 cenários de cartas e testes de interrupção em Chromium, WebKit e Safari no simulador iOS.
 
@@ -234,7 +258,7 @@ Com GitHub CLI autenticado no repositório, descarregar o artefacto do run
 pretendido (o exemplo usa a versão mais recente da interface):
 
 ```sh
-CI_RUN=49050282019
+CI_RUN=49055667050
 CI_DIR="output/deploy/ci-$CI_RUN"
 gh run view "$CI_RUN" --json headSha,status,conclusion
 gh run download "$CI_RUN" --name azure-app --dir "$CI_DIR"

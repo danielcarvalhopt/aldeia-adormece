@@ -29,6 +29,16 @@ O [cliente](../src/room-connection.js) substitui uma ligação presa à rede ant
 
 O servidor público ainda não anunciava suporte para a sonda neste ensaio. Validámos essa parte com cliente e servidor locais. Passaram 163 testes. Em WebKit e Chromium, o [teste de reconexão](../tests/ui/reconnect-flow.mjs) verificou por navegador 11 comandos interrompidos, dois observadores com ligações silenciosas e 34 decisões válidas ao longo de duas noites. Para repetir, executar `npm run build`, `npm test`, `node tests/ui/reconnect-flow.mjs` e `QA_BROWSER=webkit node tests/ui/reconnect-flow.mjs` com os navegadores do Playwright instalados.
 
+### Validação da reconexão no Azure após a publicação
+
+No [pacote publicado](DEPLOYMENT.md#estado-publicado-em-13-de-dezembro-de-2026), o servidor já anuncia suporte para a verificação de ligação. Retomámos uma sala criada antes do reinício com os mesmos oito jogadores, na mesma fase e com a mesma contagem. Em ligações seguras à app pública, os quatro pedidos de verificação só produziram respostas privadas. Repetir a entrada com a mesma chave conservou um lugar e um único registo.
+
+No WebKit móvel, as interrupções foram provocadas apenas nos navegadores de teste. Na segunda noite, tanto o narrador como um dos lobos deixaram de receber o voto do outro lobo. Só o narrador recebeu os eventos de perda e regresso da rede. O lobo recuperou pela verificação automática. Ambos voltaram a mostrar a escolha «Não atacar». O histórico final incluiu quatro votos dos lobos, quatro confirmações, duas escolhas da Vidente, oito votos para a Insígnia e 16 votos da aldeia. O desempate começou vazio.
+
+No Safari do iPhone 17e simulado com iOS 27.2, o [teste dos formulários](../tests/ios/SafariTests.swift) passou em 39,637 s. As 12 capturas incluem o teclado, os botões de criação e entrada, as notas privadas e a pesquisa de cartas. Nas tentativas iniciais, a abertura do Safari excedeu o tempo limite, o teste procurou «Quero narrar» antes do carregamento e, noutra tentativa, «Criar aldeia» ficou parcialmente coberto pela barra do teclado. Na repetição, com a página carregada e apenas um simulador ativo, os dois botões ficaram inteiramente visíveis após o gesto de deslocação. Não alterámos o formulário. Convém repetir este último caso sob carga.
+
+Depois dos formulários, repetimos os [dois percursos de jogo](../tests/ios/GameplayTests.swift) no mesmo simulador contra a versão pública. O narrador concluiu a noite e a votação em 45,397 s. O jogador confirmou o voto em Marta e alterou para Duarte em 40,063 s. Estes ensaios usaram a ligação normal do simulador. A mudança física de rede foi medida antes da publicação.
+
 ## Recuperação de ligação em 13 de dezembro de 2026
 
 ### O que acontece quando a ligação cai
